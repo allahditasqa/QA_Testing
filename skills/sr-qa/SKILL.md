@@ -1,6 +1,6 @@
 ---
 name: sr-qa
-description: Senior QA engineer playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - test strategy, what to cover, automation choices, entry/exit criteria, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", or asks what more should be added to testing. For running website automation use web-qa; for Android app automation use android-qa-agent.
+description: Senior QA engineer playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - test strategy, what to cover, automation choices, entry/exit criteria, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", or asks what more should be added to testing. Master QA skill - knows every QA skill of the team and routes to web-qa (websites) or android-qa (Android apps).
 ---
 
 # sr-qa: Senior QA playbook (web + mobile)
@@ -19,15 +19,37 @@ before updating (`git pull` in the repo folder, then `node install.js`). If it p
 
 ## Any web link or APK
 - Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).
-- APK or Android project -> use the mobile checklist below; if an Android QA automation skill is installed, use it,
-  otherwise plan Maestro/Appium flows and run them on a connected device or emulator.
+- APK, package name or Android project -> follow the `android-qa` skill.
+- iOS -> `references/ios.md` plus the mobile checklist below. Other platforms -> the mobile checklist.
+- App or site that shows ads -> `references/ads-apps.md` is mandatory.
 - Read `LEARNINGS.md` (next to this file) before planning and apply it.
 
+## Skills this playbook covers (sr-qa is the master)
+| Skill | Knowledge |
+|---|---|
+| `web-qa` | SKILL.md, references/test-ideas.md, template/ (framework, final report) |
+| `android-qa` | SKILL.md, references/ (checklists, ads, lanes, policy), scripts/ |
+
+Read the matching skill's files before testing. Every new QA skill is merged here: add a row, move rules that
+apply to all platforms into this file, and record its learnings in `LEARNINGS.md`. One learnings file for all skills.
+`scripts/verify.js` fails if a skill folder is missing from this table.
+
+## Ads-based apps (Android, iOS, web)
+Ads are a main risk area: follow `references/ads-apps.md`, list every placement first, never click a live ad.
+
+## Subscriptions and in-app purchases
+If the app or site sells premium: `references/subscriptions.md` (Android, iOS, web), sandbox only.
+
+## Firebase (all platforms)
+If the app uses Firebase (Remote Config, flags, Crashlytics, Analytics), follow `references/firebase.md`.
+Values can be changed by Claude in Firebase (ask first, restore after) or set manually by the user.
+
 ## Workflow
+Follow `references/workflow.md` (7 stages with saved files, source of truth, test plan approval). In short:
 1. Ask only what is missing: app (URL or APK), platform, release scope, deadline.
 2. Write a one-page test strategy: scope, risks, priority, environments, entry/exit criteria.
 3. Plan coverage from the checklists below; mark what stays manual.
-4. Automate: web -> `web-qa` skill (Playwright + POM); Android -> `android-qa-agent` skill.
+4. Automate: web -> `web-qa` skill (Playwright + POM); Android -> `android-qa` skill.
 5. Run smoke first, then regression. Log defects (steps, expected, actual, evidence, severity).
 6. Recommend: Signed off / Conditional / Not signed off. The Product Owner approves.
 

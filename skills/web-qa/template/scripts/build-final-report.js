@@ -25,6 +25,8 @@ const META_DEFAULT = {
   verdict: '<b>QA recommendation: not written yet.</b> Edit docs/final-report/meta.json. Final approval belongs to the Product Owner.',
   signoff: {},
   cross: '',
+  target: 'Chromium',
+  tool: 'Playwright (TypeScript, Page Object Model)',
   coverage: [],
   manual: [],
 };
@@ -105,7 +107,7 @@ for (const f of fs.readdirSync(DOCS).filter((x) => x.endsWith('.csv'))) {
     const sub = r[ix['Sub-module']];
     const e = latest.get(`${module}/${sub}`);
     const st = e && e.results ? e.results[r[0]] : undefined;
-    const result = st === 'passed' ? 'Pass' : st === 'failed' || st === 'timedOut' ? 'Fail' : 'Not run';
+    const result = st === 'passed' ? 'Pass' : st === 'failed' || st === 'timedOut' ? 'Fail' : st === 'observed' ? 'Observed' : 'Not run';
     cases.push({
       module,
       sub,
@@ -143,7 +145,7 @@ const head = [
   'Preconditions',
   'Steps',
   'Expected Result',
-  'Latest Result (Chromium, ' + META.date + ')',
+  'Latest Result (' + META.target + ', ' + META.date + ')',
   'Defect / Observation',
 ];
 const csv = [head.map(q).join(',')]
@@ -228,10 +230,10 @@ const shotsOf = (id) =>
   fs.existsSync(SHOTS)
     ? fs
         .readdirSync(SHOTS)
-        .filter((f) => f === `${id}.jpg` || new RegExp(`^${id}_\\d\\.jpg$`).test(f))
+        .filter((f) => new RegExp(`^${id}(_\\d)?\\.(jpg|png)$`).test(f))
         .sort()
     : [];
-const shotData = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(SHOTS, f)).toString('base64');
+const shotData = (f) => `data:image/${f.endsWith('.png') ? 'png' : 'jpeg'};base64,` + fs.readFileSync(path.join(SHOTS, f)).toString('base64');
 
 const badge = (txt, cls) => `<span class="b ${cls}">${esc(txt)}</span>`;
 const resBadge = (r) => badge(r, r === 'Pass' ? 'ok' : r === 'Fail' ? 'bad' : 'na');
@@ -274,7 +276,7 @@ details.case .body{padding:4px 14px 12px 14px;color:#323f4b}details.case .body p
 @media(max-width:700px){header.top,main{padding-left:14px;padding-right:14px}}
 </style></head><body>
 <header class="top"><h1>${esc(META.title)}</h1>
-<div class="sub">${esc(META.site)} &nbsp;|&nbsp; Playwright (TypeScript, Page Object Model) &nbsp;|&nbsp; Date: ${esc(META.date)} &nbsp;|&nbsp; Prepared by: QA (SDET)</div>
+<div class="sub">${esc(META.site)} &nbsp;|&nbsp; ${esc(META.tool)} &nbsp;|&nbsp; Date: ${esc(META.date)} &nbsp;|&nbsp; Prepared by: QA (SDET)</div>
 <div class="nav"><a href="#bugs" class="bugl">BUGS (${defects.length})</a><a href="#res">Results</a><a href="#failed">Failed cases</a><a href="#all">All test cases</a></div></header>
 <main>
 <div class="verdict">${META.verdict}</div>
@@ -388,7 +390,7 @@ async function buildXlsx() {
   sm.getColumn(5).numFmt = '0%';
   sm.addRow([]);
   sm.addRow([
-    `${META.title} (${META.site}) - Chromium run ${META.date}.${META.cross ? ' Cross-browser smoke: ' + META.cross : ''}`,
+    `${META.title} (${META.site}) - ${META.target} run ${META.date}.${META.cross ? ' Cross-browser smoke: ' + META.cross : ''}`,
   ]);
   sm.addRow([META.verdict.replace(/<[^>]+>/g, '')]);
 
@@ -466,7 +468,7 @@ async function buildXlsx() {
     const imgs = shotsOf(d.id);
     if (imgs.length) row.height = 175;
     imgs.slice(0, 2).forEach((f, i) => {
-      const imgId = wb.addImage({ filename: path.join(SHOTS, f), extension: 'jpeg' });
+      const imgId = wb.addImage({ filename: path.join(SHOTS, f), extension: f.endsWith('.png') ? 'png' : 'jpeg' });
       ds.addImage(imgId, { tl: { col: 10 + i + 0.05, row: row.number - 1 + 0.05 }, ext: { width: 290, height: 165 } });
     });
   }

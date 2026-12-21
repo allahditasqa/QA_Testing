@@ -1,0 +1,23 @@
+# Ads testing
+
+First confirm the build uses **test ad units** or the device is a registered test device. If neither is true,
+load and look only; never tap an ad.
+
+## Watch the ad log
+`adb logcat -c`, walk the app, then `adb logcat -d | findstr /i "Ads onAd MobileAds AppLovin ca-app-pub"`.
+The current screen: `adb shell dumpsys activity activities` (ad activity on top = full screen ad showing).
+
+## Per placement (table: placement, type, screen/trigger, requested, filled, shown, verdict)
+- Banner: correct screen and position, does not cover content or buttons, survives rotation and resume.
+- Native: matches the design, has the "Ad" label, not clickable outside its own area, loading placeholder.
+- Interstitial: only at natural breaks, frequency cap honoured, close works, app continues to the right screen.
+- Rewarded: reward given only after completion, not given when closed early, clear opt-in.
+- App open: on cold start / return only, not over another ad, not on top of permission or purchase dialogs.
+
+## Always check
+- No ad, no-fill and offline: no blank gap, no freeze, the user is never blocked.
+- Loading does not delay the first screen noticeably; no interstitial on app exit or on every tap.
+- No ad near buttons that causes accidental taps.
+- Premium / purchased user sees no ads. Consent form appears before the first request where required.
+- Test unit IDs are not shipped in the release build, and live IDs are not used in debug builds.
+- With an ads list or ads JSON: every enabled placement requests, disabled ones never do, nothing extra shows.

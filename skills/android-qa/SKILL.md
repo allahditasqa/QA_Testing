@@ -1,0 +1,94 @@
+---
+name: android-qa
+description: End-to-end QA of an Android app from an APK or an installed package on a real device or emulator - functional, UI (vs Figma), ads, security, performance, permissions, network, compatibility, localization, accessibility, stability, Remote Config, in-app purchase and Play policy; produces test cases, defect log, final report and sign-off. Use when the user hands over an APK / package name and asks to test it, "app test karo", "APK test karo", "android testing", "ads test karo", or invokes /android-qa.
+---
+
+# android-qa: APK do, poori testing ho jayegi
+
+Reply in the user's language style (Hinglish if they write Hinglish). Code, locators and test names in English.
+`<skill>` = the folder of this file. Needs Node, Android platform-tools (adb) and build-tools.
+
+## 0. Rules (never skip)
+1. Test only apps the user owns or has permission to test.
+2. **Never tap a live ad.** Own clicks on real ad units are invalid traffic and can get the ad account banned.
+   Tap an ad only when it shows "Test Ad" or the build uses test unit IDs. No `adb shell monkey` on a live-ads build.
+3. Purchases only with a sandbox / license-tester account. Never confirm a real purchase.
+4. Ask before `pm clear`, uninstall, or changing Remote Config: they destroy data or affect real users.
+   Restore every device setting you change (network, font scale, locale, animations, dark mode).
+5. Do not open other apps, photos, messages or accounts on the device.
+6. No credentials in chat, code, reports or git. No load or attack tests against the app's servers.
+
+Follow the 7-stage workflow and source of truth rules of `sr-qa` (`references/workflow.md`).
+Subscriptions / purchases: `references/subscriptions.md` of `sr-qa` (IDs TC_SUB_ in `subscription.md`).
+
+## 1. Input (ask once, only what is missing)
+APK path or package name, device (`adb devices`), and optionally: Figma link, ads list / ads JSON,
+Remote Config flags (Claude changes them in Firebase, or the user sets them manually), test account (in `.env`), release scope. A lane without its input is SKIPPED, never guessed.
+
+## 2. Project (1 command)
+```
+node "<skill>/scripts/init-android.js" <apk-or-package> ["<targetDir>"] --name="App Name"
+```
+Creates `<App Name>/` with `docs/` (test-plans, test-cases, defects, final-report), `reports/` and the report scripts.
+It needs the `web-qa` skill installed next to this one. Work inside that folder.
+
+## 3. Explore
+The phone must be unlocked with the screen on (ask the user), or screenshots are black.
+Install the build (`adb install -r app.apk`), open every screen once, and note screens, flows, permissions,
+ad placements and network-dependent parts in `docs/test-plans/<app>.md` (one page: scope, risks, priority).
+Drive the device with whatever is available: Maestro (CLI or MCP), Appium MCP, or `adb shell input` +
+`adb exec-out screencap -p` + `adb shell uiautomator dump`.
+
+## 4. Automated checks first (quick value)
+```
+node scripts/apk-audit.js <apk-or-package>     # security and release hygiene
+node scripts/device-perf.js <package>          # cold start, memory, jank, crashes
+```
+Tell the user the findings early.
+
+## 5. Lanes
+One test case file per lane in `docs/test-cases/`, checklists in `references/checklists.md`,
+ads details in `references/ads.md`
+and, for every app with ads, `references/ads-apps.md` of the `sr-qa` skill.
+
+| File | ID prefix | Type |
+|---|---|---|
+| `functional.md` | TC_FUNC_ | Functional, Stability |
+| `ui.md` | TC_UI_ | UI, Content, Localization, Accessibility |
+| `ads.md` | TC_ADS_ | Ads |
+| `security.md` | TC_SEC_ | Security, Permission |
+| `policy.md` | TC_POL_ | Policy |
+| `performance.md` | TC_PERF_ | Performance |
+| `compatibility.md` | TC_COMP_ | Compatibility, Remote Config, Analytics |
+
+Write positive and negative cases. UI vs Figma, Remote Config, ads JSON and the app QA hooks: `references/lanes.md`.
+Firebase (Remote Config, Crashlytics, Analytics) follows `references/firebase.md` of the `sr-qa` skill.
+Google Play policy is mandatory in every run: `references/policy.md` (IDs TC_POL_ in `policy.md`, Type Policy).
+
+Table format (the header must keep this column order):
+`| ID | Type | Title | Priority | Preconditions | Steps | Expected |`
+About 15-25 cases per lane, High / Medium / Low. Then `node scripts/export-test-cases.js` (creates the CSVs).
+
+Automation after the first exploratory pass: Maestro flows in `maestro/` for smoke (tags, `continueOnFailure`),
+Appium + pytest in `appium/` for the full suite when the user wants it. Cite the TC IDs in each flow.
+Only one run per phone at a time, and pick the device that has the app when several are connected.
+
+## 6. Run and record
+For each case: act, screenshot, check `adb logcat -d` for `FATAL EXCEPTION` and `ANR in`. Then record:
+```
+node scripts/record.js functional TC_FUNC_01=pass TC_FUNC_02=fail TC_FUNC_03=skip TC_FUNC_04=obs
+```
+`obs` = behaviour seen but no requirement to judge it. Cases you did not run stay "Not run". Never mark a case passed without doing it.
+
+Bugs go in `docs/defects/<lane>.md`:
+`| ID | Type | Title | Severity | Status | Steps to reproduce | Expected | Actual | Evidence |`
+(ID `DEF_<LANE>_NN`, observations `OBS_<LANE>_NN`, Evidence = the TC IDs). Screenshot per bug:
+`adb exec-out screencap -p > docs/final-report/screenshots/DEF_FUNC_01.png`
+
+## 7. Final report and bugs
+1. `node scripts/build-final-report.js`, then write the verdict, sign-off per lane, coverage and manual items in
+   `docs/final-report/meta.json` and build again. Output: HTML, Excel (sheet per lane), CSV, screenshots. Local files only.
+2. Recommend Signed off / Conditional / Not signed off. The Product Owner approves.
+3. Ask "Bugs portal par report kar doon?" and follow `references/bug-portal.md` of the `sr-qa` skill
+   (Mobile apps, or Games for a game).
+4. Add generic learnings as described in the `sr-qa` learning loop (public repo: no app or company details).

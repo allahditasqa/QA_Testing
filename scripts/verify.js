@@ -24,6 +24,9 @@ for (const f of files) {
   }
   if (f.endsWith('SKILL.md') && !/^---\r?\nname: [\w-]+\r?\ndescription: .+/.test(text)) problems.push(`${f}: bad frontmatter`);
 }
+const master = fs.readFileSync(path.join(root, 'skills/sr-qa/SKILL.md'), 'utf8');
+for (const skill of fs.readdirSync(path.join(root, 'skills')))
+  if (skill !== 'sr-qa' && !master.includes(`| \`${skill}\` |`)) problems.push(`${skill}: not listed in sr-qa/SKILL.md`);
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

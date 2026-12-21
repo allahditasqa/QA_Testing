@@ -55,6 +55,18 @@ Site ke hisaab se modules chuno (examples: auth, navigation, forms, search-filte
 
 Jo automate nahi ho sakta (visual look, CAPTCHA, multi-browser, payments) wo test plan ke "Manual checklist" mein likho.
 
+## 5c. Subscription / premium
+Site premium bechti ho to `sr-qa` ki `references/subscriptions.md` follow karo (sirf test mode). Workflow aur source
+of truth: `sr-qa` ki `references/workflow.md`.
+
+## 5a. Ads wali site
+`sr-qa` skill ki `references/ads-apps.md` (Common + Web) follow karo: placement list pehle, live ad par kabhi click nahi,
+`ads` module (Type Ads).
+
+## 5b. Firebase (agar site use karti hai)
+Remote Config / flags, Crashlytics, Analytics: `sr-qa` skill ki `references/firebase.md` follow karo. Values Claude
+Firebase mein badal kar verify kare (pehle ijazat, baad mein restore), ya user manually set kare.
+
 ## 6. Final report (zaroori, iske baghair kaam poora nahi)
 Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
 1. `npm run signoff -- <module>` har module ke liye (`docs/signoff/` + evidence).
