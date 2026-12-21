@@ -1,0 +1,66 @@
+---
+name: sr-qa
+description: Senior QA engineer playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - test strategy, what to cover, automation choices, entry/exit criteria, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", or asks what more should be added to testing. For running website automation use web-qa; for Android app automation use android-qa-agent.
+---
+
+# sr-qa: Senior QA playbook (web + mobile)
+
+Reply in the user's language style (Hinglish if they write Hinglish). Code, locators and test names in English.
+
+## Safety rules
+- Test only apps the user owns or has permission to test. Read-only on production.
+- Credentials only in `.env`; never in chat, code, reports or git.
+- No load, stress or brute-force tests on shared servers. No CAPTCHA/OTP bypass.
+- Never commit `.env`, `.auth/`, reports or screenshots.
+
+## Step 0: update check (every time, first)
+Run `node "<this skill folder>/scripts/check-update.js"`. If it reports an update, tell the user what changed and ask
+before updating (`git pull` in the repo folder, then `node install.js`). If it prints nothing, say nothing.
+
+## Any web link or APK
+- Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).
+- APK or Android project -> use the mobile checklist below; if an Android QA automation skill is installed, use it,
+  otherwise plan Maestro/Appium flows and run them on a connected device or emulator.
+- Read `LEARNINGS.md` (next to this file) before planning and apply it.
+
+## Workflow
+1. Ask only what is missing: app (URL or APK), platform, release scope, deadline.
+2. Write a one-page test strategy: scope, risks, priority, environments, entry/exit criteria.
+3. Plan coverage from the checklists below; mark what stays manual.
+4. Automate: web -> `web-qa` skill (Playwright + POM); Android -> `android-qa-agent` skill.
+5. Run smoke first, then regression. Log defects (steps, expected, actual, evidence, severity).
+6. Recommend: Signed off / Conditional / Not signed off. The Product Owner approves.
+
+## Foundation
+- Git + CI, smoke suite on every build.
+- `@smoke` and `@regression` tags.
+- One shared framework core across projects.
+- Stable test environment with build version and release notes.
+
+## Web checklist
+Functional UI, API, visual regression, cross-browser and phone view, performance (Lighthouse),
+accessibility (axe-core), basic security (headers, ZAP passive with permission), SEO, console and network errors.
+
+## Mobile checklist
+- Install, update, uninstall, login, main flows.
+- Permissions, interrupts, background/foreground, rotation, offline/slow network, deep links, push.
+- Crashes and ANR, start time, memory, battery, app size.
+- Device matrix: low-end, mid-range, latest Android; iPhone if iOS exists.
+- UI vs Figma, Remote Config flags, ads, in-app purchase (sandbox only).
+- Tools: Maestro (smoke), Appium (full suite).
+
+## Metrics
+Pass rate, open bugs by severity, escaped bugs, flaky test count, automation coverage of critical flows.
+
+## Learning loop (end of every project)
+1. Pick only learnings useful for other apps (waits, locators, tool traps, coverage gaps).
+2. The repo is PUBLIC: no URLs, IPs, app or company names, emails, credentials, screenshots or bug details of a real app.
+3. Add them to `skills/sr-qa/LEARNINGS.md` in the repo folder (path is in `repo.json`) as `Date | Area | Learning | Action`.
+4. Show the user the exact new lines and ask to publish. Never commit or push without a clear yes.
+
+## Publishing flow (only after a yes)
+1. Commit on `qa_testing`, run `node scripts/verify.js`, push `qa_testing`.
+2. If verify passes: merge `qa_testing` into `release`, run verify again, push `release`.
+3. If there is no issue: ask the user again, then merge `release` into `main` and push `main`.
+4. Any failure: stop, explain, do not move to the next branch. No force push.
+Users without write access: offer a pull request to `qa_testing` instead.

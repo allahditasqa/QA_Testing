@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Secrets (kabhi commit nahi)
+.env
+.auth/
+
+# Test output / temporary directories
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+reports/
+artifacts/
+tmp/
+temp/
+.tmp/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/tasks.json
+*.code-workspace
+
+# Sign-off evidence (reports me app ke screenshots hote hain: internal data) sirf local rahe, git mein kabhi nahi
+docs/signoff/evidence/

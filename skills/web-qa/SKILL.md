@@ -1,0 +1,77 @@
+---
+name: web-qa
+description: End-to-end automated QA testing of any website from just a URL. Explores the site, writes test plan and test cases, generates Playwright (TypeScript, Page Object Model) automation, runs it, and produces reports, defect log and sign-off. Use when the user gives a web URL and asks to test it, do "automation testing", "QA karo", "site test karo", "web ka link de raha hun test kar do", or invokes /web-qa <URL>.
+---
+
+# web-qa: URL do, automation testing ho jayegi
+
+User Hinglish (Roman Urdu + English) bolta hai: replies usi style mein do. Code, locators, test names English mein.
+Ye skill ek proven QA framework par based hai (Playwright + POM + QA lifecycle + CSV + offline reports + sign-off).
+
+Skill folder: jahan ye `SKILL.md` hai. `template/` = ready framework, `scripts/init-project.js` = project banata hai, `references/test-ideas.md` = test case checklist.
+
+## 0. Pehle ye (rules, kabhi skip nahi)
+1. **Authorization:** site user ki apni ho ya user ke paas testing ki permission ho. Agar site clearly kisi aur ki production site lagti hai (bank, social, e-commerce giant), pehle puchho ke permission hai. Bina permission ke sirf passive health checks (site-health) bhi mat chalao.
+2. **Read-only default:** live/production par kuch create/edit/delete/pay/send/subscribe nahi. Form submit sirf tab jab user ne test environment ka explicit OK diya ho, aur sirf test data ke saath.
+3. **Credentials:** sirf `.env` mein (gitignored). Chat, code, README, test titles, reports mein kabhi nahi. Real admin/production account mat maango: "test account do".
+4. **Load:** workers 2, koi stress/DoS/brute-force nahi. Galat login attempts max 3 (lockout ka khatra).
+5. **CAPTCHA / OTP / 2FA:** bypass nahi karna. Aisa page aaye to user se kaho ke test account ke liye isay band karwaye ya manual step kare, aur wo hissa "Not automated" likho.
+6. **Commit/share:** `.env`, `.auth/`, `reports/`, evidence kabhi commit ya share nahi (screenshots mein internal data hota hai).
+7. **Type column:** har test case aur har bug mein ID ke foran baad **Type** column ho (test cases, defect log, report, aur report mein "By type" summary: cases / pass / fail / open bugs per type). Ek primary type chuno: Functional, UI, Content, Ads, Policy (privacy, terms, cookie consent), Permission, Localization, Performance, Accessibility, Security, SEO, Stability (console errors, crashes), Analytics, Compatibility (browsers, viewports). Same TC ID ka type har run mein same rahe.
+
+## 1. Input
+User se sirf ye chahiye:
+- **URL** (zaroori).
+- Agar login chahiye (crawl mein login page mile): test account email/password. User ko bolo `.env` mein `TEST_EMAIL` / `TEST_PASSWORD` khud bhar de, ya chat mein de to sirf `.env` mein likho aur dobara repeat mat karo.
+- Optional: kaun se modules/flows important hain, kya touch nahi karna.
+Baqi sab khud decide karo. Zyada sawal mat puchho.
+
+## 2. Project banao (1 command)
+Default folder: current working directory mein **project ke naam ka folder** (app/site ka naam, jaise "My Shop App"; koi " QA" suffix nahi). Naam `--name="..."` se do ya script khud og:site_name / page title se nikalti hai (fallback hostname). User ne jagah batayi ho to wahan.
+```
+node "<skill-folder>/scripts/init-project.js" <URL> ["<targetDir>"] [--name="Project Name"]
+```
+Ye template copy karta hai, `.env` mein `BASE_URL` set karta hai, `npm install` aur `npx playwright install chromium` chalata hai (pehli baar kuch minute lagte hain; background mein chalao). Phir `cd <targetDir>` aur us folder ka `CLAUDE.md` + `PLAN.md` parh lo: baqi kaam usi project ke rules se hota hai.
+
+## 3. Explore (analysis)
+1. **Crawl:** `npm run crawl` (bina login). Ye `test-data/site-map.json` aur `docs/analysis/site-map.md` banata hai (pages, forms, buttons).
+2. **Login hai?** Agar credentials mile: `.env` bharo, `pages/LoginPage.ts` ke generic locators check karo (browser mein login page kholo; zarurat ho to locators badlo), `npm run setup`, phir `npm run crawl` dobara (logged-in pages `requiresLogin` ke saath aa jate hain).
+3. **Browser se manual explore:** built-in browser (`mcp__Claude_Browser__*`) se key pages kholo (`get_page_text`/`read_page`, screenshot kam). Crawler SPA ke click-only routes, tabs, modals, dropdowns, search/filter nahi pakadta: ye khud dekho. Time-box ~15 min, ek baar.
+4. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
+
+## 4. Pehle generic health run (turant value)
+`npm run test:site-health` (8 cases: load, console errors, network errors, broken images, mobile/tablet overflow, broken links, basic accessibility). Natija user ko jaldi dikhao; ye har site par bina kisi custom code ke chalta hai.
+
+## 5. Module-wise functional testing
+Site ke hisaab se modules chuno (examples: auth, navigation, forms, search-filter, listing, profile, checkout...). Checklist: `references/test-ideas.md`. Har module ke liye (`docs/QA_PROCESS.md` ka lifecycle, shortcut nahi):
+1. `npm run module:new -- <module> [sub]` (plan, cases doc, spec, page object, defect log scaffold)
+2. Test plan (1 page) `docs/test-plans/<module>.md`
+3. Test cases doc `docs/test-cases/<module>-<sub>.md` (`docs/TEST_CASE_STANDARD.md`: simple English, 15-25 cases per sub-module, High/Medium/Low)
+4. Page object (`pages/`), `fixtures/test-fixtures.ts` mein add, spec (`tests/<module>/<sub>.spec.ts`), title `TC_<SUB>_NN - ...` doc ke ID se match
+5. `npm run cases:csv`, `npm run cases:check`, `npx playwright test --list`
+6. Run: `npx playwright test tests/<module>` (report + CSV auto). Fail ho to: screenshot dekho, test ka locator/wait theek karo (ek fix cycle), asli bug ho to defect log.
+7. Defects/observations `docs/defects/<module>.md` (steps to reproduce, expected, actual, evidence)
+8. `npm run signoff -- <module>` (auto draft), 2-3 line narrative jodo
+
+Jo automate nahi ho sakta (visual look, CAPTCHA, multi-browser, payments) wo test plan ke "Manual checklist" mein likho.
+
+## 6. Final report user ko
+Sab modules ke baad (ya jab user rukne ko kahe):
+- `npm run reports` (history `reports/index.html`)
+- Summary Hinglish mein: kitne cases, pass/fail, top defects (steps ke saath), skipped/not automated aur wajah, recommendation (Signed off / Conditional / Not signed off), report file paths.
+- Final approval product owner/TPM ka; QA sirf recommendation deta hai.
+- Agar user ko kisi aur ko dikhana ho: Artifact/HTML page offer karo.
+
+## 7. Speed aur quality rules
+- Time-box: ek baar explore, ek run, ek fix cycle. Perfection ke bajaye jaldi sign-off aur gaps likh do.
+- Locators sirf `pages/` mein; `getByRole/getByLabel/getByPlaceholder` pehle. Hard `waitForTimeout` nahi.
+- Data dependent cheezein hardcode mat karo (counts, dates): relations check karo.
+- Commit se pehle `npm run check`.
+- Har naya learning `GUIDELINES.md` mein (Date | Area | Learning | Action). Agar learning kisi bhi site par kaam aaye (generic), to skill ke `template/GUIDELINES.md` "Carried-over lessons" mein bhi jodo.
+- Project ke `CLAUDE.md` Status aur `PLAN.md` tracker session khatam karne se pehle update.
+
+## 8. Agar kuch fail ho
+- `npm install` / browser download fail: network check, dobara try, phir user ko batao.
+- Site `ERR_CONNECTION_*` / 429: ruko, workers 1, user ko batao (VPN / local network / rate limit ho sakta hai). Dobara dobara hit mat karo.
+- Crawl khali (SPA/JS-heavy ya bot-block): browser se routes khud dekho aur `test-data/site-map.json` haath se likho.
+- Self-signed HTTPS: `playwright.config.ts` mein `use.ignoreHTTPSErrors: true` (user ko batao).

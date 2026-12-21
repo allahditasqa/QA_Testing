@@ -1,0 +1,32 @@
+# {{SITE_NAME}} - QA Automation
+
+Playwright + TypeScript + Page Object Model. Site: {{BASE_URL}}
+
+## Quick start
+```
+npm install
+npx playwright install chromium
+copy .env.example .env      # BASE_URL (aur login chahiye to TEST_EMAIL / TEST_PASSWORD) bharo
+npm run crawl               # site ke pages dhoondho -> test-data/site-map.json
+npm test                    # sab tests, report reports/index.html mein
+```
+
+## Layers
+`tests/` -> `fixtures/` -> `pages/` + `components/` -> `config/`, `test-data/`, `utils/`. Reporting: `reporters/offline-report.ts`. Process docs: `docs/QA_PROCESS.md`, `docs/TEST_CASE_STANDARD.md`.
+
+## Commands
+| Command | Kya karta hai |
+| --- | --- |
+| `npm run crawl` | Site crawl: pages, forms, buttons ki list |
+| `npm run setup` | Login karke session save (`.auth/user.json`) |
+| `npm test` / `npm run test:headed` | Sab tests (headless / browser dikhe) |
+| `npm run test:site-health` | Generic health checks |
+| `npm run module:new -- <module> [sub]` | Naya module scaffold |
+| `npm run test:smoke` / `test:regression` | Master CSV se High / sab cases |
+| `npm run cases:csv` / `cases:check` | Master CSV update / traceability check |
+| `npm run signoff -- <module>` | Sign-off report draft |
+| `npm run reports` | Reports history kholo |
+| `npm run check` | typecheck + lint + format + cases:check |
+
+## Reports
+`reports/<module>/<sub> test <DD-MM-YYYY>_<HH-mm>.html` (har run ki nayi file, screenshots embedded) aur `reports/index.html` (history). Reports aur `.env` kabhi commit nahi karna.

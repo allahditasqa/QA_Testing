@@ -1,0 +1,5 @@
+{
+  "baseUrl": "",
+  "generatedAt": "",
+  "pages": [{ "name": "Home", "path": "/", "requiresLogin": false }]
+}
