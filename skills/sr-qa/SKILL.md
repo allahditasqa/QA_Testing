@@ -31,6 +31,16 @@ before updating (`git pull` in the repo folder, then `node install.js`). If it p
 5. Run smoke first, then regression. Log defects (steps, expected, actual, evidence, severity).
 6. Recommend: Signed off / Conditional / Not signed off. The Product Owner approves.
 
+## Final report (web and mobile, always the last step)
+The work is not finished without these local files in `docs/final-report/`:
+`<Project>-QA-Report.html` (verdict, results by module and type, bugs with screenshots, all cases),
+`all-test-cases.xlsx` (sheet per module + Defects), `all-test-cases.csv`, `meta.json`, `screenshots/`.
+- Web: follow section 6 of the `web-qa` skill (`npm run evidence`, then `npm run final-report`).
+- Mobile: same files and same `docs/` layout (test-plans, test-cases with a Type column after ID, defects, signoff).
+  Copy `template/scripts/build-final-report.js` from the `web-qa` skill and feed it the same inputs
+  (`docs/test-cases/*.csv`, `reports/history.json`, `docs/defects/*.md`, screenshots named by defect ID).
+- No artifact or publishing unless the user asks.
+
 ## Foundation
 - Git + CI, smoke suite on every build.
 - `@smoke` and `@regression` tags.
