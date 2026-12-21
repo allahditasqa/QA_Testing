@@ -43,6 +43,7 @@ Ye template copy karta hai, `.env` mein `BASE_URL` set karta hai, `npm install` 
 `npm run test:site-health` (8 cases: load, console errors, network errors, broken images, mobile/tablet overflow, broken links, basic accessibility). Natija user ko jaldi dikhao; ye har site par bina kisi custom code ke chalta hai.
 
 ## 5. Module-wise functional testing
+Site par ads hon to 5a zaroor chalao.
 Site ke hisaab se modules chuno (examples: auth, navigation, forms, search-filter, listing, profile, checkout...). Checklist: `references/test-ideas.md`. Har module ke liye (`docs/QA_PROCESS.md` ka lifecycle, shortcut nahi):
 1. `npm run module:new -- <module> [sub]` (plan, cases doc, spec, page object, defect log scaffold)
 2. Test plan (1 page) `docs/test-plans/<module>.md`
@@ -59,9 +60,11 @@ Jo automate nahi ho sakta (visual look, CAPTCHA, multi-browser, payments) wo tes
 Site premium bechti ho to `sr-qa` ki `references/subscriptions.md` follow karo (sirf test mode). Workflow aur source
 of truth: `sr-qa` ki `references/workflow.md`.
 
-## 5a. Ads wali site
-`sr-qa` skill ki `references/ads-apps.md` (Common + Web) follow karo: placement list pehle, live ad par kabhi click nahi,
-`ads` module (Type Ads).
+## 5a. Ads wali site (lazmi agar ads lagi hon)
+`npm run test:ads` (`tests/ads/`, 10 cases: empty slot, screen se bahar, buttons par ad, sticky size, layout shift,
+popup / sound, duplicate slot, consent se pehle request, ads.txt, ad blocker). Site par ads na hon to sab skip:
+report mein "Ads: not found" likho. Live ad par kabhi click nahi, aur ye tests baar baar mat chalao (impressions).
+Phir `sr-qa` ki `references/ads-apps.md` (Common + Web) se baqi manual checks karo aur `ads` module mein likho.
 
 ## 5b. Firebase (agar site use karti hai)
 Remote Config / flags, Crashlytics, Analytics: `sr-qa` skill ki `references/firebase.md` follow karo. Values Claude

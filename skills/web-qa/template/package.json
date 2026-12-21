@@ -9,6 +9,7 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:site-health": "playwright test tests/site-health",
+    "test:ads": "playwright test tests/ads",
     "report": "playwright show-report",
     "reports": "node scripts/open-reports.js",
     "cases:csv": "node scripts/export-test-cases.js",
