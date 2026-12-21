@@ -3,6 +3,13 @@
 Do this after testing, when the user wants the defects reported. Creating tickets is visible to the whole team:
 never create one without a clear yes for the exact list.
 
+## Consent first (always)
+Two separate yes answers, every time:
+1. **Before opening the portal:** ask "Kya ye bugs portal par report karne hain?" (show the bug count).
+   No, unclear or no answer -> do not open the portal and do not report. Keep the bugs in `docs/defects/`.
+2. **Before pressing Generate:** show the exact ticket list and ask again. The user may drop or edit bugs.
+A yes from an earlier project, session or a config file never counts.
+
 ## Setup (once per computer)
 `~/.claude/qa-portal.json` (local only, never in git):
 ```json
