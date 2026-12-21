@@ -37,9 +37,9 @@ Har file in sections ke saath, isi order mein:
 ### Test case table ke columns (kabhi na badlein)
 
 | ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
 
 **Type** (right after ID): Functional, UI, Content, SEO, Accessibility, Security, Performance, Stability, Compatibility, Policy, Negative. Same ID keeps the same type.
-| --- | --- | --- | --- | --- | --- |
 
 - **ID:** upar wala rule.
 - **Title:** ek chhota sentence. "User can ..." ya "System shows ..." jaisa.
