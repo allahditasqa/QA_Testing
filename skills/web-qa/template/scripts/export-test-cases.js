@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DOCS = path.resolve(__dirname, '..', 'docs', 'test-cases');
-const HEADER = ['ID', 'Module', 'Sub-module', 'Group', 'Title', 'Priority', 'Preconditions', 'Steps', 'Expected Result', 'Automation'];
+const HEADER = ['ID', 'Type', 'Module', 'Sub-module', 'Group', 'Title', 'Priority', 'Preconditions', 'Steps', 'Expected Result', 'Automation'];
 const MASTER_HEADER = [...HEADER, 'Regression', 'Last Updated'];
 const quote = (v) => `"${String(v).replace(/"/g, '""')}"`;
 const clean = (v) => v.trim().replace(/`/g, '');
@@ -42,9 +42,10 @@ function listDocs() {
       const m = line.match(/^\|\s*(TC_[A-Z0-9_.]+)\s*\|(.*)\|\s*$/);
       if (!m) continue;
       const cells = m[2].split('|').map(clean);
-      if (cells.length !== 5) continue;
-      const [title, priority, pre, steps, expected] = cells;
-      rows.push([m[1], module, sub, group, title, priority, pre, steps, expected,
+      if (cells.length !== 5 && cells.length !== 6) continue;
+      // Type column ID ke foran baad (cells.length 6); purane 5-column docs ka type khali rehta hai
+      const [type, title, priority, pre, steps, expected] = cells.length === 6 ? cells : ['', ...cells];
+      rows.push([m[1], type, module, sub, group, title, priority, pre, steps, expected,
         /\(Opt-in\)/i.test(title) ? 'Opt-in (skipped by default)' : 'Yes']);
     }
     if (rows.length) out.push({ base, module, sub, rows });
@@ -65,7 +66,7 @@ function loadDocs() {
 function buildRows(module, sub, tests) {
   const docs = loadDocs();
   const rows = tests.map((t) => docs.get(`${module}/${sub}/${t.id}`) ??
-    [t.id, module, sub, '', t.title, '', '', '', 'Not documented yet (add it to docs/test-cases)', 'Yes']);
+    [t.id, '', module, sub, '', t.title, '', '', '', 'Not documented yet (add it to docs/test-cases)', 'Yes']);
   return rows.sort(byId);
 }
 
@@ -109,7 +110,7 @@ function readMaster(base) {
 }
 
 // Docs ke mutabiq jo row honi chahiye (Last Updated ke baghair)
-const expectedRow = (r) => [...r, regressionFlag(r[9])];
+const expectedRow = (r) => [...r, regressionFlag(r[10])];
 
 // Master CSV banata/update karta hai. Jo rows nahi badli unki Last Updated date nahi badalti.
 function exportMaster() {
@@ -123,7 +124,7 @@ function exportMaster() {
       if (!prev) { added++; return [...exp, today()]; }
       const same = exp.every((v, i) => v === prev[i]);
       if (!same) changed++;
-      return [...exp, same ? prev[11] || today() : today()];
+      return [...exp, same ? prev[12] || today() : today()];
     });
     const removed = [...old.keys()].filter((id) => !d.rows.some((r) => r[0] === id)).length;
     fs.writeFileSync(masterPath(d.base), toCsv(rows, MASTER_HEADER), 'utf8');
@@ -178,7 +179,14 @@ function traceability() {
   };
 }
 
-module.exports = { buildRows, toCsv, exportMaster, checkMaster, traceability, parseCsv };
+// Test case ka Type (docs se): { 'module/sub/ID': 'Functional' }. Report ke "By type" summary ke liye.
+function typeMap() {
+  const out = {};
+  for (const d of listDocs()) for (const r of d.rows) out[`${d.module}/${d.sub}/${r[0]}`] = r[1] || 'Unspecified';
+  return out;
+}
+
+module.exports = { typeMap, buildRows, toCsv, exportMaster, checkMaster, traceability, parseCsv };
 
 if (require.main === module) {
   if (process.argv.includes('--check')) {

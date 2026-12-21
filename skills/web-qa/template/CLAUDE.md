@@ -34,3 +34,8 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 - {{DATE}}: project scaffold ready, site-health module added. Next: crawl, analysis, module-wise test plans (`PLAN.md`).
 
 **Naye session ke liye reading order:** `CLAUDE.md` -> `PLAN.md` -> `GUIDELINES.md` -> `README.md`.
+
+## Final report (always the last step)
+- `docs/final-report/`: `<Project>-QA-Report.html`, `all-test-cases.xlsx` (sheet per module), `all-test-cases.csv`, `meta.json`, `screenshots/`.
+- Steps: write one screenshot test per bug in `scripts/evidence/bugs.spec.ts`, `npm run evidence`, fill `meta.json` (verdict, sign-off per module, coverage, manual), `npm run final-report`.
+- Do not build it from a partial or broken run: it uses the latest run of every sub-module in `reports/history.json`.

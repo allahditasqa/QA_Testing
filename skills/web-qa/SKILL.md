@@ -55,12 +55,17 @@ Site ke hisaab se modules chuno (examples: auth, navigation, forms, search-filte
 
 Jo automate nahi ho sakta (visual look, CAPTCHA, multi-browser, payments) wo test plan ke "Manual checklist" mein likho.
 
-## 6. Final report user ko
-Sab modules ke baad (ya jab user rukne ko kahe):
-- `npm run reports` (history `reports/index.html`)
-- Summary Hinglish mein: kitne cases, pass/fail, top defects (steps ke saath), skipped/not automated aur wajah, recommendation (Signed off / Conditional / Not signed off), report file paths.
+## 6. Final report (zaroori, iske baghair kaam poora nahi)
+Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
+1. `npm run signoff -- <module>` har module ke liye (`docs/signoff/` + evidence).
+2. Har DEF/OBS ke liye `scripts/evidence/bugs.spec.ts` mein ek screenshot test likho, phir `npm run evidence`.
+3. `docs/final-report/meta.json` bharo (file pehli `final-report` run par banti hai): verdict, signoff per module, coverage, manual.
+4. `npm run final-report` -> `docs/final-report/`: `<Project>-QA-Report.html` (bugs with screenshots, module/type results, all cases with filters), `all-test-cases.xlsx` (sheet per module + Defects), `all-test-cases.csv`.
+5. `npm run reports` (history).
+- Deliverables local files hain. Artifact/publish sirf tab jab user khud kahe.
+- Summary user ki zaban mein: cases, pass/fail, top defects, not automated, recommendation, file paths.
 - Final approval product owner/TPM ka; QA sirf recommendation deta hai.
-- Agar user ko kisi aur ko dikhana ho: Artifact/HTML page offer karo.
+- Partial ya environment-broken run se final report mat banao.
 
 ## 7. Speed aur quality rules
 - Time-box: ek baar explore, ek run, ek fix cycle. Perfection ke bajaye jaldi sign-off aur gaps likh do.

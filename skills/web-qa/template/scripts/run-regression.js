@@ -26,11 +26,11 @@ for (const f of fs.readdirSync(DOCS).filter((x) => x.endsWith('.csv'))) {
   const [, ...rows] = parseCsv(fs.readFileSync(path.join(DOCS, f), 'utf8'));
   for (const r of rows) {
     // r: 0 ID, 1 Module, 5 Priority, 10 Regression
-    if (r[10] !== 'Yes') continue;
-    if (priority && r[5] !== priority) continue;
-    if (module_ && r[1] !== module_) continue;
+    if (r[11] !== 'Yes') continue;
+    if (priority && r[6] !== priority) continue;
+    if (module_ && r[2] !== module_) continue;
     ids.push(r[0]);
-    modules.add(r[1]);
+    modules.add(r[2]);
   }
 }
 if (!ids.length) {

@@ -12,7 +12,8 @@ import fs from 'fs';
 import path from 'path';
 import { exec } from 'child_process';
 // Test case ki details docs/test-cases/*.md se aati hain (CSV ke liye)
-const { buildRows, toCsv, checkMaster } = require('../scripts/export-test-cases.js') as {
+const { buildRows, toCsv, checkMaster, typeMap } = require('../scripts/export-test-cases.js') as {
+  typeMap: () => Record<string, string>;
   buildRows: (module: string, sub: string, tests: { id: string; title: string }[]) => string[][];
   toCsv: (rows: string[][]) => string;
   checkMaster: () => string[];
@@ -258,12 +259,33 @@ export default class OfflineReporter implements Reporter {
       })
       .join('\n');
 
+    // "By type" summary: cases / pass / fail per Type (Type comes from the Type column of the test case doc)
+    const types = typeMap();
+    const byType = new Map<string, { total: number; passed: number; failed: number }>();
+    for (const r of rows) {
+      const t = types[`${g.module}/${g.sub}/${r.id}`] ?? 'Unspecified';
+      const c = byType.get(t) ?? { total: 0, passed: 0, failed: 0 };
+      c.total++;
+      if (r.status === 'passed') c.passed++;
+      if (r.status === 'failed' || r.status === 'timedOut') c.failed++;
+      byType.set(t, c);
+    }
+    const typeTable = `<h2>By type</h2><table style="border-collapse:collapse"><thead><tr><th align="left">Type</th><th>Cases</th><th>Pass</th><th>Fail (open bugs)</th></tr></thead><tbody>${[
+      ...byType.entries(),
+    ]
+      .map(
+        ([t, c]) =>
+          `<tr><td>${esc(t)}</td><td align="center">${c.total}</td><td align="center">${c.passed}</td><td align="center">${c.failed}</td></tr>`,
+      )
+      .join('')}</tbody></table>`;
+
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(pretty(g.sub))} Test Report ${esc(e.date)} ${esc(e.time)}</title><style>${STYLE}</style></head><body><main>
 <p class="meta"><a href="../index.html">&larr; All reports</a></p>
 <h1>${esc(pretty(g.module))} &rsaquo; ${esc(pretty(g.sub))}</h1>
 <div class="meta">Run: ${esc(e.date)} ${esc(e.time)} · duration ${durationSec}s · overall: ${esc(overall)} · click a screenshot to enlarge</div>
 <div class="sum"><div><b>${e.total}</b>total</div><div><b class="pass-t">${e.passed}</b>passed</div><div><b class="fail-t">${e.failed}</b>failed</div><div><b class="skip-t">${e.skipped}</b>skipped</div></div>
+${typeTable}
 ${cards}
 </main></body></html>`;
   }

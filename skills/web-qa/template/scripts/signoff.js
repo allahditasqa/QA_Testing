@@ -47,7 +47,7 @@ const DOCS = path.join(ROOT, 'docs', 'test-cases');
 const master = new Map(); // sub -> rows
 for (const f of fs.readdirSync(DOCS).filter((x) => x.endsWith('.csv'))) {
   const [, ...rows] = parseCsv(fs.readFileSync(path.join(DOCS, f), 'utf8'));
-  for (const r of rows) if (r[1] === module_) { if (!master.has(r[2])) master.set(r[2], []); master.get(r[2]).push(r); }
+  for (const r of rows) if (r[2] === module_) { if (!master.has(r[3])) master.set(r[3], []); master.get(r[3]).push(r); }
 }
 
 // ── per sub-module numbers
@@ -70,7 +70,7 @@ for (const sub of subs) {
   const notExec = Math.max(total - executed, 0);
   T += total; X += executed; P += passed; F += failed; N += notExec;
   tbl.push(`| ${pretty(sub)} | ${total} | ${executed} | ${passed} | ${failed} | ${notExec}${notExec ? ' (' + (res ? rows.filter((r) => !['passed', 'failed', 'timedOut'].includes(res[r[0]])).map((r) => r[0]).join(', ') : 'skipped') + ')' : ''} | ${executed ? Math.round((passed / executed) * 100) + '%' : '-'} |`);
-  for (const r of rows.filter((r) => r[5] === 'High')) {
+  for (const r of rows.filter((r) => r[6] === 'High')) {
     highTotal++;
     if (res && res[r[0]] === 'passed') highPassed++;
     else if (!res && !notExec && !failed) highPassed++; // results nahi, par sab pass

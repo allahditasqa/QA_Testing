@@ -13,26 +13,26 @@ Basic quality checks that run on every page listed in `test-data/site-map.json`.
 
 ## A. Page health
 
-| ID | Title | Priority | Preconditions | Steps | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC_SITEHEALTH_01 | Open every page in the site map and check it loads with a status below 400 and a page title | High | Site map is ready | 1. Open each page in the site map. | Every page answers with a status below 400 and has a non-empty title. |
-| TC_SITEHEALTH_02 | Open every page and check there are no JavaScript errors in the browser console | Medium | Site map is ready | 1. Open each page. 2. Read the browser console. | No console errors and no uncaught errors. |
-| TC_SITEHEALTH_03 | Open every page and check no network request fails or returns status 400 or above | High | Site map is ready | 1. Open each page. 2. Watch all network requests. | No request fails and none returns 400 or above. |
-| TC_SITEHEALTH_04 | Open every page and check every image on the page loads | Medium | Site map is ready | 1. Open each page. 2. Scroll to the bottom. | Every image has loaded and none is broken. |
+| ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC_SITEHEALTH_01 | Stability | Open every page in the site map and check it loads with a status below 400 and a page title | High | Site map is ready | 1. Open each page in the site map. | Every page answers with a status below 400 and has a non-empty title. |
+| TC_SITEHEALTH_02 | Stability | Open every page and check there are no JavaScript errors in the browser console | Medium | Site map is ready | 1. Open each page. 2. Read the browser console. | No console errors and no uncaught errors. |
+| TC_SITEHEALTH_03 | Stability | Open every page and check no network request fails or returns status 400 or above | High | Site map is ready | 1. Open each page. 2. Watch all network requests. | No request fails and none returns 400 or above. |
+| TC_SITEHEALTH_04 | UI | Open every page and check every image on the page loads | Medium | Site map is ready | 1. Open each page. 2. Scroll to the bottom. | Every image has loaded and none is broken. |
 
 ## B. Responsive
 
-| ID | Title | Priority | Preconditions | Steps | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC_SITEHEALTH_05 | Open every page on a mobile (375 px wide) screen and check the page does not scroll sideways | Medium | Site map is ready | 1. Set the screen to 375 px wide. 2. Open each page. | The page content is not wider than the screen. |
-| TC_SITEHEALTH_06 | Open every page on a tablet (768 px wide) screen and check the page does not scroll sideways | Low | Site map is ready | 1. Set the screen to 768 px wide. 2. Open each page. | The page content is not wider than the screen. |
+| ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC_SITEHEALTH_05 | Compatibility | Open every page on a mobile (375 px wide) screen and check the page does not scroll sideways | Medium | Site map is ready | 1. Set the screen to 375 px wide. 2. Open each page. | The page content is not wider than the screen. |
+| TC_SITEHEALTH_06 | Compatibility | Open every page on a tablet (768 px wide) screen and check the page does not scroll sideways | Low | Site map is ready | 1. Set the screen to 768 px wide. 2. Open each page. | The page content is not wider than the screen. |
 
 ## C. Links and accessibility
 
-| ID | Title | Priority | Preconditions | Steps | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC_SITEHEALTH_07 | Collect the internal links from every page and check each one answers with a status below 400 | High | Site map is ready | 1. Open each page. 2. Collect the internal links. 3. Request each link. | No internal link returns 400 or above. |
-| TC_SITEHEALTH_08 | Open every page and check basic accessibility: page language, image alt text, form field labels and a main heading | Low | Site map is ready | 1. Open each page. 2. Check lang, image alt, field labels and h1. | The page has a language, images have alt, fields have labels and there is an h1. |
+| ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC_SITEHEALTH_07 | Functional | Collect the internal links from every page and check each one answers with a status below 400 | High | Site map is ready | 1. Open each page. 2. Collect the internal links. 3. Request each link. | No internal link returns 400 or above. |
+| TC_SITEHEALTH_08 | Accessibility | Open every page and check basic accessibility: page language, image alt text, form field labels and a main heading | Low | Site map is ready | 1. Open each page. 2. Check lang, image alt, field labels and h1. | The page has a language, images have alt, fields have labels and there is an h1. |
 
 ## Summary
 

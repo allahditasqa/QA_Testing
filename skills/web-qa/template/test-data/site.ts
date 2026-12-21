@@ -17,6 +17,8 @@ export function loadPages(): SitePage[] {
 // Console / network ke jo errors ignore karne hain (third-party noise). Zarurat par yahan regex jodo.
 export const IGNORED_ERRORS: RegExp[] = [
   /favicon\.ico/i,
+  // Test server runs on plain HTTP (LAN IP), so Chrome ignores the COOP header. Disappears on HTTPS
+  /Cross-Origin-Opener-Policy header has been ignored/i,
   /google-analytics|googletagmanager|doubleclick|hotjar|clarity\.ms/i,
 ];
 

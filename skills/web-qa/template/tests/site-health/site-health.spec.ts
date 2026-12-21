@@ -160,7 +160,7 @@ test.describe('Site health', () => {
           document.querySelectorAll<HTMLInputElement>(
             'input:not([type=hidden]):not([type=submit]):not([type=button]), select, textarea',
           ),
-        ).filter((f) => f.offsetParent !== null);
+        ).filter((f) => f.offsetParent !== null && f.getAttribute('aria-hidden') !== 'true'); // aria-hidden fields (hidden file inputs) are not read by screen readers
         const unlabeled = fields.filter(
           (f) =>
             !f.getAttribute('aria-label') &&

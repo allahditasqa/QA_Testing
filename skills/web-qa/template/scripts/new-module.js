@@ -45,8 +45,8 @@ Is sub-module ka 2-3 line ka taaruf.
 
 ## A. Group name
 
-| ID | Title | Priority | Preconditions | Steps | Expected result |
-| --- | --- | --- | --- | --- | --- |
+| ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
 
 > ID format: \`${idPrefix}_01\`, \`${idPrefix}_02\` ... Title simple English mein, data ke saath. Rules: docs/TEST_CASE_STANDARD.md
 > Cases likhne ke baad: \`npm run cases:csv\` (master CSV) aur \`npm run cases:check\`.
