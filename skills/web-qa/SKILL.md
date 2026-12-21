@@ -67,6 +67,10 @@ Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
 - Final approval product owner/TPM ka; QA sirf recommendation deta hai.
 - Partial ya environment-broken run se final report mat banao.
 
+## 6b. Bugs portal par report
+Final report ke baad user se pucho. Haan ho to `sr-qa` skill ki `references/bug-portal.md` follow karo (website = **Web apps** section,
+current sprint, Type Bug, severity, developer, QA). Tickets banane se pehle list dikha kar confirm lo.
+
 ## 7. Speed aur quality rules
 - Time-box: ek baar explore, ek run, ek fix cycle. Perfection ke bajaye jaldi sign-off aur gaps likh do.
 - Locators sirf `pages/` mein; `getByRole/getByLabel/getByPlaceholder` pehle. Hard `waitForTimeout` nahi.

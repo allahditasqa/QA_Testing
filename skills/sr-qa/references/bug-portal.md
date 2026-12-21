@@ -1,0 +1,50 @@
+# Reporting bugs to the team bug portal
+
+Do this after testing, when the user wants the defects reported. Creating tickets is visible to the whole team:
+never create one without a clear yes for the exact list.
+
+## Setup (once per computer)
+`~/.claude/qa-portal.json` (local only, never in git):
+```json
+{ "url": "<portal address>", "status": "qa bugs", "qa": "<reporting QA name as shown in the portal>" }
+```
+If the file is missing, ask the user for these values and write it.
+
+## Browser
+Use **Claude in Chrome** (the user's own Chrome, already signed in). If it shows a login page, ask the user to sign
+in themselves; never type a password. If Chrome is not connected, tell the user to connect the extension.
+
+## Ask before reporting
+1. Which app (project name)?
+2. Which sprint? Default: the current (active) sprint. A finished sprint takes no new tickets.
+3. Which developer? Default: the developer listed in the sprint's Team.
+4. Reporting QA: default from the config file.
+
+## Where
+- Android / iOS app -> **Mobile apps**; website or web app -> **Web apps**; game -> **Games**.
+- Find the project with the filter box -> open it -> current sprint -> **View tickets** -> **Add ticket**.
+- Project or active sprint not found: stop and ask. Do not create projects or sprints.
+
+## Ticket fields
+| Field | Value |
+| --- | --- |
+| Title (first screen, one line per ticket) | `[Screen or feature] what is wrong` |
+| Description | Steps to reproduce, Expected, Actual, URL or build, device/browser, defect ID |
+| Type | **Bug** |
+| Severity (the priority) | Critical -> Urgent, High -> High, Medium -> Normal, Low -> Low |
+| Tag | the test type (Functional, UI, Performance ...) |
+| Developer | chosen developer |
+| QA | reporting QA |
+| Status | from the config file (default `Qa bugs`) |
+| Start / End | today |
+| Attach files | the bug screenshot from `docs/final-report/screenshots/` |
+
+The form has two steps: titles, then **Next** shows the fields. Nothing is created until **Generate**.
+
+## Steps
+1. Read `docs/defects/*.md`. Only open confirmed `DEF_` bugs; `OBS_` only if the user asks.
+2. Check the project's existing tickets; skip duplicates and say which.
+3. Show a table (title, severity, test type, developer, QA, sprint, screenshot) and ask to create exactly these.
+4. After a yes, fill the form, check every field, press **Generate** once.
+5. Confirm the tickets appear, and write each ticket number in the defect log status (e.g. `Open (ticket #12)`).
+Never press Delete, Start timer or change other people's tickets.

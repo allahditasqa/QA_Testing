@@ -41,6 +41,11 @@ The work is not finished without these local files in `docs/final-report/`:
   (`docs/test-cases/*.csv`, `reports/history.json`, `docs/defects/*.md`, screenshots named by defect ID).
 - No artifact or publishing unless the user asks.
 
+## Report bugs to the team portal (web, Android, iOS, games)
+After the final report, ask: "Bugs portal par report kar doon?" and follow `references/bug-portal.md`
+(current sprint of the matching app, Type Bug, severity, developer, reporting QA, today's date).
+Always show the list and get a yes before creating tickets.
+
 ## Foundation
 - Git + CI, smoke suite on every build.
 - `@smoke` and `@regression` tags.
