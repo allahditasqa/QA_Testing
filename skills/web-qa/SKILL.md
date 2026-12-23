@@ -97,7 +97,7 @@ Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
 - Partial ya environment-broken run se final report mat banao.
 
 ## 6b. Bugs portal par report
-Final report ke baad user se pucho. Haan ho to `sr-qa` skill ki `references/bug-portal.md` follow karo (website = **Web apps** section,
+Testing ke baad bugs hon to user se pucho: relevant project ke current sprint ke To Do mein add karne hain? Haan ho to `sr-qa` skill ki `references/bug-portal.md` follow karo (website = **Web apps** section,
 current sprint, Type Bug, severity, developer, QA). Tickets banane se pehle list dikha kar confirm lo.
 
 ## 7. Speed aur quality rules

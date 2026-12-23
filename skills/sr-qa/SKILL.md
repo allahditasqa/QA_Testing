@@ -82,7 +82,8 @@ Every run writes new files (`DD-MM-YYYY_HH-mm-ss`): never overwrite or delete an
 - No artifact or publishing unless the user asks.
 
 ## Report bugs to the team portal (web, Android, iOS, games)
-After the final report of a full run, ask: "Bugs portal par report kar doon?" and follow `references/bug-portal.md`
+After any testing run with bugs, ask whether to add them to the team portal (relevant project, current sprint, To Do)
+and follow `references/bug-portal.md`
 (current sprint of the matching app, Type Bug, severity, developer, reporting QA, today's date).
 Always show the list and get a yes before creating tickets.
 

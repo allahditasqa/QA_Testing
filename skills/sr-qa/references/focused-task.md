@@ -16,8 +16,8 @@ steps in the test project's own `CLAUDE.md` and `docs/QA_PROCESS.md`.
 
 **Never switched off:** every rule in the "Safety rules" / section 0 of the skills, and every ask-first, consent, backup and
 restore step in any reference file. Examples: permission, read-only production, no live ads, sandbox purchases, credentials,
-load, no CAPTCHA / OTP bypass, ask before `pm clear` or uninstall, restore device settings and Remote Config. Do not suggest
-the bug portal by yourself; if the user wants tickets, both yes answers of `references/bug-portal.md` are needed.
+load, no CAPTCHA / OTP bypass, ask before `pm clear` or uninstall, restore device settings and Remote Config. If bugs were
+found, ask at the end about the bug portal; tickets need both yes answers of `references/bug-portal.md`.
 
 ## Rules
 1. Say the scope in one line, then start: "Scope: Login screen, functional + UI. Not included: everything else."

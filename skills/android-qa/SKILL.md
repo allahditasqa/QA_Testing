@@ -109,6 +109,6 @@ Bugs go in `docs/defects/<lane>.md`:
 1. `node scripts/build-final-report.js`, then write the verdict, sign-off per lane, coverage and manual items in
    `docs/final-report/meta.json` and build again. Output: HTML, Excel (sheet per lane), CSV, screenshots. Local files only; each build and script run adds new dated files, older ones stay.
 2. Recommend Signed off / Conditional / Not signed off. The Product Owner approves.
-3. Ask "Bugs portal par report kar doon?" and follow `references/bug-portal.md` of the `sr-qa` skill
+3. Ask "Bugs portal par current sprint ke To Do mein add kar doon?" and follow `references/bug-portal.md` of the `sr-qa` skill
    (Mobile apps, or Games for a game).
 4. Add generic learnings as described in the `sr-qa` learning loop (public repo: no app or company details).

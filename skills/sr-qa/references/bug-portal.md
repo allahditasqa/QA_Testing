@@ -1,11 +1,13 @@
 # Reporting bugs to the team bug portal
 
-Do this after testing, when the user wants the defects reported. Creating tickets is visible to the whole team:
+After **every** testing run that found bugs (full or focused), ask at the end whether to add them to the portal, in the
+relevant project, current sprint, **To Do**. Creating tickets is visible to the whole team:
 never create one without a clear yes for the exact list.
 
 ## Consent first (always)
 Two separate yes answers, every time:
-1. **Before opening the portal:** ask "Kya ye bugs portal par report karne hain?" (show the bug count).
+1. **Before opening the portal:** ask "Testing ho gai, N bugs mile. Inhein <portal name> mein <project> ke current sprint
+   ke To Do mein add kar doon?" (portal name from the config file).
    No, unclear or no answer -> do not open the portal and do not report. Keep the bugs in `docs/defects/`.
 2. **Before pressing Generate:** show the exact ticket list and ask again. The user may drop or edit bugs.
 A yes from an earlier project, session or a config file never counts.
@@ -13,7 +15,7 @@ A yes from an earlier project, session or a config file never counts.
 ## Setup (once per computer)
 `~/.claude/qa-portal.json` (local only, never in git):
 ```json
-{ "url": "<portal address>", "status": "qa bugs", "qa": "<reporting QA name as shown in the portal>" }
+{ "name": "<portal name>", "url": "<portal address>", "status": "To Do", "qa": "<reporting QA name as shown in the portal>" }
 ```
 If the file is missing, ask the user for these values and write it.
 
@@ -22,7 +24,7 @@ Use **Claude in Chrome** (the user's own Chrome, already signed in). If it shows
 in themselves; never type a password. If Chrome is not connected, tell the user to connect the extension.
 
 ## Ask before reporting
-1. Which app (project name)?
+1. Which project? Take the one that matches the tested app or site and name it in the question; ask if unsure.
 2. Which sprint? Default: the current (active) sprint. A finished sprint takes no new tickets.
 3. Which developer? Default: the developer listed in the sprint's Team.
 4. Reporting QA: default from the config file.
@@ -42,7 +44,7 @@ in themselves; never type a password. If Chrome is not connected, tell the user 
 | Tag | the test type (Functional, UI, Performance ...) |
 | Developer | chosen developer |
 | QA | reporting QA |
-| Status | from the config file (default `Qa bugs`) |
+| Status | from the config file (default **To Do**) |
 | Start / End | today |
 | Attach files | the bug screenshot from `docs/final-report/screenshots/` |
 
