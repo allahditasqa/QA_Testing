@@ -38,9 +38,9 @@ in themselves; never type a password. If Chrome is not connected, tell the user 
 | Field | Value |
 | --- | --- |
 | Title (first screen, one line per ticket) | `[Screen or feature] what is wrong` |
-| Description | Steps to reproduce, Expected, Actual, URL or build, device/browser, defect ID |
+| Description | Steps to reproduce, Expected, Actual, user impact, URL or build, device/browser, defect ID |
 | Type | **Bug** |
-| Severity (the priority) | Critical -> Urgent, High -> High, Medium -> Normal, Low -> Low |
+| Severity (the priority) | Priority agreed in triage: P1 -> Urgent, P2 -> High, P3 -> Normal, P4 -> Low. None agreed: Critical -> Urgent, High -> High, Medium -> Normal, Low -> Low |
 | Tag | the test type (Functional, UI, Performance ...) |
 | Developer | chosen developer |
 | QA | reporting QA |

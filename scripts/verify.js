@@ -27,6 +27,14 @@ for (const f of files) {
 const master = fs.readFileSync(path.join(root, 'skills/sr-qa/SKILL.md'), 'utf8');
 for (const skill of fs.readdirSync(path.join(root, 'skills')))
   if (skill !== 'sr-qa' && !master.includes(`| \`${skill}\` |`)) problems.push(`${skill}: not listed in sr-qa/SKILL.md`);
+// Every skill and agent has a job description; agents carry their own "## Job" part too
+const roles = fs.readFileSync(path.join(root, 'skills/sr-qa/references/team-roles.md'), 'utf8');
+for (const skill of fs.readdirSync(path.join(root, 'skills')))
+  if (!roles.includes(`### \`${skill}\``)) problems.push(`${skill}: no job description in sr-qa/references/team-roles.md`);
+for (const file of fs.readdirSync(path.join(root, 'agents')).filter((f) => f.endsWith('.md'))) {
+  if (!roles.includes(`| \`${path.basename(file, '.md')}\` |`)) problems.push(`${file}: no job description in sr-qa/references/team-roles.md`);
+  if (!/^## Job\r?$/m.test(fs.readFileSync(path.join(root, 'agents', file), 'utf8'))) problems.push(`${file}: "## Job" part is missing`);
+}
 try {
   execFileSync(process.execPath, [path.join(root, 'skills/sr-qa/scripts/skill-audit.js')], { encoding: 'utf8' });
 } catch (e) {

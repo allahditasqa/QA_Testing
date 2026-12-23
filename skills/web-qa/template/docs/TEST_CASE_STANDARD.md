@@ -39,7 +39,7 @@ Har file in sections ke saath, isi order mein:
 | ID | Type | Title | Priority | Preconditions | Steps | Expected result |
 | --- | --- | --- | --- | --- | --- | --- |
 
-**Type** (right after ID): Functional, UI, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission, Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO. Same ID keeps the same type. Smoke, Regression, Negative, Retest and Exploratory are run labels, not types: Smoke = High priority, Negative = group heading (`## C. Negative`).
+**Type** (right after ID): Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission, Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config. Same ID keeps the same type. Smoke, Regression, Negative, Retest and Exploratory are run labels, not types: Smoke = High priority, Negative = group heading (`## C. Negative`).
 
 - **ID:** upar wala rule.
 - **Title:** ek chhota sentence. "User can ..." ya "System shows ..." jaisa.
@@ -56,6 +56,10 @@ Har file in sections ke saath, isi order mein:
 4. Numbers jo badalte rehte hain (counts, dates) hardcode mat karo; relation likho ("All = sum of statuses").
 5. Test cases read-only rakho jahan data live ho (create/delete nahi).
 6. Naya case add karo to ID naya do, purane ID kabhi reuse nahi.
+7. Expected result requirement ya design se aata hai, app dekh kar nahi. Requirement na ho to result Observed hai.
+8. Har case kisi requirement ya journey se juda ho: ID `docs/requirements.md` ki row mein likho, phir `npm run trace`.
+9. High risk condition: kam se kam ek negative ya boundary case. Technique plan ke section 4a mein likhi ho.
+10. Case fail ho sakta ho: socho kaun sa bug pakrega. Jawab na ho to case ki zarurat nahi.
 
 ## 4. Naya sub-module add karne ka checklist
 - [ ] `docs/test-cases/<module>-<submodule>.md` is format mein likhi

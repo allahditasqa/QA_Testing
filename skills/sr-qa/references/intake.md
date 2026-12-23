@@ -18,7 +18,7 @@ First the permission rule: is it the user's own product, or do they have permiss
 - **Web**: open the start page once. Note: login, ads, payment or premium, languages, forms, API calls in the network tab.
 - **APK**: read it on the computer, nothing on the phone: `aapt dump badging app.apk` (in the Android build-tools) shows package, version, languages,
   permissions. `com.android.vending.BILLING` = sells something. `com.google.android.gms.permission.AD_ID` = ads or analytics likely.
-- Find the domain in `domains.md`.
+- Find the domain in `domains.md`. Guess the main user and the 3 to 7 critical journeys (`product-quality.md`): they decide which types get **R**.
 
 ## 2. Checklist
 Show it in the user's language, in one message, with one line on top: what the product is and what was found.
@@ -28,7 +28,7 @@ Mark each type: **R** recommended (with the reason found), empty = possible, **-
 |---|---|---|
 | | **A. Basics** | |
 | 1 | Functional | Main flows, forms, buttons, wrong input |
-| 2 | UI | Layout, states, design (Figma if given) |
+| 2 | UI and usability | Layout, states, design (Figma if given); can a new user finish the main task? |
 | 3 | Content | Text, images, links, placeholders |
 | 4 | Stability | Crashes, ANR, console errors, bad network |
 | | **B. Users and devices** | |
@@ -51,7 +51,7 @@ Below the table: "Only on request: Load, Unit, SEO, Exploratory session, Retest 
 Then ask three things in the same message:
 1. Which numbers? ("1,2,5", "recommended", or "sab")
 2. Depth: **Smoke** (only the most important cases) or **Full**?
-3. Anything to leave alone, and what is missing for the chosen types (table below).
+3. Anything to leave alone, what must never go wrong in this product, and what is missing for the chosen types (table below).
 
 If a question tool with buttons is available (`AskUserQuestion`): show the table in chat first, then one multi-select question per group A to D, with
 the recommended options first. No button tool: the numbered table is enough.
@@ -79,7 +79,7 @@ Rules
 | Load | Test server, written yes, goal in numbers | Not done |
 
 ## 4. Confirm in 3 lines, then start
-"Test hoga: Functional, UI, Ads (Full). Nahi hoga: baqi sab. Chahiye: test account; baghair us ke login ke andar wale screens Not tested."
+"Test hoga: Functional, UI, Ads (Full). Sab se pehle: signup aur payment (High risk). Nahi hoga: baqi sab. Chahiye: test account; baghair us ke login ke andar wale screens Not tested."
 This confirmation is the plan approval of `workflow.md`; the user's choice was the yes, so go on without another question unless
 something needed is missing or a step needs its own consent.
 
@@ -87,13 +87,13 @@ something needed is missing or a step needs its own consent.
 - Follow `web-qa` or `android-qa`, but run only the lanes, scripts and case files of the chosen types. "Mandatory" lanes (policy, ads,
   audit, site-health) run only when their type was chosen or all types were chosen. **Safety rules and consent steps are never optional.**
 - Exploring screens is allowed as far as the chosen types need it.
-- Order: Stability and Functional smoke first. If the build is unusable, stop and tell the user.
+- Order: Stability and Functional smoke first, then by risk (`test-design.md` section 1). If the build is unusable, stop and tell the user.
 - Smoke = High cases of the chosen types. Full = all their cases.
 - How to test each type: `test-types.md`, `type-details.md`, `ads-apps.md`, `subscriptions.md`, `firebase.md`, `policies.md`.
 - A problem of a type that was not chosen: one line under "Also noticed". A crash, data leak or wrong charge is told at once.
 - The user may add or drop a type at any time: update the plan line and go on.
 
 ## 6. Report
-- Results by chosen type, bugs, and what could not be tested and why.
+- Critical journeys first (works / broken / not tested), then results by chosen type, bugs with user impact, and what could not be tested and why.
 - A line "Not selected by the user: ..." with all other types, so nobody thinks they passed.
 - The verdict names its scope: "Signed off for Functional and UI only". A release sign-off needs all types that fit the product.

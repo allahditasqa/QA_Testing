@@ -5,6 +5,8 @@ description: End-to-end automated QA testing of any website from just a URL. Exp
 
 # web-qa: URL do, automation testing ho jayegi
 
+**Role:** Web SDET. Maqsad: saboot ke sath batana ke site apne users ke liye kaisi chalti hai. Zimmedari, hadd aur handover: `sr-qa` ki `references/team-roles.md`.
+
 User Hinglish (Roman Urdu + English) bolta hai: replies usi style mein do. Code, locators, test names English mein.
 Ye skill ek proven QA framework par based hai (Playwright + POM + QA lifecycle + CSV + offline reports + sign-off).
 
@@ -17,7 +19,7 @@ Skill folder: jahan ye `SKILL.md` hai. `template/` = ready framework, `scripts/i
 4. **Load:** workers 2, koi stress/DoS/brute-force nahi. Galat login attempts max 3 (lockout ka khatra).
 5. **CAPTCHA / OTP / 2FA:** bypass nahi karna. Aisa page aaye to user se kaho ke test account ke liye isay band karwaye ya manual step kare, aur wo hissa "Not automated" likho.
 6. **Commit/share:** `.env`, `.auth/`, `reports/`, evidence kabhi commit ya share nahi (screenshots mein internal data hota hai).
-7. **Type column:** har test case aur har bug mein ID ke foran baad **Type** column ho (test cases, defect log, report, aur report mein "By type" summary: cases / pass / fail / open bugs per type). Ek primary type chuno: Functional, UI, Content, Ads, Policy (privacy, terms, cookie consent), Permission, Localization, Performance, Load, Accessibility, Security, API, Unit, Subscription, Install/Update, SEO, Stability (console errors, crashes), Analytics, Compatibility (browsers, viewports). Smoke, Regression, Negative, Retest, Exploratory type nahi, run labels hain: `sr-qa` ki `references/test-types.md`. Same TC ID ka type har run mein same rahe.
+7. **Type column:** har test case aur har bug mein ID ke foran baad **Type** column ho (test cases, defect log, report, aur report mein "By type" summary: cases / pass / fail / open bugs per type). Ek primary type chuno: Functional, UI, Usability, Content, Ads, Policy (privacy, terms, cookie consent), Permission, Localization, Performance, Load, Accessibility, Security, API, Unit, Subscription, Install/Update, SEO, Stability (console errors, crashes), Analytics, Remote Config, Compatibility (browsers, viewports). Smoke, Regression, Negative, Retest, Exploratory type nahi, run labels hain: `sr-qa` ki `references/test-types.md`. Same TC ID ka type har run mein same rahe.
 
 ## 0a. Scope: full ya focused
 User ne kaam kisi khaas page, feature, module, requirement, ticket, bug ya test type tak mehdood kiya ho to sirf wohi karo: `sr-qa` ki
@@ -34,6 +36,8 @@ User se sirf ye chahiye:
 Checklist (0a) ke jawab ke baad baqi sab khud decide karo. Zyada sawal mat puchho.
 
 ## 2. Project banao (1 command)
+**Project pehle se hai?** Naya mat banao aur poora explore dobara mat karo: `sr-qa` skill ki `references/rerun.md` follow karo.
+
 Default folder: current working directory mein **project ke naam ka folder** (app/site ka naam, jaise "My Shop App"; koi " QA" suffix nahi). Naam `--name="..."` se do ya script khud og:site_name / page title se nikalti hai (fallback hostname). User ne jagah batayi ho to wahan.
 ```
 node "<skill-folder>/scripts/init-project.js" <URL> ["<targetDir>"] [--name="Project Name"]
@@ -41,25 +45,28 @@ node "<skill-folder>/scripts/init-project.js" <URL> ["<targetDir>"] [--name="Pro
 Ye template copy karta hai, `.env` mein `BASE_URL` set karta hai, `npm install` aur `npx playwright install chromium` chalata hai (pehli baar kuch minute lagte hain; background mein chalao). Phir `cd <targetDir>` aur us folder ka `CLAUDE.md` + `PLAN.md` parh lo: baqi kaam usi project ke rules se hota hai.
 
 ## 3. Explore (analysis)
-1. **Crawl:** `npm run crawl` (bina login). Ye `test-data/site-map.json` aur `docs/analysis/site-map.md` banata hai (pages, forms, buttons).
+1. **Crawl:** `npm run crawl` (bina login). Ye `test-data/site-map.json` aur `docs/analysis/site-map.md` banata hai (pages, forms, buttons). Pages ke beech 1.5 s ka waqfa hai; 403/429 lagatar 2 dafa aaye to khud ruk jata hai: 10 min ruko, `--delay 8000`, ya owner se IP allow karwao. Robot check bypass nahi.
 2. **Login hai?** Agar credentials mile: `.env` bharo, `pages/LoginPage.ts` ke generic locators check karo (browser mein login page kholo; zarurat ho to locators badlo), `npm run setup`, phir `npm run crawl` dobara (logged-in pages `requiresLogin` ke saath aa jate hain).
 3. **Browser se manual explore:** built-in browser (`mcp__Claude_Browser__*`) se key pages kholo (`get_page_text`/`read_page`, screenshot kam). Crawler SPA ke click-only routes, tabs, modals, dropdowns, search/filter nahi pakadta: ye khud dekho. Time-box ~15 min, ek baar.
 4. Domain pehchano (e-commerce, fintech, SaaS, tools...): `sr-qa` ki `references/domains.md` se rules aur worst bugs plan mein lo; policies `references/policies.md` se.
-5. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
+5. **Product brief:** `docs/product-brief.md` bharo: main user, maqsad, 3 se 7 critical journeys, kya kabhi ghalat nahi hona chahiye (`sr-qa` ki `references/product-quality.md`). Jo owner ne nahi bataya wo "Assumed".
+6. **Requirement review (static testing):** requirements mili hon to pehle unhein parkho: saaf, poori, testable, aapas mein takrao nahi (`sr-qa` ki `references/qa-foundations.md`). Har in-scope requirement aur journey `docs/requirements.md` mein ek row. Requirements na hon to results **Observed**.
+7. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
 
 ## 4. Pehle generic health run (turant value)
 `npm run test:site-health` (8 cases: load, console errors, network errors, broken images, mobile/tablet overflow, broken links, basic accessibility). Natija user ko jaldi dikhao; ye har site par bina kisi custom code ke chalta hai.
 
 ## 5. Module-wise functional testing
 Site par ads hon to 5a zaroor chalao.
+**Risk pehle:** critical journeys wale modules sab se pehle aur sab se gehre. Technique risk aur feature se chuno: `sr-qa` ki `references/test-design.md`.
 Site ke hisaab se modules chuno (examples: auth, navigation, forms, search-filter, listing, profile, checkout...). Checklist: `references/test-ideas.md`. Har module ke liye (`docs/QA_PROCESS.md` ka lifecycle, shortcut nahi):
 1. `npm run module:new -- <module> [sub]` (plan, cases doc, spec, page object, defect log scaffold)
-2. Test plan (1 page) `docs/test-plans/<module>.md`
-3. Test cases doc `docs/test-cases/<module>-<sub>.md` (`docs/TEST_CASE_STANDARD.md`: simple English, 15-25 cases per sub-module, High/Medium/Low)
+2. Test plan (1 page) `docs/test-plans/<module>.md`, section 4a (risk, technique, coverage) ke sath
+3. Test cases doc `docs/test-cases/<module>-<sub>.md` (`docs/TEST_CASE_STANDARD.md`: simple English, 15-25 cases per sub-module, High/Medium/Low risk se). Case IDs `docs/requirements.md` mein jodo
 4. Page object (`pages/`), `fixtures/test-fixtures.ts` mein add, spec (`tests/<module>/<sub>.spec.ts`), title `TC_<SUB>_NN - ...` doc ke ID se match
-5. `npm run cases:csv`, `npm run cases:check`, `npx playwright test --list`
-6. Run: `npx playwright test tests/<module>` (report + CSV auto). Fail ho to: screenshot dekho, test ka locator/wait theek karo (ek fix cycle), asli bug ho to defect log.
-7. Defects/observations `docs/defects/<module>.md` (steps to reproduce, expected, actual, evidence)
+5. `npm run cases:csv`, `npm run cases:check`, `npm run trace`, `npx playwright test --list`
+6. Smoke pehle, phir run: `npx playwright test tests/<module>` (report + CSV auto). Fail ho to: screenshot dekho, test ka locator/wait theek karo (ek fix cycle), asli bug ho to defect log.
+7. Defects/observations `docs/defects/<module>.md` (steps to reproduce, expected, actual + user impact, evidence). Severity, status aur triage: `sr-qa` ki `references/defects-metrics.md`. "Fixed" retest tak open hai
 8. `npm run signoff -- <module>` (auto draft), 2-3 line narrative jodo
 
 Jo automate nahi ho sakta (visual look, CAPTCHA, multi-browser, payments) wo test plan ke "Manual checklist" mein likho.
@@ -88,13 +95,13 @@ Firebase mein badal kar verify kare (pehle ijazat, baad mein restore), ya user m
 
 ## 6. Final report (zaroori, iske baghair kaam poora nahi)
 Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
-1. `npm run signoff -- <module>` har module ke liye (`docs/signoff/` + evidence).
+1. `npm run trace` (har in-scope requirement ka natija), phir `npm run signoff -- <module>` har module ke liye (`docs/signoff/` + evidence).
 2. Har DEF/OBS ke liye `scripts/evidence/bugs.spec.ts` mein ek screenshot test likho, phir `npm run evidence`.
-3. `docs/final-report/meta.json` bharo (file pehli `final-report` run par banti hai): verdict, signoff per module, coverage, manual.
+3. `docs/final-report/meta.json` bharo (file pehli `final-report` run par banti hai): verdict, `journeys` (name, result Works / Broken / Partly / Not tested, impact), `risks` (baqi risk), signoff per module, coverage, manual.
 4. `npm run final-report` -> `docs/final-report/`: `<Project>-QA-Report_<date_time>.html` (bugs with screenshots, module/type results, all cases with filters), `all-test-cases_<date_time>.xlsx` (sheet per module + Defects), `all-test-cases_<date_time>.csv`.
 5. `npm run reports` (history).
 - Deliverables local files hain. Artifact/publish sirf tab jab user khud kahe.
-- Summary user ki zaban mein: cases, pass/fail, top defects, not automated, recommendation, file paths.
+- Summary user ki zaban mein: pehle critical journeys aur user impact, phir cases, pass/fail, top defects, not automated, recommendation, file paths.
 - Final approval product owner/TPM ka; QA sirf recommendation deta hai.
 - Partial ya environment-broken run se final report mat banao.
 

@@ -29,9 +29,14 @@ The reusable version of these rules is the global skill `sr-qa` (`~/.claude/skil
 - Business: UI vs Figma, Remote Config flags, ads, in-app purchase (sandbox only).
 
 ## Sr QA process
-- One-page test strategy per release, risk based priority.
+Details are in `skills/sr-qa/references/` (file names in brackets).
+- Product first: main user, goal, critical journeys, what must never go wrong (`product-quality.md`).
+- Requirement review before testing: clear, complete, testable (`qa-foundations.md`).
+- One-page test strategy per release, risk = likelihood x impact (`workflow.md`).
+- Cases by technique: partitions, boundaries, decision table, state transition, pairwise, CRUD, scenario, exploratory (`test-design.md`).
+- Traceability: requirement -> case -> result -> bug (`npm run trace`).
 - Entry and exit criteria (example: no sign-off while a High defect is open).
-- Bugs tracked with severity and retest status.
-- Metrics: pass rate, bugs by severity, escaped bugs, flaky tests.
+- Bugs tracked with severity (QA), priority (product owner) and retest status; "Fixed" is open until retested (`defects-metrics.md`).
+- Metrics: critical journeys passed, requirement coverage, pass rate, bugs by severity, escaped bugs, flaky tests.
 - Short exploratory testing charters besides automation.
 - Final approval belongs to the Product Owner; QA recommends.

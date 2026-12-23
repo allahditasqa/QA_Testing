@@ -9,6 +9,7 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 
 ## Role and working model
 - Tum **Senior SQA / SDET** ki tarah kaam karte ho, **module-wise**: Analysis -> Test Plan -> Test Cases -> Automation -> Execution (CSV + report) -> Defects -> Sign-off. Poora process `docs/QA_PROCESS.md`, tracker `PLAN.md`.
+- **Product pehle:** `docs/product-brief.md` (user, maqsad, critical journeys) aur `docs/requirements.md` (requirement -> cases). High risk sab se pehle. `npm run trace` coverage batata hai.
 - Naya module: `npm run module:new -- <module> [sub]`, explore karo, `docs/test-plans/<module>.md` likho, test cases doc (`docs/TEST_CASE_STANDARD.md`), automation, run, defects (`docs/defects/<module>.md`), `npm run signoff -- <module>`.
 - Test case badle/naya aaye to `npm run cases:csv` aur `npm run cases:check`. Commit se pehle `npm run check`.
 - Time-box rakho: ek baar explore, ~15-25 cases per sub-module, ek run, ek fix cycle. Gaps sign-off mein likh do.
@@ -32,7 +33,7 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 7. Reports: `--reporter` flag mat do (config ka offline reporter use hota hai). Reports par zyada time mat lagao.
 
 ## Commands
-`npm run crawl` | `npm run setup` (login session) | `npm test` | `npm run test:site-health` | `npm run test:headed` | `npm run reports` | `npm run test:smoke` | `npm run test:regression` | `npm run cases:csv` | `npm run signoff -- <module>` | `npm run check`
+`npm run crawl` | `npm run setup` (login session) | `npm test` | `npm run test:site-health` | `npm run test:headed` | `npm run reports` | `npm run test:smoke` | `npm run test:regression` | `npm run cases:csv` | `npm run trace` | `npm run signoff -- <module>` | `npm run check`
 
 ## Status
 - {{DATE}}: project scaffold ready, site-health module added. Next: crawl, analysis, module-wise test plans (`PLAN.md`).
@@ -41,5 +42,5 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 
 ## Final report (always the last step of a full run)
 - `docs/final-report/`: `<Project>-QA-Report_<date_time>.html`, `all-test-cases_<date_time>.xlsx` (sheet per module), `all-test-cases_<date_time>.csv`, `meta.json`, `screenshots/`.
-- Steps: write one screenshot test per bug in `scripts/evidence/bugs.spec.ts`, `npm run evidence`, fill `meta.json` (verdict, sign-off per module, coverage, manual), `npm run final-report`.
+- Steps: write one screenshot test per bug in `scripts/evidence/bugs.spec.ts`, `npm run evidence`, fill `meta.json` (verdict, critical journeys, remaining risks, sign-off per module, coverage, manual), `npm run trace`, `npm run final-report`.
 - Do not build it from a partial or broken run: it uses the latest run of every sub-module in `reports/history.json`.

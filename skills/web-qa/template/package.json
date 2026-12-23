@@ -15,6 +15,7 @@
     "reports": "node scripts/open-reports.js",
     "cases:csv": "node scripts/export-test-cases.js",
     "cases:check": "node scripts/export-test-cases.js --check",
+    "trace": "node scripts/traceability.js",
     "typecheck": "tsc --noEmit -p .",
     "test:smoke": "node scripts/run-regression.js --priority High",
     "test:regression": "node scripts/run-regression.js",

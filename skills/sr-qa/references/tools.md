@@ -7,6 +7,9 @@ writing code, because versions change.
 ## Fields
 | Field | What a Sr SDET covers | First choice | Others to know | Support |
 |---|---|---|---|---|
+| Requirements (static) | Clear, complete, testable, no contradictions; proposed acceptance criteria | Question table in `qa-foundations.md` | Checklists, linters for specs | Guide |
+| Test design | Technique by risk, coverage named | `test-design.md` | PICT (pairwise), model-based tools | Guide |
+| Usability | Main task as a new user, heuristics | Expert review | Sessions with real users, session recordings with consent | Guide (`product-quality.md`) |
 | Web UI | Critical flows, stable locators, isolated data, no fixed sleeps | Playwright + TypeScript + POM | Cypress, Selenium, WebdriverIO | In skill (`web-qa`) |
 | Android | Smoke flows, full suite, logcat, device matrix | Maestro (smoke), Appium (full) | Espresso, UI Automator, Compose test | In skill (`android-qa`) |
 | iOS | Same as Android on simulator and device; needs a Mac | XCUITest or Maestro | Appium XCUITest driver | Guide (`ios.md`) |
@@ -25,7 +28,7 @@ writing code, because versions change.
 | CI/CD | Smoke per change, regression nightly, sharding, artifacts, quality gate | GitHub Actions | Jenkins, GitLab CI, Azure DevOps | Part in skill |
 | Environments and data | Repeatable data, factories, cleanup, service stubs | Docker Compose | Testcontainers, WireMock, MSW | Guide |
 | Resilience and monitoring | Timeouts, retries, fallback; smoke checks in production (read-only) | Playwright route / offline | Toxiproxy, Grafana, Sentry | Guide |
-| Test management | Requirement to case to run to bug | Markdown + CSV + report | TestRail, Xray, Zephyr, Qase | In skill |
+| Test management | Requirement to case to run to bug | Markdown + CSV + report, `traceability.js` | TestRail, Xray, Zephyr, Qase | In skill |
 
 ## Traps by tool
 - **Playwright**: use web-first `expect`, not `isVisible()` checks; `storageState` per role; `--trace on-first-retry`. A retry that

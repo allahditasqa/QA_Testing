@@ -24,6 +24,7 @@ npm test                    # sab tests, report reports/index.html mein
 | `npm run module:new -- <module> [sub]` | Naya module scaffold |
 | `npm run test:smoke` / `test:regression` | Master CSV se High / sab cases |
 | `npm run cases:csv` / `cases:check` | Master CSV update / traceability check |
+| `npm run trace` | Requirement -> cases -> result -> open bugs (`docs/requirements.md`) |
 | `npm run signoff -- <module>` | Sign-off report draft |
 | `npm run reports` | Reports history kholo |
 | `npm run check` | typecheck + lint + format + cases:check |

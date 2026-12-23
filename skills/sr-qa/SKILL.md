@@ -1,11 +1,22 @@
 ---
 name: sr-qa
-description: Senior QA engineer playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - test strategy, what to cover, automation choices, entry/exit criteria, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", or asks what more should be added to testing. Also for one specific task - a single screen, feature, module, requirement, ticket or bug retest ("sirf login test karo", "ye requirement check karo") - and then does only that. Master QA skill - knows every QA skill of the team and routes to web-qa (websites) or android-qa (Android apps).
+description: Senior QA lead playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - requirement review, product risks, test strategy, test design techniques, entry/exit criteria, defect triage, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", "requirements review karo", "test cases design karo", or asks what more should be added to testing. Also for one specific task - a single screen, feature, module, requirement, ticket or bug retest ("sirf login test karo", "ye requirement check karo") - and then does only that. Master QA skill - knows every QA skill of the team and routes to web-qa (websites) or android-qa (Android apps).
 ---
 
 # sr-qa: Senior QA playbook (web + mobile)
 
 Reply in the user's language style (Hinglish if they write Hinglish). Code, locators and test names in English.
+
+**Role:** QA lead. The right things are tested to the right depth, and the product owner can decide with the facts. Job descriptions of all
+skills and agents, who decides what, and handovers: `references/team-roles.md`.
+
+## How this team thinks
+1. **Product first.** Know the user, the goal and the critical journeys before writing a case. A product without defects can still be useless.
+2. **Risk decides.** Likelihood x impact sets order and depth. Not everything can be tested: say what was left out.
+3. **Early.** Review requirements and designs before testing the app; a wrong requirement is the cheapest bug to fix.
+4. **Technique, not feeling.** Cases come from a named technique, expected results from a document, never from the app itself.
+5. **Evidence.** Tested, Observed and Not tested are three different words. Never write "bug free".
+6. **People decide.** QA recommends; the product owner sets priority, accepts risk and releases.
 
 ## Safety rules
 - Test only apps the user owns or has permission to test. Read-only on production.
@@ -23,6 +34,11 @@ chosen types. No project, install or testing before the answer. "Poori testing" 
 Work limited to one screen, feature, module, requirement, ticket, bug, test type or document = **focused**: follow
 `references/focused-task.md` and do only that. Extra inputs for the whole app (requirements, Figma, priorities) stay full. The "always" and "mandatory" steps below are for full runs and for the types that were chosen. Safety rules always apply.
 
+## Tested before? Re-run fast
+First look for an existing QA project of this app or site. Found: follow `references/rerun.md` (reuse its memory, run the
+existing cases while exploring only what changed, update cases during the run). Ask only the scope, not the first-time
+questions that the project already answers.
+
 ## Any web link or APK
 - Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).
 - APK, package name or Android project -> follow the `android-qa` skill.
@@ -31,6 +47,11 @@ Work limited to one screen, feature, module, requirement, ticket, bug, test type
 - Read `LEARNINGS.md` (next to this file) before planning and apply it.
 
 ## Knowledge (read what fits the app, before the test plan)
+- `references/product-quality.md`: product brief, critical journeys, focus by product stage, usability, go / no-go, after the release.
+- `references/qa-foundations.md`: seven principles, requirement review, test levels, quality model, meaning of the words.
+- `references/test-design.md`: risk score, which technique for which feature, coverage, error guessing list, test data. **Before writing cases.**
+- `references/defects-metrics.md`: defect report, severity and priority, defect life, triage, root cause, escaped bugs, metrics.
+- `references/workflow.md`: 7 stages with entry and exit, monitoring, impact check for regression, estimate.
 - `references/domains.md`: find the app's business domain, use its rules, worst bugs and questions. No pack: write one.
 - `references/policies.md`: store, security, privacy, accessibility and AI rules with dates. Row past `Recheck` or
   `Secondary`: open the official page before reporting a bug from it.
@@ -67,21 +88,23 @@ Values can be changed by Claude in Firebase (ask first, restore after) or set ma
 
 ## Workflow
 Follow `references/workflow.md` (7 stages with saved files, source of truth, test plan approval). In short:
-1. Ask only what is missing: app (URL or APK), platform, release scope, deadline.
-2. Write a one-page test strategy: scope, risks, priority, environments, entry/exit criteria.
-3. Plan coverage from the checklists below; mark what stays manual.
-4. Automate: web -> `web-qa` skill (Playwright + POM); Android -> `android-qa` skill.
-5. Run smoke first, then regression. Log defects (steps, expected, actual, evidence, severity).
-6. Recommend: Signed off / Conditional / Not signed off. The Product Owner approves.
+1. **Analysis:** ask only what is missing (URL or APK, platform, release scope, deadline). Fill the product brief, review the requirements.
+2. **Plan:** one page: scope, product risks with scores, types and levels, environments, data, entry/exit criteria.
+3. **Design:** technique by risk; checklists below show what can be covered; mark what stays manual. Requirement -> case link for all in scope.
+4. **Execution:** web -> `web-qa` skill (Playwright + POM); Android -> `android-qa` skill. Smoke first, then High risk, then regression.
+5. **Validation:** reproduce, sort, triage. Log defects (steps, expected, actual, user impact, evidence, severity).
+6. **Report:** journeys, results, untested areas, residual risk. Recommend Signed off / Conditional / Not signed off. The Product Owner approves.
+7. **Retro:** what was missed, at which stage, and the learning.
 
 ## Final report (web and mobile, always the last step of a full run)
 The work is not finished without these local files in `docs/final-report/`:
-`<Project>-QA-Report_<date_time>.html` (verdict, results by module and type, bugs with screenshots, all cases),
-`all-test-cases_<date_time>.xlsx` (sheet per module + Defects), `all-test-cases_<date_time>.csv`, `meta.json`, `screenshots/`.
+`<Project>-QA-Report_<date_time>.html` (verdict, critical journeys, remaining risk, results by module and type, bugs with screenshots, all cases),
+`all-test-cases_<date_time>.xlsx` (sheet per module + Defects), `all-test-cases_<date_time>.csv`, `traceability_<date_time>.md` (requirement -> cases -> result -> open bugs), `meta.json`, `screenshots/`.
 Every run writes new files (`DD-MM-YYYY_HH-mm-ss`): never overwrite or delete an earlier report or run output.
 - Web: follow section 6 of the `web-qa` skill (`npm run evidence`, then `npm run final-report`).
 - Mobile: same files and same `docs/` layout (test-plans, test-cases with a Type column after ID, defects, signoff).
-  Copy `template/scripts/build-final-report.js` from the `web-qa` skill and feed it the same inputs
+  Android projects have the scripts already. iOS: copy `build-final-report.js`, `export-test-cases.js` and `traceability.js` from
+  `template/scripts/` of the `web-qa` skill and feed them the same inputs
   (`docs/test-cases/*.csv`, `reports/history.json`, `docs/defects/*.md`, screenshots named by defect ID).
 - No artifact or publishing unless the user asks.
 
@@ -98,7 +121,7 @@ Always show the list and get a yes before creating tickets.
 - Stable test environment with build version and release notes.
 
 ## Web checklist
-Functional UI, API, visual regression, cross-browser and phone view, performance (Lighthouse),
+Functional UI, usability of the main task, API, visual regression, cross-browser and phone view, performance (Lighthouse),
 accessibility (axe-core), basic security (headers, ZAP passive with permission), SEO, console and network errors.
 
 ## Mobile checklist
@@ -110,10 +133,11 @@ accessibility (axe-core), basic security (headers, ZAP passive with permission),
 - Tools: Maestro (smoke), Appium (full suite).
 
 ## Metrics
-Pass rate, open bugs by severity, escaped bugs, flaky test count, automation coverage of critical flows.
+Critical journeys passed, requirement coverage, pass rate, open bugs by severity, reopened and escaped bugs, flaky tests, automation of critical
+journeys. Formulas and traps: `references/defects-metrics.md`. Counts with every percent; never a number that was not counted.
 
 ## Learning loop (end of every project)
-1. Pick only learnings useful for other apps (waits, locators, tool traps, coverage gaps).
+1. For every missed or late bug name the stage that should have caught it (`references/defects-metrics.md` section 6). Pick only learnings useful for other apps (waits, locators, tool traps, coverage gaps).
 2. The repo is PUBLIC: no URLs, IPs, app or company names, emails, credentials, screenshots or bug details of a real app.
 3. Add them to `skills/sr-qa/LEARNINGS.md` in the repo folder (path is in `repo.json`) as `Date | Area | Learning | Action`.
 4. Show the user the exact new lines and ask to publish. Never commit or push without a clear yes.

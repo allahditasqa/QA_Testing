@@ -19,6 +19,7 @@ Format: **Date | Area | Learning | Action / Rule**.
 - Reports mein app ke screenshots hote hain (internal data): reports/evidence kabhi commit nahi; repo private.
 - Windows par bash heredoc/quoting kabhi fail hoti hai: files Write tool se banao.
 - Bina login protected URL kholne par aksar `/login` par redirect hota hai.
+- Tez crawl (baghair waqfe) par site IP block kar sakti hai (403, phir robot check): crawl ka default waqfa 1.5 s kam mat karo, block ho to ruko, dobara dobara hit mat karo.
 - SPA par `npm run crawl` khali map (sirf Home) de sakta hai: `test-data/site-map.json` haath se likho, warna site-health sirf Home check karega.
 - File upload ke baad list/result thodi der baad bharta hai: `expect.poll` se wait karo, foran read karke "not contain" assert mat karo (false pass).
 - Negative tests (4xx/5xx, offline) browser console mein "Failed to load resource" banate hain: un spec files mein `test.use({ allowPageErrors: true })`.

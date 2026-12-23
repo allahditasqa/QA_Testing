@@ -5,7 +5,7 @@ Ready cases with steps, expected result and fail conditions for Subscription, An
 
 ## Type and run label are two different things
 **Type** = what is checked. Every case and bug has exactly one, and the same ID keeps it:
-Functional, UI, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission,
+Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission,
 Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config.
 
 **Run label** = why or how the case is run. Never write it as a Type:
@@ -13,12 +13,29 @@ Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Con
 |---|---|---|
 | Smoke | Few critical cases: is this build testable? | Web: priority High (`npm run test:smoke`). Android: Maestro tag `smoke` |
 | Regression | Did old features survive the change? | All cases that are not opt-in (`npm run test:regression`), chosen from the change list |
+| Sanity | Narrow check after a small change: does the changed part make sense, is a deeper test worth it? | Run note with the build |
 | Negative | Wrong input, wrong order, no permission | Group heading of the case table (`## C. Negative`) |
-| Retest | Is a reported bug really fixed? | Status and note in the defect log |
+| Retest (confirmation) | Is a reported bug really fixed? | Status and note in the defect log |
 | Exploratory | Learning and testing at the same time, without written cases | Session note (below) |
+| End to end | One journey across all screens and systems | Scenario in the plan (critical journeys) |
+| UAT, alpha, beta | Is it right for real users? Done by people | Acceptance note (below) |
 
 Example: "Login with a wrong password shows an error" is Type Functional, group Negative, and runs in Smoke because it is High.
 Old projects that used `Negative` as a Type keep it; do not change old IDs.
+
+Levels (component to acceptance), functional and non-functional, black-box and white-box: `qa-foundations.md`. They describe a test; they
+are not Types either.
+
+## Smoke, sanity, regression: which one now?
+| Moment | Run |
+|---|---|
+| New build arrives | Smoke. Failed: stop, send the build back |
+| Small fix or text change | Sanity on the change, then smoke |
+| Bug fix | Retest, then regression of the neighbours |
+| Feature merged | Its cases, regression by impact (`workflow.md`) |
+| Release candidate, SDK or framework update, migration | Full regression, one exploratory session |
+
+A regression suite wears out: remove obsolete cases, vary the data, add a case for each fixed High bug, and keep it small enough to be run.
 
 ## Retest (fix verification)
 1. Need: defect ID, the build with the fix, what the developer changed. Same build as before = stop, nothing to retest.
@@ -37,6 +54,22 @@ Time-boxed session of 30 to 60 minutes with one goal. Safety rules apply as alwa
 4. Save as `docs/exploratory/<date>-<area>.md`: charter, build, notes, bugs (with steps), not covered, next charter.
 5. Every bug must be reproduced from a clean start before it goes to the defect log. A useful path becomes a written case.
 Report as "1 session, 45 min, 3 bugs", never as pass or fail.
+
+## Usability (IDs `TC_USE_`)
+Expert review of the main task with the heuristics of `product-quality.md` section 4. Report steps, wrong turns and dead ends. No claim about
+what "users think": that needs real users.
+
+## Acceptance: UAT, alpha, beta
+QA prepares, people decide.
+1. Take the critical journeys, write each as a scenario in the user's words with test data. No technical steps.
+2. Entry: system test finished, no open Critical defect, known problems listed for the participants.
+3. The product owner or real users run it. Collect: could they finish, where did they stop, what did they expect.
+4. Alpha = inside the company; beta = selected real users (test track, TestFlight). Agree on group, time, feedback channel and stop rule.
+5. Result: accepted, accepted with conditions, or rejected, by name and date of the person. Claude never fills in the acceptance.
+
+## Recovery and resilience (Type Stability)
+Kill the app or tab during a save, lose the network during upload and pay, server answers 500 or very slowly, storage full, session expires.
+Expected: clear message, no lost or doubled data, the user can go on. Only on the client side or an own test system; never disturb a shared server.
 
 ## Install / Update (IDs `TC_INST_`)
 | Case | Check |

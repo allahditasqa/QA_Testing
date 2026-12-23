@@ -25,6 +25,11 @@ Rules
 | Web UI functional | Field | 4 | 5 | 2026-12-23 | 3 web projects with cases, results and reports; needs 2 runs with no new gap |
 | Web compatibility and network | Field | 4 | 5 | 2026-12-23 | Cases and results in 3 web projects |
 | Test process and reporting | Field | 4 | 5 | 2026-12-23 | Final reports in 3 web projects, run reports for Android |
+| Product view (brief, critical journeys, go / no-go) | Field | 2 | 5 | 2026-12-23 | Guide and templates written, not used in a run yet |
+| Requirement review and traceability | Field | 3 | 5 | 2026-12-23 | `traceability.js` tried on a sample project (good, broken and empty input); needs a run with real requirements |
+| Test design techniques | Field | 2 | 5 | 2026-12-23 | Technique table with coverage rules and examples; next: a plan with risk scores and techniques in a real run |
+| Defect life, triage, root cause | Field | 2 | 4 | 2026-12-23 | Rules written; sign-off counts a fix as open until the retest (sample only); needs a run with fixes |
+| Usability | Field | 2 | 4 | 2026-12-23 | Heuristics and `TC_USE_` cases, not tried |
 | Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core was used in 2 of them but is not in the `web-qa` template: add it |
 | Security basics | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; map cases to SEC-01 categories |
 | Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; add a Lighthouse script |
@@ -56,6 +61,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-23 | User asked for a review of all skills, agents and job descriptions against the QA process and test theory, with a product view. Gaps: techniques only named, no requirement review or traceability, no product brief, no roles, sign-off counted "Fixed (retest pending)" and "Not fixed" as closed. Not independently verified | New in `sr-qa`: `qa-foundations.md`, `test-design.md`, `product-quality.md`, `defects-metrics.md`, `team-roles.md`; changed: `SKILL.md`, `workflow.md`, `test-types.md`, `intake.md`, `focused-task.md`, `rerun.md`, `tools.md`, `policies.md` (STD rows), `bug-portal.md`; web template: new `traceability.js`, `product-brief.md`, `requirements.md`, changed `signoff.js`, `build-final-report.js`, `export-test-cases.js`, `package.json`, `CLAUDE.md`, `PLAN.md`, `README.md`, `QA_PROCESS.md`, `TEST_CASE_STANDARD.md`, `docs/templates/`; `web-qa`: `SKILL.md`, `test-ideas.md`; `android-qa`: `SKILL.md`, `checklists.md`, `init-android.js`; all files in `agents/`; `verify.js`, `README.md`, `GUIDELINES.md` | One full run (web or Android) from product brief to go / no-go; run `qa-skill-verifier` on this change |
 | 2026-12-23 | User asked for weak test types to be filled and for a checklist before testing | `sr-qa`: `intake.md`, `test-types.md`, `type-details.md`, `focused-task.md`, `workflow.md`, `tools.md`; web template: API suite, `load-test.mjs`, `signoff.js`; `SKILL.md` of all three skills, `README.md` | Try the checklist flow on one web and one Android app; run `load-test.mjs` in k6 on an own test server |
 | 2026-12-23 | User asked for iOS store policy | `policies.md` (IOS-05 to IOS-14), `ios.md` | Use them in one iOS review |
 | 2026-12-23 | User asked to merge an older Android skill | `android-qa`: `SKILL.md`, `app-hooks.md`, `live-testing.md`, `lanes.md`, `ads.md`, `preflight.py`, `ads_push.py`, `logcat_watch.py`, `init-android.js`, `assets/`; `sr-qa`: `SKILL.md`, `firebase.md`, `skill-audit.js` | Run the full Android flow with `preflight.py` on a debug build with hooks |

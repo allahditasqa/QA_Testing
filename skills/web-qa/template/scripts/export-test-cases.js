@@ -186,7 +186,23 @@ function typeMap() {
   return out;
 }
 
-module.exports = { typeMap, buildRows, toCsv, exportMaster, checkMaster, traceability, parseCsv };
+// "TC_A_16, 17, TC_B_02.1" -> ["TC_A_16", "TC_A_17", "TC_B_02.1"]
+function expandIds(text) {
+  const out = [];
+  let prefix = '';
+  for (const tok of String(text || '').replace(/`/g, '').split(/[,\s]+/)) {
+    const full = tok.match(/^(TC_[A-Z0-9_]+_)(\d+(?:\.\d+)?)$/);
+    if (full) { prefix = full[1]; out.push(tok); }
+    else if (prefix && /^\d+(\.\d+)?$/.test(tok)) out.push(prefix + tok.padStart(2, '0'));
+  }
+  return [...new Set(out)];
+}
+
+// A defect leaves the open list only when it is Closed, Rejected or Duplicate.
+// "Fixed (retest pending)", "Not fixed" and "Deferred" are still open: a fix counts after the retest.
+const isClosedDefect = (status) => /^\W*(closed|rejected|duplicate)\b/i.test(String(status || ''));
+
+module.exports = { expandIds, isClosedDefect, typeMap, buildRows, toCsv, exportMaster, checkMaster, traceability, parseCsv };
 
 if (require.main === module) {
   if (process.argv.includes('--check')) {

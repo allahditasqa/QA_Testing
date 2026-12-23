@@ -14,8 +14,14 @@ if (!fs.existsSync(web)) throw new Error('The web-qa skill must be installed nex
 
 for (const d of ['docs/test-plans', 'docs/test-cases', 'docs/defects', 'docs/final-report/screenshots', 'reports', 'scripts'])
   fs.mkdirSync(path.join(dir, d), { recursive: true });
-for (const f of ['build-final-report.js', 'export-test-cases.js']) fs.copyFileSync(path.join(web, f), path.join(dir, 'scripts', f));
+for (const f of ['build-final-report.js', 'export-test-cases.js', 'traceability.js']) fs.copyFileSync(path.join(web, f), path.join(dir, 'scripts', f));
 for (const f of ['record.js', 'apk-audit.js', 'device-perf.js', 'tools.js', 'ui_compare.py', 'logcat_watch.py', 'common.py', 'ads_push.py', 'preflight.py']) fs.copyFileSync(path.join(__dirname, f), path.join(dir, 'scripts', f));
+
+// Product brief, requirements with traceability, and the plan and defect log formats are the same as on the web
+const webDocs = path.join(web, '..', 'docs');
+fs.mkdirSync(path.join(dir, 'docs', 'templates'), { recursive: true });
+for (const f of ['product-brief.md', 'requirements.md', 'templates/test-plan.md', 'templates/defect-log.md'])
+  if (!fs.existsSync(path.join(dir, 'docs', f))) fs.copyFileSync(path.join(webDocs, f), path.join(dir, 'docs', f));
 
 const write = (file, text) => { const p = path.join(dir, file); if (!fs.existsSync(p)) fs.writeFileSync(p, text); };
 write('package.json', JSON.stringify({ private: true, dependencies: { exceljs: '^4.4.0' } }, null, 2));

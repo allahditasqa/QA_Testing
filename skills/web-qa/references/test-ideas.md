@@ -58,7 +58,18 @@ Jo site par applicable ho wahi lo. Har case: ek cheez check, simple English, dat
 - Live site par kabhi payment/order nahi
 
 ## Test design techniques
-Equivalence partitioning, boundary values, positive/negative, error guessing, state transition, security basics, persistence, cross-page consistency (details `docs/QA_PROCESS.md` section 2).
+Ye file batati hai **kya** test ho sakta hai; **kitna aur kaise** risk aur technique se aata hai: `sr-qa` skill, `references/test-design.md`.
+| Module | Pehli technique |
+|---|---|
+| Auth, session | State transition, decision table (role x page), error guessing |
+| Forms | Equivalence partitioning, boundary values |
+| Search, filter, sort | Metamorphic (sakht filter = zyada results nahi), pairwise for filters |
+| Cart, coupon, fee | Decision table, boundary values, scenario |
+| Lists, profile, admin | CRUD har role ke liye |
+| Browser x device x language | Pairwise |
+
+## Usability (main task, naye user ki nazar se)
+Kitne steps, kahan rukna ya andaza lagana para, error se wapsi, dark patterns. `sr-qa` skill, `references/product-quality.md` section 4.
 
 ## Localization (agar ek se zyada language ho)
 Switch aur reload ke baad yaad, `lang` / `dir`, untranslated text ya keys, lambe alfaz, RTL, date / number / currency / plural, fallback.

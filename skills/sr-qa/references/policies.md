@@ -72,6 +72,14 @@ Checks per app (privacy, ads, payments, listing) are in the `android-qa` skill, 
 |---|---|---|---|---|---|---|---|
 | ADS-01 | Better Ads Standards, `ads.txt` / `app-ads.txt`, no invalid traffic | - | `references/ads-apps.md` | Secondary | 2026-12-23 | 2027-06-23 | betterads.org |
 
+## Testing standards
+Used for words and methods (`qa-foundations.md`, `test-design.md`), not for bugs in a product.
+| ID | Rule | In force | How QA checks | Status | Checked | Recheck | Source |
+|---|---|---|---|---|---|---|---|
+| STD-01 | ISTQB Foundation Level syllabus v4.0.1: principles, test activities, levels, types, techniques, risk, defect reports | 2024-09-15 | Our terms keep its meaning; a new version = compare the two foundation files | Confirmed | 2026-12-23 | 2027-06-23 | istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf |
+| STD-02 | ISTQB Advanced Test Analyst syllabus v4.0: domain, combinatorial, CRUD, scenario, metamorphic testing, usability | v4.0 | Technique table of `test-design.md` | Confirmed | 2026-12-23 | 2027-06-23 | astqb.org/assets/documents/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf |
+| STD-03 | ISO/IEC 25010:2023 product quality model, 9 characteristics. Names read in STD-01 and STD-02, the paid ISO text was not opened | 2023 | Gap check in the plan | Secondary | 2026-12-23 | 2027-06-23 | iso.org/standard/78176.html |
+
 ## Using a row in a bug
 Write the ID, the rule, what was seen, and the source link. If the row is **Secondary** or past `Recheck`, open the
 official page first and update the row. No official text found = log it as an observation (`OBS_`), not a defect.

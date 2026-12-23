@@ -14,9 +14,9 @@ Is site ki module-wise automated QA: test plan, test cases, Playwright automatio
 (Crawl ke baad yahan har module ki row jodo: auth, navigation, forms, search, ...)
 
 ## Next steps
-1. `npm run crawl` aur `docs/analysis/site-map.md` review.
+1. `npm run crawl` aur `docs/analysis/site-map.md` review; `docs/product-brief.md` aur `docs/requirements.md` bharo.
 2. Login chahiye to `.env` mein test account, phir `npm run setup`.
-3. Modules decide karke `npm run module:new -- <module>`.
+3. Modules risk ke hisab se chuno (critical journeys pehle), phir `npm run module:new -- <module>`.
 
 ## Handoff checklist (session khatam karne se pehle)
 - [ ] Module tracker aur `CLAUDE.md` Status update

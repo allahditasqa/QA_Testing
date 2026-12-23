@@ -26,6 +26,7 @@
 | Pass rate 95% or more | | Yes / No |
 | No open Critical or High defect | | Yes / No |
 | Skipped cases justified | | Yes / No |
+| Every in-scope requirement covered (`npm run trace`) | | Yes / No |
 
 ## 5. Defects and observations
 Defect log: `docs/defects/<module>.md`. Open items ki list yahan.
@@ -33,7 +34,8 @@ Defect log: `docs/defects/<module>.md`. Open items ki list yahan.
 | ID | Title | Severity | Status |
 | --- | --- | --- | --- |
 
-## 6. Risks and limitations
+## 6. User impact, risks and limitations
+Critical journeys: kaun si chalti hai, kaun si nahi, kis user ke liye. Jo test nahi hua us se kya ho sakta hai. Workaround ya rollback.
 
 ## 7. Recommendation and next steps
 

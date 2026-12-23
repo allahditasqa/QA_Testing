@@ -5,6 +5,9 @@ description: End-to-end QA of an Android app from an APK or an installed package
 
 # android-qa: APK do, poori testing ho jayegi
 
+**Role:** Android QA engineer. Goal: proof that the app works on real devices, in real conditions and within store policy.
+Responsibilities, limits and handover: `references/team-roles.md` of the `sr-qa` skill.
+
 Reply in the user's language style (Hinglish if they write Hinglish). Code, locators and test names in English.
 `<skill>` = the folder of this file. Needs Node, Android platform-tools (adb) and build-tools.
 
@@ -34,6 +37,8 @@ APK path or package name, device (`adb devices`), and optionally: Figma link, ad
 Remote Config flags (Claude changes them in Firebase, or the user sets them manually), test account (in `.env`), release scope. A lane without its input is SKIPPED, never guessed.
 
 ## 2. Project (1 command)
+**Project already there?** Do not create or explore it from zero: follow `references/rerun.md` of the `sr-qa` skill.
+
 ```
 node "<skill>/scripts/init-android.js" <apk-or-package> ["<targetDir>"] --name="App Name"
 ```
@@ -50,7 +55,11 @@ A FAIL stops the run: tell the user, do not work around it.
 Loop, failure rules and commands for the device: `references/live-testing.md`.
 The phone must be unlocked with the screen on (ask the user), or screenshots are black.
 Install the build (`adb install -r app.apk`), open every screen once, and note screens, flows, permissions,
-ad placements and network-dependent parts in `docs/test-plans/<app>.md` (one page: scope, risks, priority).
+ad placements and network-dependent parts in `docs/test-plans/<app>.md` (format: `docs/templates/test-plan.md`, one page: scope, risks with
+scores, technique per risk, criteria).
+**Product first:** fill `docs/product-brief.md` (main user, goal, 3 to 7 critical journeys, what must never go wrong; `references/product-quality.md`
+of `sr-qa`). Requirements given: review them before testing (`references/qa-foundations.md` of `sr-qa`), one row each in
+`docs/requirements.md`, journeys as `JRN_NN`. None given: results are Observed.
 Drive the device with whatever is available: Maestro (CLI or MCP), Appium MCP, or `adb shell input` +
 `adb exec-out screencap -p` + `adb shell uiautomator dump`.
 
@@ -69,7 +78,7 @@ and, for every app with ads, `references/ads-apps.md` of the `sr-qa` skill.
 | File | ID prefix | Type |
 |---|---|---|
 | `functional.md` | TC_FUNC_, TC_INST_ | Functional, Stability, Install/Update |
-| `ui.md` | TC_UI_ | UI, Content, Localization, Accessibility |
+| `ui.md` | TC_UI_, TC_USE_ | UI, Usability, Content, Localization, Accessibility |
 | `ads.md` | TC_ADS_ | Ads |
 | `security.md` | TC_SEC_ | Security, Permission |
 | `policy.md` | TC_POL_ | Policy |
@@ -81,13 +90,16 @@ and, for every app with ads, `references/ads-apps.md` of the `sr-qa` skill.
 How to test install / update, localization, analytics, exploratory sessions, retests, API and unit, and why smoke, regression and
 negative are not types: `references/test-types.md` of the `sr-qa` skill.
 
-Write positive and negative cases. UI vs Figma, Remote Config and ads JSON: `references/lanes.md`. Developer hooks: `references/app-hooks.md`.
+Choose cases by risk and technique (`references/test-design.md` of `sr-qa`): partitions and boundaries for inputs, state transitions for
+interrupts, login and purchase, pairwise for device x Android version x language, scenarios for the journeys. High risk: positive, negative and
+boundary. UI vs Figma, Remote Config and ads JSON: `references/lanes.md`. Developer hooks: `references/app-hooks.md`.
 Firebase (Remote Config, Crashlytics, Analytics) follows `references/firebase.md` of the `sr-qa` skill.
 Google Play policy is mandatory in every full run: `references/policy.md` (IDs TC_POL_ in `policy.md`, Type Policy).
 
 Table format (the header must keep this column order):
 `| ID | Type | Title | Priority | Preconditions | Steps | Expected |`
-About 15-25 cases per lane, High / Medium / Low. Then `node scripts/export-test-cases.js` (creates the CSVs).
+About 15-25 cases per lane, High / Medium / Low. Then `node scripts/export-test-cases.js` (creates the CSVs)
+and `node scripts/traceability.js` (every in-scope requirement has a case; again after the run for the results).
 
 Automation after the first exploratory pass: Maestro flows in `maestro/` for smoke (tags, `continueOnFailure`),
 Appium + pytest in `appium/` for the full suite when the user wants it. Cite the TC IDs in each flow.
@@ -96,6 +108,7 @@ Only one run per phone at a time, and pick the device that has the app when seve
 **Theme testing (every full run):** light, dark and system theme, by `references/theme.md` of the `sr-qa` skill.
 
 ## 6. Run and record
+Smoke first: install, start, critical journeys. Failed: stop and tell the user. Then High risk cases, then the rest.
 For each case: act, screenshot, check `adb logcat -d` for `FATAL EXCEPTION` and `ANR in`. Then record:
 ```
 node scripts/record.js functional TC_FUNC_01=pass TC_FUNC_02=fail TC_FUNC_03=skip TC_FUNC_04=obs
@@ -104,13 +117,15 @@ node scripts/record.js functional TC_FUNC_01=pass TC_FUNC_02=fail TC_FUNC_03=ski
 
 Bugs go in `docs/defects/<lane>.md`:
 `| ID | Type | Title | Severity | Status | Steps to reproduce | Expected | Actual | Evidence |`
-(ID `DEF_<LANE>_NN`, observations `OBS_<LANE>_NN`, Evidence = the TC IDs). Screenshot per bug:
+(severity, status, triage: `references/defects-metrics.md` of `sr-qa`; end Actual with `Impact:`; "Fixed" stays open until the retest;
+ID `DEF_<LANE>_NN`, observations `OBS_<LANE>_NN`, Evidence = the TC IDs). Screenshot per bug:
 `adb exec-out screencap -p > docs/final-report/screenshots/DEF_FUNC_01.png`
 
 ## 7. Final report and bugs
-1. `node scripts/build-final-report.js`, then write the verdict, sign-off per lane, coverage and manual items in
+1. `node scripts/build-final-report.js`, then write the verdict, `journeys` (name, result Works / Broken / Partly / Not tested, impact), `risks`,
+   sign-off per lane, coverage and manual items in
    `docs/final-report/meta.json` and build again. Output: HTML, Excel (sheet per lane), CSV, screenshots. Local files only; each build and script run adds new dated files, older ones stay.
-2. Recommend Signed off / Conditional / Not signed off. The Product Owner approves.
+2. Recommend Signed off / Conditional / Not signed off by the exit criteria of `references/workflow.md` (`sr-qa`). The Product Owner approves.
 3. Ask "Bugs portal par current sprint ke To Do mein add kar doon?" and follow `references/bug-portal.md` of the `sr-qa` skill
    (Mobile apps, or Games for a game).
 4. Add generic learnings as described in the `sr-qa` learning loop (public repo: no app or company details).

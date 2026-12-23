@@ -5,7 +5,7 @@
 const fs = require('fs');
 const ExcelJS = require('exceljs');
 const path = require('path');
-const { parseCsv } = require('./export-test-cases.js');
+const { parseCsv, isClosedDefect } = require('./export-test-cases.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'final-report');
@@ -25,6 +25,8 @@ const META_DEFAULT = {
   title: `${PROJECT} - QA Automation Report`,
   date: today(),
   verdict: '<b>QA recommendation: not written yet.</b> Edit docs/final-report/meta.json. Final approval belongs to the Product Owner.',
+  journeys: [], // [{ name, result: 'Works' | 'Broken' | 'Partly' | 'Not tested', impact }]
+  risks: [], // residual risk, one sentence each
   signoff: {},
   cross: '',
   target: 'Chromium',
@@ -202,7 +204,7 @@ const types = [...new Set(cases.map((c) => c.type))].sort().map((t) => {
     total: cs.length,
     p: count(cs, (c) => c.result === 'Pass'),
     f: count(cs, (c) => c.result === 'Fail'),
-    bugs: defects.filter((d) => d.type === t && !/closed|rejected|fixed/i.test(d.status)).length,
+    bugs: defects.filter((d) => d.type === t && !isClosedDefect(d.status)).length,
   };
 });
 const subRows = [];
@@ -291,6 +293,15 @@ details.case .body{padding:4px 14px 12px 14px;color:#323f4b}details.case .body p
 ${META.cross ? `<div class="card"><b>${esc(META.cross)}</b><span>Cross-browser smoke</span></div>` : ''}
 </div>
 
+${
+  META.journeys.length
+    ? `<h2>Critical user journeys</h2>
+<table><tr><th>Journey</th><th>Result</th><th>What it means for the user</th></tr>
+${META.journeys.map((j) => `<tr><td><b>${esc(j.name)}</b></td><td>${badge(j.result, { Works: 'ok', Broken: 'bad', Partly: 'warn' }[j.result] || 'na')}</td><td>${esc(j.impact || '-')}</td></tr>`).join('')}</table>`
+    : ''
+}
+${META.risks.length ? `<h2>Remaining risk</h2>\n<ul>${META.risks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+
 <h2 id="res">1. Results by module</h2>
 <table><tr><th>Module</th><th class="n">Cases</th><th class="n">Pass</th><th class="n">Fail</th><th>Pass rate</th><th>Sign-off</th></tr>
 ${modules.map((x) => `<tr><td><b>${pretty(x.m)}</b></td><td class="n">${x.total}</td><td class="n">${x.p}</td><td class="n">${x.f}</td><td>${bar(x.p, x.f)}<span class="small">${x.rate}%</span></td><td>${sgBadge(SIGNOFF[x.m])}</td></tr>`).join('')}
@@ -342,7 +353,7 @@ ${failed.map((c) => `<tr><td class="id">${c.id}</td><td>${pretty(c.module)} / ${
 <div class="filters">
 <input id="q" type="search" placeholder="Search ID or title">
 <select id="fm"><option value="">All modules</option>${MODULE_ORDER.map((m) => `<option value="${m}">${pretty(m)}</option>`).join('')}</select>
-<select id="fr"><option value="">All results</option><option>Pass</option><option>Fail</option><option>Not run</option></select>
+<select id="fr"><option value="">All results</option><option>Pass</option><option>Fail</option><option>Observed</option><option>Not run</option></select>
 <select id="ft"><option value="">All types</option>${types.map((x) => `<option>${esc(x.t)}</option>`).join('')}</select>
 <span class="small" id="cnt"></span></div>
 <div id="list">

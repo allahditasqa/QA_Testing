@@ -23,7 +23,8 @@ found, ask at the end about the bug portal; tickets need both yes answers of `re
 1. Say the scope in one line, then start: "Scope: Login screen, functional + UI. Not included: everything else."
 2. Ask only if the target is unclear or something needed is missing (URL or build, account, requirement). One message.
 3. Requirements given: each one becomes a numbered item (R1, R2 ...) with at least one positive and one negative or
-   boundary case. They are the expected result. Not given: report **Observed**, not Passed, and say what to confirm.
+   boundary case, chosen by the technique table of `test-design.md`. Unclear, contradicting or untestable requirement: say so before testing it.
+   They are the expected result. Not given: report **Observed**, not Passed, and say what to confirm.
 4. Open other screens only to reach the target or to see its direct result (login first; the saved item appears in the list).
 5. Read only the knowledge that fits: the domain row, the policy rows and the checklist part for this target.
 6. Use the existing project, page objects and cases if there are any; continue their IDs. No project: do not build a framework
@@ -39,6 +40,8 @@ found, ask at the end about the bug portal; tickets need both yes answers of `re
 | Test one feature or module | Main flow, negatives, limits, permissions, result saved, direct neighbours that use its data | Whole regression |
 | Check requirements or a ticket | One result per R item with evidence | Cases without a link to an item, except obvious risks marked as such |
 | Retest a bug | `references/test-types.md`, Retest: original steps, one or two close variants, the same area quickly | New full test |
+| Review requirements, a story or a design | Static test with the question table of `qa-foundations.md`: questions, gaps, proposed acceptance criteria | Running the app |
+| Check usability of a flow | `product-quality.md` section 4 on that flow; findings as observations with a proposal | Visual redesign |
 | Explore an area | One time-boxed session with a charter (`references/test-types.md`) | Writing a full case set |
 | Only write test cases / a plan | The document | Running or automating it |
 | Only automate given cases | Page object, spec, run of those specs | New cases, other modules |
@@ -51,5 +54,5 @@ steps on the device with `adb exec-out screencap -p`.
 ## Result (in chat; a file only when the user asks or the project already keeps cases and defects)
 1. Verdict for this target only: works / works with problems / broken / blocked. Never a release sign-off.
 2. Table: item or case | result | evidence.
-3. Bugs: steps, expected, actual, severity, screenshot.
+3. Bugs: steps, expected, actual, impact on the user, severity, screenshot.
 4. Not tested inside the scope and why. "Also noticed" lines.

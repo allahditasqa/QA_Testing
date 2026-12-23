@@ -1,5 +1,7 @@
 # Android checklists
 
+What can be tested. How deep comes from the risk, how to choose values from the technique: `references/test-design.md` of the `sr-qa` skill.
+
 ## Functional and stability
 - Install, first launch, onboarding, update over the previous version (data kept), uninstall/reinstall
   (steps and `adb` errors: `references/test-types.md` of the `sr-qa` skill).
@@ -20,6 +22,7 @@
 - Small and large screen; font scale 1.3 and display size large.
 - Every supported language: untranslated strings, truncation, RTL layout, date and number formats.
 - Spelling, placeholder text, broken images, correct app name and icon.
+- Usability: main task as a new user, one hand, small phone; steps, wrong turns, dead ends (`references/product-quality.md` of the `sr-qa` skill).
 - Touch targets at least 48dp, contrast, content descriptions, TalkBack order on main screens.
 
 ## Security, permissions, policy
@@ -43,7 +46,8 @@
 - Slow network, network switch Wi-Fi to mobile, retry after failure, no infinite spinner.
 
 ## Compatibility, flags, analytics, purchases
-- Android versions from minSdk to latest; at least low, mid and latest device.
+- Android versions from minSdk to latest; at least low, mid and latest device. Choose combinations pairwise (version x screen x language x
+  theme) and prefer the devices the real users have (ask for the Play Console or analytics list).
 - Remote Config: each flag on and off, default when fetch fails, restore the original values.
 - Analytics events fire once for key actions (`adb shell setprop debug.firebase.analytics.app <pkg>`).
 - In-app purchase/subscription (sandbox): buy, cancel, restore, pending, expired; premium removes ads.

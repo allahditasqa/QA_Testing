@@ -6,7 +6,7 @@
 require('dotenv').config({ quiet: true });
 const fs = require('fs');
 const path = require('path');
-const { parseCsv } = require('./export-test-cases.js');
+const { parseCsv, isClosedDefect } = require('./export-test-cases.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const REPORTS = path.join(ROOT, 'reports');
@@ -90,10 +90,9 @@ if (fs.existsSync(defFile)) {
     defects.push({ id: m[1], type: c[0], title: c[1], severity: c[2], status: c[3] });
   }
 }
-const closed = /closed|rejected|fixed/i;
-const openDefs = defects.filter((d) => d.id.startsWith('DEF') && !closed.test(d.status));
+const openDefs = defects.filter((d) => d.id.startsWith('DEF') && !isClosedDefect(d.status));
 const critHigh = openDefs.filter((d) => /critical|high/i.test(d.severity));
-const openObs = defects.filter((d) => d.id.startsWith('OBS') && !closed.test(d.status));
+const openObs = defects.filter((d) => d.id.startsWith('OBS') && !isClosedDefect(d.status));
 
 // ── manual checklist from the plan
 const planFile = path.join(ROOT, 'docs', 'test-plans', `${module_}.md`);
@@ -114,9 +113,15 @@ const c1 = highTotal > 0 && highPassed === highTotal;
 const c2 = passRate >= 95;
 const c3 = critHigh.length === 0;
 const c4 = N === 0;
+// Requirement coverage (docs/requirements.md): exit 1 = an in-scope requirement has no case, or a wrong row
+const { spawnSync } = require('child_process');
+const trace = spawnSync(process.execPath, [path.join(__dirname, 'traceability.js')], { cwd: ROOT, encoding: 'utf8' });
+const c5 = trace.status === 0;
+const traceErrors = `${trace.stdout}\n${trace.stderr}`.split(/\r?\n/).filter((l) => l.startsWith('ERROR ')).map((l) => l.slice(6));
+const traceLine = c5 ? trace.stdout.split(/\r?\n/)[0] : traceErrors.join('; ') || 'traceability check could not run';
 let rec = 'CONDITIONAL SIGN-OFF';
 if (F > 0 && highNotOk.some((x) => /failed|timedOut/.test(x)) || !c3) rec = 'NOT SIGNED OFF';
-else if (c1 && c2 && c3 && c4 && manual.length === 0 && openObs.length === 0) rec = 'SIGNED OFF';
+else if (c1 && c2 && c3 && c4 && c5 && manual.length === 0 && openObs.length === 0) rec = 'SIGNED OFF';
 const yn = (b) => (b ? 'Yes' : '**No**');
 
 const reasons = [];
@@ -124,6 +129,7 @@ if (!c1) reasons.push(`${highTotal - highPassed} High case(s) not passed/execute
 if (!c4) reasons.push(`${N} case(s) not executed`);
 if (!c2) reasons.push(`pass rate ${passRate}% is below 95%`);
 if (!c3) reasons.push(`${critHigh.length} open Critical/High defect(s)`);
+if (!c5) reasons.push(`requirement coverage: ${traceLine}`);
 if (openObs.length) reasons.push(`${openObs.length} open observation(s)`);
 if (manual.length) reasons.push(`${manual.length} manual check(s) pending`);
 
@@ -157,6 +163,7 @@ ${evidence.map((e) => `- \`${e}\``).join('\n') || '- (none)'}
 | Pass rate 95% or more | ${passRate}% (${P} of ${X}) | ${yn(c2)} |
 | No open Critical or High defect | ${critHigh.length} open | ${yn(c3)} |
 | All cases executed (skipped ones justified in the test plan) | ${N} not executed | ${yn(c4)} |
+| Every in-scope requirement has a case (whole project) | ${traceLine} | ${yn(c5)} |
 
 ## 4. Defects and observations
 ${defects.length ? `Defect log: \`docs/defects/${module_}.md\`\n\n| ID | Title | Severity | Status |\n| --- | --- | --- | --- |\n${defects.map((d) => `| ${d.id} | ${d.title} | ${d.severity} | ${d.status} |`).join('\n')}` : 'No defect or observation logged.'}
@@ -164,8 +171,8 @@ ${defects.length ? `Defect log: \`docs/defects/${module_}.md\`\n\n| ID | Title |
 ## 5. Manual checks still pending
 ${manual.length ? manual.join('\n') : 'None.'}
 
-## 6. Risks, limitations and next steps
-(QA to complete: what was not covered and why, risks, what must happen before final sign-off.)
+## 6. User impact, residual risk and next steps
+(QA to complete: which critical journeys work or are broken and for whom, what was not covered and what could happen, workaround or rollback, what must happen before final sign-off.)
 
 ## 7. Approval
 

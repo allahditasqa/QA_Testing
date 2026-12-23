@@ -1,6 +1,8 @@
 // Site crawler (explore phase ka automatic hissa). BASE_URL se shuru karke same-site links follow karta hai.
 //   npm run crawl                 -> max 40 pages
 //   node scripts/crawl.js --max 80
+//   node scripts/crawl.js --delay 8000   -> pages ke beech waqfa (ms, default 1500)
+// 403 / 429 lagatar 2 dafa aaye to crawl ruk jata hai (site ne roka hai).
 // Likhta hai:
 //   test-data/site-map.json          (site-health tests is se pages lete hain)
 //   docs/analysis/site-map.md        (pages, forms, buttons ki list: test plan likhne ke liye)
@@ -18,6 +20,10 @@ const LOGIN_PATH = process.env.LOGIN_PATH || '/login';
 const AUTH = path.join(ROOT, '.auth', 'user.json');
 const argMax = process.argv.indexOf('--max');
 const MAX = argMax > -1 ? Number(process.argv[argMax + 1]) : 40;
+const argDelay = process.argv.indexOf('--delay');
+const DELAY = argDelay > -1 ? Number(process.argv[argDelay + 1]) : 1500; // ms, har page ke beech
+if (!(DELAY >= 0)) { console.log('--delay needs a number in ms, for example --delay 8000'); process.exit(1); }
+let stopped = false; // site ne block kiya: aur koi request nahi
 const SKIP_EXT = /\.(pdf|zip|rar|png|jpe?g|gif|svg|webp|ico|mp4|mp3|docx?|xlsx?|pptx?|csv|xml|json|txt|css|js)$/i;
 const UNSAFE = /logout|log-out|signout|sign-out|delete|remove|unsubscribe|destroy/i;
 
@@ -30,10 +36,21 @@ async function crawl(browser, storageState) {
   const seen = new Map(); // pathname -> info
   const queue = ['/'];
   const queued = new Set(['/']);
+  let blocked = 0;
+  let first = true;
   while (queue.length && seen.size < MAX) {
     const p = queue.shift();
     try {
+      if (!first) await page.waitForTimeout(DELAY); // tez crawl par site IP block kar deti hai
+      first = false;
       const res = await page.goto(origin + p, { waitUntil: 'load', timeout: 30000 });
+      // Blocked page map mein nahi likhte. Lagatar 2 dafa = ruk jao
+      if (res && [403, 429].includes(res.status())) {
+        console.log(`  HTTP ${res.status()} ${p}`);
+        if (++blocked >= 2) { stopped = true; break; }
+        continue;
+      }
+      blocked = 0;
       await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       const finalPath = new URL(page.url()).pathname;
       const info = await page.evaluate(() => {
@@ -83,11 +100,20 @@ async function crawl(browser, storageState) {
     const s = JSON.parse(fs.readFileSync(AUTH, 'utf8'));
     hasSession = (s.cookies || []).length > 0 || (s.origins || []).length > 0;
   } catch { /* session nahi hai */ }
-  if (hasSession) {
+  if (hasSession && !stopped) {
     console.log('Crawling again with the saved login session ...');
     authed = await crawl(browser, AUTH);
   }
   await browser.close();
+  if (stopped) {
+    console.error('STOPPED: the site is blocking the crawler (403/429). Wait 10 minutes or more, then use --delay 8000, or ask the owner to allow your IP.');
+    process.exitCode = 1;
+  }
+  if (!anon.size && !authed.size) {
+    console.error('No page could be read. The old site map was not changed.');
+    process.exitCode = 1;
+    return;
+  }
 
   const all = new Map([...authed, ...anon]);
   const pages = [...all.values()].map((i) => ({
