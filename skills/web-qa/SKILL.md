@@ -17,19 +17,21 @@ Skill folder: jahan ye `SKILL.md` hai. `template/` = ready framework, `scripts/i
 4. **Load:** workers 2, koi stress/DoS/brute-force nahi. Galat login attempts max 3 (lockout ka khatra).
 5. **CAPTCHA / OTP / 2FA:** bypass nahi karna. Aisa page aaye to user se kaho ke test account ke liye isay band karwaye ya manual step kare, aur wo hissa "Not automated" likho.
 6. **Commit/share:** `.env`, `.auth/`, `reports/`, evidence kabhi commit ya share nahi (screenshots mein internal data hota hai).
-7. **Type column:** har test case aur har bug mein ID ke foran baad **Type** column ho (test cases, defect log, report, aur report mein "By type" summary: cases / pass / fail / open bugs per type). Ek primary type chuno: Functional, UI, Content, Ads, Policy (privacy, terms, cookie consent), Permission, Localization, Performance, Accessibility, Security, SEO, Stability (console errors, crashes), Analytics, Compatibility (browsers, viewports). Same TC ID ka type har run mein same rahe.
+7. **Type column:** har test case aur har bug mein ID ke foran baad **Type** column ho (test cases, defect log, report, aur report mein "By type" summary: cases / pass / fail / open bugs per type). Ek primary type chuno: Functional, UI, Content, Ads, Policy (privacy, terms, cookie consent), Permission, Localization, Performance, Load, Accessibility, Security, API, Unit, Subscription, Install/Update, SEO, Stability (console errors, crashes), Analytics, Compatibility (browsers, viewports). Smoke, Regression, Negative, Retest, Exploratory type nahi, run labels hain: `sr-qa` ki `references/test-types.md`. Same TC ID ka type har run mein same rahe.
 
 ## 0a. Scope: full ya focused
 User ne kaam kisi khaas page, feature, module, requirement, ticket, bug ya test type tak mehdood kiya ho to sirf wohi karo: `sr-qa` ki
 `references/focused-task.md` follow karo. Us waqt neeche ke "zaroori / lazmi" steps (crawl, site-health, ads, sign-off, final report)
-nahi chalte. Section 0 ke rules hamesha chalte hain. Sirf URL, ya poori site ke requirements / priorities milein to full run.
+nahi chalte. Section 0 ke rules hamesha chalte hain.
+**Sirf URL mile aur scope na bataya ho:** pehle `sr-qa` ki `references/intake.md` follow karo: checklist dikhao, poocho kya kya test karna
+hai, jawab se pehle project na banao. Phir sirf chuni hui types ke steps, specs aur cases chalao. "Poori testing" kaha ho to full run.
 
 ## 1. Input
 User se sirf ye chahiye:
 - **URL** (zaroori).
 - Agar login chahiye (crawl mein login page mile): test account email/password. User ko bolo `.env` mein `TEST_EMAIL` / `TEST_PASSWORD` khud bhar de, ya chat mein de to sirf `.env` mein likho aur dobara repeat mat karo.
 - Optional: kaun se modules/flows important hain, kya touch nahi karna.
-Baqi sab khud decide karo. Zyada sawal mat puchho.
+Checklist (0a) ke jawab ke baad baqi sab khud decide karo. Zyada sawal mat puchho.
 
 ## 2. Project banao (1 command)
 Default folder: current working directory mein **project ke naam ka folder** (app/site ka naam, jaise "My Shop App"; koi " QA" suffix nahi). Naam `--name="..."` se do ya script khud og:site_name / page title se nikalti hai (fallback hostname). User ne jagah batayi ho to wahan.
@@ -71,6 +73,12 @@ of truth: `sr-qa` ki `references/workflow.md`.
 popup / sound, duplicate slot, consent se pehle request, ads.txt, ad blocker). Site par ads na hon to sab skip:
 report mein "Ads: not found" likho. Live ad par kabhi click nahi, aur ye tests baar baar mat chalao (impressions).
 Phir `sr-qa` ki `references/ads-apps.md` (Common + Web) se baqi manual checks karo aur `ads` module mein likho.
+
+## 5d. API aur Load
+- **API:** crawl ya network tab mein API nazar aaye to `test-data/api.ts` mein GET endpoints likho, `npm run test:api` (8 cases, read-only).
+  List khali ho to report mein "API: not tested". Create / update / delete aur roles ke cases sirf test server par.
+- **Load:** sirf jab user kahe, apne test server par, host ki likhi hui ijazat ke sath: `load/load-test.mjs` (k6 chahiye). Production par nahi.
+- Localization, analytics, exploratory session, retest, unit: `sr-qa` ki `references/test-types.md`.
 
 ## 5b. Firebase (agar site use karti hai)
 Remote Config / flags, Crashlytics, Analytics: `sr-qa` skill ki `references/firebase.md` follow karo. Values Claude

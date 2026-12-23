@@ -24,8 +24,10 @@ Subscriptions / purchases: `references/subscriptions.md` of `sr-qa` (IDs TC_SUB_
 ## 0a. Scope: full or focused
 If the user limits the work to a screen, feature, module, requirement, ticket, bug or test type, do only that: follow
 `references/focused-task.md` of the `sr-qa` skill. The mandatory steps below (audit, all lanes, policy, final report) are for
-full runs. The rules of section 0 always apply. Only an APK or package name, or inputs for the
-whole app (requirements, Figma, ads list) = full run.
+full runs. The rules of section 0 always apply.
+**Only an APK or package name, no scope given:** first follow `references/intake.md` of the `sr-qa` skill: show the checklist and ask
+what to test. Nothing is installed and no project is made before the answer. Then run only the lanes of the chosen types.
+"Poori testing" = full run.
 
 ## 1. Input (ask once, only what is missing)
 APK path or package name, device (`adb devices`), and optionally: Figma link, ads list / ads JSON,
@@ -66,13 +68,18 @@ and, for every app with ads, `references/ads-apps.md` of the `sr-qa` skill.
 
 | File | ID prefix | Type |
 |---|---|---|
-| `functional.md` | TC_FUNC_ | Functional, Stability |
+| `functional.md` | TC_FUNC_, TC_INST_ | Functional, Stability, Install/Update |
 | `ui.md` | TC_UI_ | UI, Content, Localization, Accessibility |
 | `ads.md` | TC_ADS_ | Ads |
 | `security.md` | TC_SEC_ | Security, Permission |
 | `policy.md` | TC_POL_ | Policy |
 | `performance.md` | TC_PERF_ | Performance |
-| `compatibility.md` | TC_COMP_ | Compatibility, Remote Config, Analytics |
+| `compatibility.md` | TC_COMP_, TC_ANL_ | Compatibility, Remote Config, Analytics |
+| `subscription.md` | TC_SUB_ | Subscription |
+| `api.md`, `unit.md` (only when asked) | TC_API_, TC_UNIT_ | API, Unit |
+
+How to test install / update, localization, analytics, exploratory sessions, retests, API and unit, and why smoke, regression and
+negative are not types: `references/test-types.md` of the `sr-qa` skill.
 
 Write positive and negative cases. UI vs Figma, Remote Config and ads JSON: `references/lanes.md`. Developer hooks: `references/app-hooks.md`.
 Firebase (Remote Config, Crashlytics, Analytics) follows `references/firebase.md` of the `sr-qa` skill.

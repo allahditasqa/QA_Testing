@@ -15,6 +15,8 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 
 - **Focused kaam:** user sirf ek page / feature / requirement / bug kahe to sirf wohi karo (`sr-qa` skill, `references/focused-task.md`); lifecycle, sign-off aur final report full run ke liye hain. Rules hamesha lagte hain.
 
+- **Chuni hui testing:** user ne checklist se types chuni hon to sirf unhi ke specs aur cases chalao; report mein "Not selected by the user: ..." likho (`sr-qa` skill, `references/intake.md`).
+
 ## Structure
 - `config/env.ts` (.env se BASE_URL, TEST_EMAIL, TEST_PASSWORD, LOGIN_PATH) | `pages/` Page Objects | `components/` reusable UI hisse | `fixtures/test-fixtures.ts` | `test-data/` (site-map.json, site.ts) | `utils/`
 - `tests/<module>/<sub>.spec.ts` | `tests/setup/auth.setup.ts` (login ek baar) | `tests/auth/` bina session ke | `tests/site-health/` (generic checks, har site par)

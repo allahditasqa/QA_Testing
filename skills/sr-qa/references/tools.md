@@ -10,10 +10,10 @@ writing code, because versions change.
 | Web UI | Critical flows, stable locators, isolated data, no fixed sleeps | Playwright + TypeScript + POM | Cypress, Selenium, WebdriverIO | In skill (`web-qa`) |
 | Android | Smoke flows, full suite, logcat, device matrix | Maestro (smoke), Appium (full) | Espresso, UI Automator, Compose test | In skill (`android-qa`) |
 | iOS | Same as Android on simulator and device; needs a Mac | XCUITest or Maestro | Appium XCUITest driver | Guide (`ios.md`) |
-| API | Status, schema, auth, roles, negative, idempotency, paging, rate limit | Playwright `request` | Postman / Newman, REST Assured, Karate, pytest | Guide |
+| API | Status, schema, auth, roles, negative, idempotency, paging, rate limit | Playwright `request` | Postman / Newman, REST Assured, Karate, pytest | In skill (`web-qa`, read-only) |
 | Contract | Consumer and provider agree before deploy | Pact | OpenAPI checks, Schemathesis | Guide |
 | Database | Data saved correctly, constraints, migrations up and down, no orphans | Read-only SQL | Testcontainers, dbt tests | Guide |
-| Performance (load) | Model from real traffic; p95 / p99, errors, saturation; load, stress, soak, spike. Own test system and written OK only | k6 | JMeter, Gatling, Locust | Guide |
+| Performance (load) | Model from real traffic; p95 / p99, errors, saturation; load, stress, soak, spike. Own test system and written OK only | k6 | JMeter, Gatling, Locust | In skill (`web-qa` `load/`) |
 | Performance (client) | LCP 2.5 s, INP 200 ms, CLS 0.1 at p75; app cold start, jank, memory | Lighthouse, `device-perf` | WebPageTest, Perfetto, Macrobenchmark | Part in skill |
 | Security (basic) | OWASP categories, roles, headers, secrets, dependencies | ZAP passive, `apk-audit` | Burp, MobSF, Semgrep, Trivy, `npm audit` | Part in skill |
 | Accessibility | Automatic scan plus keyboard, zoom 200%, screen reader | axe-core | NVDA, VoiceOver, TalkBack, Accessibility Scanner | Part in skill |

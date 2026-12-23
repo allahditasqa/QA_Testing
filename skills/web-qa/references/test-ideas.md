@@ -56,6 +56,10 @@ Jo site par applicable ho wahi lo. Har case: ek cheez check, simple English, dat
 ## Test design techniques
 Equivalence partitioning, boundary values, positive/negative, error guessing, state transition, security basics, persistence, cross-page consistency (details `docs/QA_PROCESS.md` section 2).
 
+## Localization (agar ek se zyada language ho)
+Switch aur reload ke baad yaad, `lang` / `dir`, untranslated text ya keys, lambe alfaz, RTL, date / number / currency / plural, fallback.
+Poori list: `sr-qa` skill, `references/test-types.md`.
+
 ## Ads
 Placements, no-fill and ad blocker, layout shift, consent, ads.txt, responsive slots, no accidental clicks.
 Full list: `sr-qa` skill, `references/ads-apps.md`.

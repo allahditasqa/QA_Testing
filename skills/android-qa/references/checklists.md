@@ -1,7 +1,8 @@
 # Android checklists
 
 ## Functional and stability
-- Install, first launch, onboarding, update over the previous version (data kept), uninstall/reinstall.
+- Install, first launch, onboarding, update over the previous version (data kept), uninstall/reinstall
+  (steps and `adb` errors: `references/test-types.md` of the `sr-qa` skill).
 - Every screen, tab, drawer item and button; back button and gesture; no dead ends.
 - Main user journeys end to end; create, edit, delete, save, share, search, settings persist after restart.
 - Empty, loading and error states; invalid, empty, very long and emoji input.

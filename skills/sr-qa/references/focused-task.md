@@ -4,8 +4,9 @@ Decide the scope **before** any other step of a skill.
 
 | The user asks for | Mode |
 |---|---|
-| The whole app or site, a release, "poori testing", or only gives a URL / APK with no detail | **Full**: the normal workflow |
-| The same, plus inputs or priorities for the whole app (requirements document, Figma, ads list, important modules) | Still **Full** |
+| Only a URL / APK, or the whole app without saying which testing | **Ask first**: `intake.md` shows the checklist, then only the chosen types are tested |
+| "Poori testing", "sab test karo", a release sign-off | **Full**: all types that fit, no checklist |
+| The same, plus inputs or priorities for the whole app (requirements document, Figma, ads list, important modules) | Does not limit the work: same row as above decides |
 | Work limited to one screen, feature, module, flow, requirement, ticket, bug, test type or document ("sirf ...", "only ...") | **Focused**: this file |
 | Not clear which | Ask one question: whole app or only this? |
 
@@ -37,7 +38,8 @@ the bug portal by yourself; if the user wants tickets, both yes answers of `refe
 | Test one screen | Elements, states (empty, loading, error), input limits, actions, back / reload, phone size | Other screens |
 | Test one feature or module | Main flow, negatives, limits, permissions, result saved, direct neighbours that use its data | Whole regression |
 | Check requirements or a ticket | One result per R item with evidence | Cases without a link to an item, except obvious risks marked as such |
-| Retest a bug | Original steps, one or two close variants, the same area quickly | New full test |
+| Retest a bug | `references/test-types.md`, Retest: original steps, one or two close variants, the same area quickly | New full test |
+| Explore an area | One time-boxed session with a charter (`references/test-types.md`) | Writing a full case set |
 | Only write test cases / a plan | The document | Running or automating it |
 | Only automate given cases | Page object, spec, run of those specs | New cases, other modules |
 | Only one test type (e.g. accessibility, ads) | That type on the named target | Other types |

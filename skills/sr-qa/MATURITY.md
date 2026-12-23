@@ -34,12 +34,15 @@ Rules
 | Firebase and analytics | Field | 2 | 4 | 2026-12-23 | Procedure written; needs a run with baseline and restore |
 | Store policy | Policy | 2 | 5 | 2026-12-23 | Register with dates and sources; use it in one Android run |
 | Privacy, AI and accessibility law | Policy | 2 | 4 | 2026-12-23 | Rows are Secondary; confirm each on the official page |
-| API | Field | 2 | 4 | 2026-12-23 | Guide only; add an API template to `web-qa` |
+| API | Field | 3 | 4 | 2026-12-23 | Read-only suite in the web template, tried on a good and a broken local server; needs a real project |
 | CI/CD | Field | 2 | 4 | 2026-12-23 | Workflow in the template, no proof that it ever ran; needs a real pipeline run |
-| Load performance | Field | 1 | 3 | 2026-12-23 | Guide row only; add a small k6 template with a safety gate |
+| Load performance | Field | 2 | 3 | 2026-12-23 | k6 script with an approval gate; gate checked without k6, script never run in k6 yet |
 | Database and events | Field | 1 | 3 | 2026-12-23 | Guide row only |
 | Contract | Field | 1 | 3 | 2026-12-23 | Guide row only |
-| Localization | Field | 2 | 4 | 2026-12-23 | Checklist in `android-qa`; add web cases |
+| Localization | Field | 2 | 4 | 2026-12-23 | Detailed cases for web and mobile; needs a run |
+| Install / update, retest | Field | 2 | 4 | 2026-12-23 | Detailed cases; need a run with an old and a new build |
+| Exploratory, unit | Field | 2 | 3 | 2026-12-23 | Procedure written, not tried |
+| Intake (checklist before testing) | Field | 2 | 5 | 2026-12-23 | Flow written, not tried with a user yet |
 | iOS | Field | 2 | 3 | 2026-12-23 | Checklist; blocked without a Mac or TestFlight |
 | AI / LLM features | Field | 3 | 4 | 2026-12-23 | AI cases were run on web and Android and found real bugs; no evaluation set or pass rate yet |
 | Utility tools | Domain | 4 | 5 | 2026-12-23 | 3 web projects in this domain |
@@ -53,6 +56,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-23 | User asked for weak test types to be filled and for a checklist before testing | `sr-qa`: `intake.md`, `test-types.md`, `type-details.md`, `focused-task.md`, `workflow.md`, `tools.md`; web template: API suite, `load-test.mjs`, `signoff.js`; `SKILL.md` of all three skills, `README.md` | Try the checklist flow on one web and one Android app; run `load-test.mjs` in k6 on an own test server |
 | 2026-12-23 | User asked for iOS store policy | `policies.md` (IOS-05 to IOS-14), `ios.md` | Use them in one iOS review |
 | 2026-12-23 | User asked to merge an older Android skill | `android-qa`: `SKILL.md`, `app-hooks.md`, `live-testing.md`, `lanes.md`, `ads.md`, `preflight.py`, `ads_push.py`, `logcat_watch.py`, `init-android.js`, `assets/`; `sr-qa`: `SKILL.md`, `firebase.md`, `skill-audit.js` | Run the full Android flow with `preflight.py` on a debug build with hooks |
 | 2026-12-23 | First baseline; read web and Android runs of 2026-12-16 and 2026-12-17 | `domains.md`, `tools.md`, `policies.md`, `focused-task.md`, `MATURITY.md`, `skill-audit.js`, all files in `agents/`, `policy.md`, `test-ideas.md`, `crawl.js`, `signoff.js`, web template `CLAUDE.md`, `QA_PROCESS.md` and `test-plan.md`, `SKILL.md` of all three skills, `install.js`, `verify.js`, `README.md` | axe-core in the web template; confirm Secondary policy rows; API template; first Android run through the new policy register |

@@ -107,7 +107,7 @@ const manualRows = planLines
   .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()))
   .filter((c) => c.length > 1 && /manual/i.test(c[c.length - 1]));
 if (listed < manualRows.length) manual.push(...manualRows.map((c) => `- [ ] ${c.join(': ')}`));
-if (!planLines.some((l) => l.trim()) && !['site-health', 'ads'].includes(module_)) manual.push('- [ ] Test plan nahi mila: manual checks maloom nahi');
+if (!planLines.some((l) => l.trim()) && !['site-health', 'ads', 'api'].includes(module_)) manual.push('- [ ] Test plan nahi mila: manual checks maloom nahi');
 
 // ── criteria + recommendation
 const c1 = highTotal > 0 && highPassed === highTotal;

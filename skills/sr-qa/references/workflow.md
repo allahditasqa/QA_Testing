@@ -5,7 +5,7 @@ Each stage saves a file in `docs/runs/<date>_<build>/`, so a teammate can review
 | Stage | Done when | Saved as |
 |---|---|---|
 | 1. Analysis | Inputs read, open questions answered | `01-analysis.md` |
-| 2. Test plan | QA approves scope, exclusions, entry / exit criteria. Do not start testing without the OK | `02-test-plan.md` |
+| 2. Test plan | QA approves scope, exclusions, entry / exit criteria. Do not start testing without the OK (choosing from the checklist of `intake.md` counts as the OK) | `02-test-plan.md` |
 | 3. Test design | Every in-scope requirement has a case | `03-test-cases.md` |
 | 4. Execution | Every planned case has a result and evidence; unrun cases listed with the reason | `04-results.md` |
 | 5. Validation | Every failure is sorted: app bug, test problem or environment problem. Only app bugs are reported | `05-validation.md` |

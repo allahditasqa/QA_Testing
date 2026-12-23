@@ -17,9 +17,11 @@ Reply in the user's language style (Hinglish if they write Hinglish). Code, loca
 Run `node "<this skill folder>/scripts/check-update.js"`. If it reports an update, tell the user what changed and ask
 before updating (`git pull` in the repo folder, then `node install.js`). If it prints nothing, say nothing.
 
-## Scope first: full or focused
+## Scope first: ask, full or focused
+A new app or site without a stated scope: **show the checklist and ask what to test** (`references/intake.md`), then test only the
+chosen types. No project, install or testing before the answer. "Poori testing" = full, no checklist.
 Work limited to one screen, feature, module, requirement, ticket, bug, test type or document = **focused**: follow
-`references/focused-task.md` and do only that. Extra inputs for the whole app (requirements, Figma, priorities) stay full. The "always" and "mandatory" steps below are for full runs. Safety rules always apply.
+`references/focused-task.md` and do only that. Extra inputs for the whole app (requirements, Figma, priorities) stay full. The "always" and "mandatory" steps below are for full runs and for the types that were chosen. Safety rules always apply.
 
 ## Any web link or APK
 - Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).
@@ -32,6 +34,11 @@ Work limited to one screen, feature, module, requirement, ticket, bug, test type
 - `references/domains.md`: find the app's business domain, use its rules, worst bugs and questions. No pack: write one.
 - `references/policies.md`: store, security, privacy, accessibility and AI rules with dates. Row past `Recheck` or
   `Secondary`: open the official page before reporting a bug from it.
+- `references/intake.md`: the testing flow from a new URL / APK to the report, with the checklist.
+- `references/type-details.md`: ready cases (steps, expected, fail when) for subscription, analytics, localization, retest,
+  install / update and API.
+- `references/test-types.md`: the one list of Types, run labels (smoke, regression, negative, retest, exploratory) and how to do
+  API, load, unit, install / update, localization, analytics, exploratory and retest.
 - `references/tools.md`: which field needs which tool, traps, and Sr SDET judgement.
 
 ## Skills this playbook covers (sr-qa is the master)

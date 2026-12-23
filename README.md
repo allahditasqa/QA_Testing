@@ -18,6 +18,8 @@ node install.js
 ```
 Then use `/sr-qa`, `/web-qa <URL>` or `/android-qa <APK or package>` in Claude Code. After a project: "QA skills ka review karo" (runs `qa-skill-coach`).
 
+Give only a URL or APK and you first get a checklist of test types; only the ones you choose are tested. "Poori testing" runs all.
+
 Ask for one thing and only that is done: "sirf login screen test karo", "ye 3 requirements check karo", "is bug ko retest karo".
 
 ## Updates
