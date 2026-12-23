@@ -14,6 +14,18 @@ The current screen: `adb shell dumpsys activity activities` (ad activity on top 
 - Rewarded: reward given only after completion, not given when closed early, clear opt-in.
 - App open: on cold start / return only, not over another ad, not on top of permission or purchase dialogs.
 
+## Proof per placement (from the log and a screenshot)
+| Check | Evidence |
+|---|---|
+| Requested | A request / `loadAd` line with its unit ID |
+| Filled | `onAdLoaded`, or `onAdFailedToLoad` with the code |
+| Rendered | Slot filled on the screenshot, `onAdImpression` |
+| Disabled | No request at all |
+| Frequency cap | Second trigger inside the cap shows no ad |
+
+AdMob load errors: 0 internal, 1 invalid request (often a wrong unit ID: always a bug), 2 network, 3 no fill (note it, retry once,
+not a bug by itself on a live unit).
+
 ## Always check
 - No ad, no-fill and offline: no blank gap, no freeze, the user is never blocked.
 - Loading does not delay the first screen noticeably; no interstitial on app exit or on every tap.

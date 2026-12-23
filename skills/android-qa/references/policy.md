@@ -5,8 +5,10 @@ Policies change: before a release, confirm the dates in the Play Console Policy 
 and which need Play Console access (ask the user; mark those "Not verified").
 
 ## Technical
+- Dates, sources and 2027 changes: `references/policies.md` of the `sr-qa` skill (PLAY rows). Cite the row ID.
 - New apps and updates target API 36 (from 31-08-2026).
-- 16 KB page size support for apps with native libraries.
+- 16 KB page size support for apps with native libraries (updates blocked without it from 01-02-2027).
+- Memory limits and R8 / DEX optimization (from 15-02-2027).
 - Foreground services have a declared, allowed type.
 
 ## Privacy and data

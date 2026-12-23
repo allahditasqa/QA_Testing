@@ -5,6 +5,9 @@ QA skills for Claude Code: test a web app (URL) or an Android app (APK) as a Sen
 - `skills/sr-qa`: master skill - strategy, routing to the other skills, shared learnings, update check.
 - `skills/web-qa`: website automation framework (Playwright, TypeScript, Page Object Model).
 - `skills/android-qa`: Android testing (functional, UI, ads, security, performance, Play policy).
+- `agents/qa-skill-coach.md`: agent that scores the skills (`skills/sr-qa/MATURITY.md`), finds gaps after each run and improves them.
+  It leads three sub-agents: `qa-evidence-reviewer` (reads finished runs), `qa-policy-watcher` (checks official policy pages)
+  and `qa-skill-verifier` (independent check of changes).
 - `GUIDELINES.md`: QA guidelines.
 
 ## Install
@@ -13,7 +16,9 @@ git clone https://github.com/allahditasqa/QA_Testing
 cd QA_Testing
 node install.js
 ```
-Then use `/sr-qa`, `/web-qa <URL>` or `/android-qa <APK or package>` in Claude Code.
+Then use `/sr-qa`, `/web-qa <URL>` or `/android-qa <APK or package>` in Claude Code. After a project: "QA skills ka review karo" (runs `qa-skill-coach`).
+
+Ask for one thing and only that is done: "sirf login screen test karo", "ye 3 requirements check karo", "is bug ko retest karo".
 
 ## Updates
 `sr-qa` checks for a new version when it starts and tells you. To update:

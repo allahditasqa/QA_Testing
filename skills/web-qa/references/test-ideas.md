@@ -50,7 +50,7 @@ Jo site par applicable ho wahi lo. Har case: ek cheez check, simple English, dat
 
 ## E-commerce / payments / uploads (sirf test env + user ki permission)
 - Cart add/remove, quantity, coupon, checkout test card (provider ka test mode), order confirmation
-- File upload: allowed/blocked types, size limit
+- File upload: allowed/blocked types, size limit, 0-byte aur corrupt file (saaf error aaye, endless loading nahi)
 - Live site par kabhi payment/order nahi
 
 ## Test design techniques

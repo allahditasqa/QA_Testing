@@ -112,5 +112,10 @@ async function crawl(browser, storageState) {
   fs.mkdirSync(path.join(ROOT, 'docs', 'analysis'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'docs', 'analysis', 'site-map.md'), md.join('\n') + '\n');
   console.log(`Done: ${pages.length} pages -> test-data/site-map.json, docs/analysis/site-map.md`);
+  if (pages.length <= 1) {
+    console.error('WARNING: only ' + pages.length + ' page found (SPA, login or bot block?). site-health would check almost nothing.');
+    console.error('Login site: npm run setup, then crawl again. SPA: add the real routes to test-data/site-map.json by hand. Real one-page site: continue.');
+    process.exitCode = 1;
+  }
   if (pages.length >= MAX) console.log(`NOTE: limit ${MAX} reached. More pages may exist: node scripts/crawl.js --max 100`);
 })();

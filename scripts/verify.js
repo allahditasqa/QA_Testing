@@ -22,11 +22,16 @@ for (const f of files) {
       problems.push(`${f}: JavaScript syntax error`);
     }
   }
-  if (f.endsWith('SKILL.md') && !/^---\r?\nname: [\w-]+\r?\ndescription: .+/.test(text)) problems.push(`${f}: bad frontmatter`);
+  if ((f.endsWith('SKILL.md') || f.startsWith('agents/')) && !/^---\r?\nname: [\w-]+\r?\ndescription: .+/.test(text)) problems.push(`${f}: bad frontmatter`);
 }
 const master = fs.readFileSync(path.join(root, 'skills/sr-qa/SKILL.md'), 'utf8');
 for (const skill of fs.readdirSync(path.join(root, 'skills')))
   if (skill !== 'sr-qa' && !master.includes(`| \`${skill}\` |`)) problems.push(`${skill}: not listed in sr-qa/SKILL.md`);
+try {
+  execFileSync(process.execPath, [path.join(root, 'skills/sr-qa/scripts/skill-audit.js')], { encoding: 'utf8' });
+} catch (e) {
+  problems.push(`skill-audit:\n${e.stdout || e.message}`);
+}
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

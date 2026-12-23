@@ -15,12 +15,13 @@ if (!fs.existsSync(web)) throw new Error('The web-qa skill must be installed nex
 for (const d of ['docs/test-plans', 'docs/test-cases', 'docs/defects', 'docs/final-report/screenshots', 'reports', 'scripts'])
   fs.mkdirSync(path.join(dir, d), { recursive: true });
 for (const f of ['build-final-report.js', 'export-test-cases.js']) fs.copyFileSync(path.join(web, f), path.join(dir, 'scripts', f));
-for (const f of ['record.js', 'apk-audit.js', 'device-perf.js', 'tools.js', 'ui_compare.py', 'logcat_watch.py', 'common.py', 'ads_push.py']) fs.copyFileSync(path.join(__dirname, f), path.join(dir, 'scripts', f));
+for (const f of ['record.js', 'apk-audit.js', 'device-perf.js', 'tools.js', 'ui_compare.py', 'logcat_watch.py', 'common.py', 'ads_push.py', 'preflight.py']) fs.copyFileSync(path.join(__dirname, f), path.join(dir, 'scripts', f));
 
 const write = (file, text) => { const p = path.join(dir, file); if (!fs.existsSync(p)) fs.writeFileSync(p, text); };
 write('package.json', JSON.stringify({ private: true, dependencies: { exceljs: '^4.4.0' } }, null, 2));
 write('.env', `BASE_URL=${/\.apk$/i.test(target) ? path.basename(target) : target}\n`);
-if (!/\.apk$/i.test(target)) write('run.json', JSON.stringify({ package: target }, null, 2));
+const isApk = /\.apk$/i.test(target);
+write('run.json', JSON.stringify({ app_name: name, package: isApk ? '' : target, apk_path: isApk ? path.resolve(target) : '' }, null, 2));
 write('.gitignore', '.env\nnode_modules/\nreports/\n*.apk\n');
 write('docs/final-report/meta.json', JSON.stringify({ target: 'Android', tool: 'adb / Maestro / Appium' }, null, 2));
 execSync('npm install --no-audit --no-fund', { cwd: dir, stdio: 'inherit' });

@@ -97,7 +97,17 @@ const openObs = defects.filter((d) => d.id.startsWith('OBS') && !closed.test(d.s
 
 // ── manual checklist from the plan
 const planFile = path.join(ROOT, 'docs', 'test-plans', `${module_}.md`);
-const manual = fs.existsSync(planFile) ? fs.readFileSync(planFile, 'utf8').split(/\r?\n/).filter((l) => /^- \[ \]/.test(l)) : [];
+const planLines = fs.existsSync(planFile) ? fs.readFileSync(planFile, 'utf8').split(/\r?\n/) : [];
+const manual = planLines.filter((l) => /^\s*[-*] \[ ?\]/.test(l)).map((l) => l.trim());
+// Plan table ki har "Manual" row ke liye checklist mein ek item chahiye. Kam hon to rows bhi pending ginti hain,
+// warna sign-off chup chaap "None" likh deta hai. Header row (jis ke neeche |---| ho) nahi ginte.
+const listed = manual.length + planLines.filter((l) => /^\s*[-*] \[x\]/i.test(l)).length;
+const manualRows = planLines
+  .filter((l, i) => /^\s*\|/.test(l) && !/^\s*\|[\s:|-]+$/.test(planLines[i + 1] || ''))
+  .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()))
+  .filter((c) => c.length > 1 && /manual/i.test(c[c.length - 1]));
+if (listed < manualRows.length) manual.push(...manualRows.map((c) => `- [ ] ${c.join(': ')}`));
+if (!planLines.some((l) => l.trim()) && !['site-health', 'ads'].includes(module_)) manual.push('- [ ] Test plan nahi mila: manual checks maloom nahi');
 
 // ── criteria + recommendation
 const c1 = highTotal > 0 && highPassed === highTotal;

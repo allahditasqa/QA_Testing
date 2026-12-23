@@ -1,4 +1,4 @@
-// Installs the skills of this repo into ~/.claude/skills. An existing skill is backed up first.
+// Installs the skills and agents of this repo into ~/.claude. An existing copy is backed up first.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -13,5 +13,16 @@ for (const name of fs.readdirSync(path.join(__dirname, 'skills'))) {
   if (fs.existsSync(target)) fs.cpSync(target, path.join(home, 'skills-backup', `${name}-${stamp}`), { recursive: true });
   fs.cpSync(path.join(__dirname, 'skills', name), target, { recursive: true });
   console.log(`installed ${name}`);
+}
+const agents = path.join(home, 'agents');
+fs.mkdirSync(agents, { recursive: true });
+for (const file of fs.readdirSync(path.join(__dirname, 'agents'))) {
+  const target = path.join(agents, file);
+  if (fs.existsSync(target)) {
+    fs.mkdirSync(path.join(home, 'skills-backup'), { recursive: true });
+    fs.copyFileSync(target, path.join(home, 'skills-backup', `${stamp}-agent-${file}`));
+  }
+  fs.copyFileSync(path.join(__dirname, 'agents', file), target);
+  console.log(`installed agent ${file}`);
 }
 fs.writeFileSync(path.join(home, 'skills', 'sr-qa', 'repo.json'), JSON.stringify({ path: __dirname, commit }, null, 2));

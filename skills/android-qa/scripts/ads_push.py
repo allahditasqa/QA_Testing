@@ -162,7 +162,7 @@ def main():
     ap.add_argument("--json", help="local ads.json to push")
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--cleanup", action="store_true")
-    ap.add_argument("--out", default="runs/latest/ads")
+    ap.add_argument("--out", default="reports/ads")
     a = ap.parse_args()
 
     cfg = load_config(a.config)

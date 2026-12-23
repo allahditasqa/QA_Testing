@@ -1,6 +1,6 @@
 ---
 name: android-qa
-description: End-to-end QA of an Android app from an APK or an installed package on a real device or emulator - functional, UI (vs Figma), ads, security, performance, permissions, network, compatibility, localization, accessibility, stability, Remote Config, in-app purchase and Play policy; produces test cases, defect log, final report and sign-off. Use when the user hands over an APK / package name and asks to test it, "app test karo", "APK test karo", "android testing", "ads test karo", or invokes /android-qa.
+description: End-to-end QA of an Android app from an APK or an installed package on a real device or emulator - functional, UI (vs Figma), ads, security, performance, permissions, network, compatibility, localization, accessibility, stability, Remote Config, in-app purchase and Play policy; produces test cases, defect log, final report and sign-off. Use when the user hands over an APK / package name and asks to test it, "app test karo", "APK test karo", "android testing", "ads test karo", "ads json test", "Figma se UI match karo", "flag on/off check karo", "remote config validate", "QA report banao" (Android), or invokes /android-qa. Also when only one screen, feature, requirement, lane or bug of an Android app should be tested ("sirf paywall check karo"): then only that is tested.
 ---
 
 # android-qa: APK do, poori testing ho jayegi
@@ -21,6 +21,12 @@ Reply in the user's language style (Hinglish if they write Hinglish). Code, loca
 Follow the 7-stage workflow and source of truth rules of `sr-qa` (`references/workflow.md`).
 Subscriptions / purchases: `references/subscriptions.md` of `sr-qa` (IDs TC_SUB_ in `subscription.md`).
 
+## 0a. Scope: full or focused
+If the user limits the work to a screen, feature, module, requirement, ticket, bug or test type, do only that: follow
+`references/focused-task.md` of the `sr-qa` skill. The mandatory steps below (audit, all lanes, policy, final report) are for
+full runs. The rules of section 0 always apply. Only an APK or package name, or inputs for the
+whole app (requirements, Figma, ads list) = full run.
+
 ## 1. Input (ask once, only what is missing)
 APK path or package name, device (`adb devices`), and optionally: Figma link, ads list / ads JSON,
 Remote Config flags (Claude changes them in Firebase, or the user sets them manually), test account (in `.env`), release scope. A lane without its input is SKIPPED, never guessed.
@@ -32,7 +38,14 @@ node "<skill>/scripts/init-android.js" <apk-or-package> ["<targetDir>"] --name="
 Creates `<App Name>/` with `docs/` (test-plans, test-cases, defects, final-report), `reports/` and the report scripts.
 It needs the `web-qa` skill installed next to this one. Work inside that folder.
 
+Then fill `run.json` (all fields: `<skill>/assets/run.example.json`) and check device, app and inputs before you start:
+```
+python scripts/preflight.py
+```
+A FAIL stops the run: tell the user, do not work around it.
+
 ## 3. Explore
+Loop, failure rules and commands for the device: `references/live-testing.md`.
 The phone must be unlocked with the screen on (ask the user), or screenshots are black.
 Install the build (`adb install -r app.apk`), open every screen once, and note screens, flows, permissions,
 ad placements and network-dependent parts in `docs/test-plans/<app>.md` (one page: scope, risks, priority).
@@ -61,9 +74,9 @@ and, for every app with ads, `references/ads-apps.md` of the `sr-qa` skill.
 | `performance.md` | TC_PERF_ | Performance |
 | `compatibility.md` | TC_COMP_ | Compatibility, Remote Config, Analytics |
 
-Write positive and negative cases. UI vs Figma, Remote Config, ads JSON and the app QA hooks: `references/lanes.md`.
+Write positive and negative cases. UI vs Figma, Remote Config and ads JSON: `references/lanes.md`. Developer hooks: `references/app-hooks.md`.
 Firebase (Remote Config, Crashlytics, Analytics) follows `references/firebase.md` of the `sr-qa` skill.
-Google Play policy is mandatory in every run: `references/policy.md` (IDs TC_POL_ in `policy.md`, Type Policy).
+Google Play policy is mandatory in every full run: `references/policy.md` (IDs TC_POL_ in `policy.md`, Type Policy).
 
 Table format (the header must keep this column order):
 `| ID | Type | Title | Priority | Preconditions | Steps | Expected |`

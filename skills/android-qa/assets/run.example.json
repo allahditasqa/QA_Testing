@@ -1,0 +1,21 @@
+{
+  "app_name": "My App",
+  "package": "com.example.app",
+  "build_label": "version or branch @ commit",
+  "apk_path": "",
+  "device_serial": "",
+  "firebase_project_id": "",
+  "qa_broadcast_action": "",
+  "lanes": { "functional": true, "ui": true, "remote_config": true, "ads": true },
+  "figma": {
+    "screens": [
+      { "name": "home", "url": "https://www.figma.com/design/<fileKey>/<name>?node-id=1-2", "reach": "cold start, Home tab", "theme": "light" }
+    ]
+  },
+  "remote_config": {
+    "flags": [
+      { "key": "new_home_enabled", "values": [true, false], "observable": "true = card layout, false = list", "screen": "home" }
+    ]
+  },
+  "ads": { "json_path": "" }
+}

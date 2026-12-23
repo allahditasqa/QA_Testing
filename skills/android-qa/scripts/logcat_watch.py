@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Watch logcat for the failures that matter, live, while you drive the app.
 
-    python logcat_watch.py --pkg com.example.app --out runs/latest/functional
+    python logcat_watch.py --pkg com.example.app --out reports/functional
     python logcat_watch.py --preset ads --pkg ... --out ...
     python logcat_watch.py --once --pkg ...          # snapshot the buffer and exit
 
@@ -59,7 +59,7 @@ def main():
     ap.add_argument("--pkg")
     ap.add_argument("--serial")
     ap.add_argument("--preset", default="crash", choices=sorted(PRESETS))
-    ap.add_argument("--out", default="runs/latest/logs")
+    ap.add_argument("--out", default="reports/logs")
     ap.add_argument("--once", action="store_true", help="dump the current buffer and exit")
     ap.add_argument("--clear", action="store_true", help="clear the buffer before watching")
     a = ap.parse_args()

@@ -48,4 +48,5 @@ Module kya karta hai, user flow, important rules (explore karke jo samajh aaya).
 Test cases doc, automation, CSV aur reports, defect log, sign-off report.
 
 ## 10. Manual checklist (jo automate nahi hota)
+Section 5 ki har "Manual" row yahan likho; ho jaye to `- [x]`. Checklist mein items Manual rows se kam hon to signoff un rows ko pending ginta hai.
 - [ ]

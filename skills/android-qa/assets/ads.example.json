@@ -1,0 +1,39 @@
+{
+  "version": 12,
+  "enabled": true,
+  "placements": [
+    {
+      "id": "home_banner",
+      "type": "banner",
+      "network": "admob",
+      "unit_id": "ca-app-pub-3940256099942544/6300978111",
+      "enabled": true,
+      "screen": "HomeActivity"
+    },
+    {
+      "id": "exit_interstitial",
+      "type": "interstitial",
+      "network": "admob",
+      "unit_id": "ca-app-pub-3940256099942544/1033173712",
+      "enabled": true,
+      "trigger": "back_from_home",
+      "frequency_cap_seconds": 60
+    },
+    {
+      "id": "app_open",
+      "type": "app_open",
+      "network": "admob",
+      "unit_id": "ca-app-pub-3940256099942544/9257395921",
+      "enabled": true,
+      "trigger": "cold_start"
+    },
+    {
+      "id": "legacy_native",
+      "type": "native",
+      "network": "admob",
+      "unit_id": "ca-app-pub-3940256099942544/2247696110",
+      "enabled": false,
+      "screen": "OldActivity"
+    }
+  ]
+}

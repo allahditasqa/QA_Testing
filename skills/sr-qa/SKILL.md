@@ -1,6 +1,6 @@
 ---
 name: sr-qa
-description: Senior QA engineer playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - test strategy, what to cover, automation choices, entry/exit criteria, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", or asks what more should be added to testing. Master QA skill - knows every QA skill of the team and routes to web-qa (websites) or android-qa (Android apps).
+description: Senior QA engineer playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - test strategy, what to cover, automation choices, entry/exit criteria, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", or asks what more should be added to testing. Also for one specific task - a single screen, feature, module, requirement, ticket or bug retest ("sirf login test karo", "ye requirement check karo") - and then does only that. Master QA skill - knows every QA skill of the team and routes to web-qa (websites) or android-qa (Android apps).
 ---
 
 # sr-qa: Senior QA playbook (web + mobile)
@@ -17,6 +17,10 @@ Reply in the user's language style (Hinglish if they write Hinglish). Code, loca
 Run `node "<this skill folder>/scripts/check-update.js"`. If it reports an update, tell the user what changed and ask
 before updating (`git pull` in the repo folder, then `node install.js`). If it prints nothing, say nothing.
 
+## Scope first: full or focused
+Work limited to one screen, feature, module, requirement, ticket, bug, test type or document = **focused**: follow
+`references/focused-task.md` and do only that. Extra inputs for the whole app (requirements, Figma, priorities) stay full. The "always" and "mandatory" steps below are for full runs. Safety rules always apply.
+
 ## Any web link or APK
 - Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).
 - APK, package name or Android project -> follow the `android-qa` skill.
@@ -24,11 +28,17 @@ before updating (`git pull` in the repo folder, then `node install.js`). If it p
 - App or site that shows ads -> `references/ads-apps.md` is mandatory.
 - Read `LEARNINGS.md` (next to this file) before planning and apply it.
 
+## Knowledge (read what fits the app, before the test plan)
+- `references/domains.md`: find the app's business domain, use its rules, worst bugs and questions. No pack: write one.
+- `references/policies.md`: store, security, privacy, accessibility and AI rules with dates. Row past `Recheck` or
+  `Secondary`: open the official page before reporting a bug from it.
+- `references/tools.md`: which field needs which tool, traps, and Sr SDET judgement.
+
 ## Skills this playbook covers (sr-qa is the master)
 | Skill | Knowledge |
 |---|---|
 | `web-qa` | SKILL.md, references/test-ideas.md, template/ (framework, final report) |
-| `android-qa` | SKILL.md, references/ (checklists, ads, lanes, policy), scripts/ |
+| `android-qa` | SKILL.md, references/ (live-testing, checklists, ads, lanes, app-hooks, policy), assets/, scripts/ |
 
 Read the matching skill's files before testing. Every new QA skill is merged here: add a row, move rules that
 apply to all platforms into this file, and record its learnings in `LEARNINGS.md`. One learnings file for all skills.
@@ -53,7 +63,7 @@ Follow `references/workflow.md` (7 stages with saved files, source of truth, tes
 5. Run smoke first, then regression. Log defects (steps, expected, actual, evidence, severity).
 6. Recommend: Signed off / Conditional / Not signed off. The Product Owner approves.
 
-## Final report (web and mobile, always the last step)
+## Final report (web and mobile, always the last step of a full run)
 The work is not finished without these local files in `docs/final-report/`:
 `<Project>-QA-Report.html` (verdict, results by module and type, bugs with screenshots, all cases),
 `all-test-cases.xlsx` (sheet per module + Defects), `all-test-cases.csv`, `meta.json`, `screenshots/`.
@@ -64,7 +74,7 @@ The work is not finished without these local files in `docs/final-report/`:
 - No artifact or publishing unless the user asks.
 
 ## Report bugs to the team portal (web, Android, iOS, games)
-After the final report, ask: "Bugs portal par report kar doon?" and follow `references/bug-portal.md`
+After the final report of a full run, ask: "Bugs portal par report kar doon?" and follow `references/bug-portal.md`
 (current sprint of the matching app, Type Bug, severity, developer, reporting QA, today's date).
 Always show the list and get a yes before creating tickets.
 
@@ -94,6 +104,9 @@ Pass rate, open bugs by severity, escaped bugs, flaky test count, automation cov
 2. The repo is PUBLIC: no URLs, IPs, app or company names, emails, credentials, screenshots or bug details of a real app.
 3. Add them to `skills/sr-qa/LEARNINGS.md` in the repo folder (path is in `repo.json`) as `Date | Area | Learning | Action`.
 4. Show the user the exact new lines and ask to publish. Never commit or push without a clear yes.
+
+5. Then offer a skill review with the `qa-skill-coach` agent: it scores the skills in `MATURITY.md`, finds gaps from this
+   run and improves them. Without the agent: `node "<this skill folder>/scripts/skill-audit.js"`.
 
 ## Publishing flow (only after a yes)
 1. Commit on `qa_testing`, run `node scripts/verify.js`, push `qa_testing`.

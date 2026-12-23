@@ -13,6 +13,8 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 - Test case badle/naya aaye to `npm run cases:csv` aur `npm run cases:check`. Commit se pehle `npm run check`.
 - Time-box rakho: ek baar explore, ~15-25 cases per sub-module, ek run, ek fix cycle. Gaps sign-off mein likh do.
 
+- **Focused kaam:** user sirf ek page / feature / requirement / bug kahe to sirf wohi karo (`sr-qa` skill, `references/focused-task.md`); lifecycle, sign-off aur final report full run ke liye hain. Rules hamesha lagte hain.
+
 ## Structure
 - `config/env.ts` (.env se BASE_URL, TEST_EMAIL, TEST_PASSWORD, LOGIN_PATH) | `pages/` Page Objects | `components/` reusable UI hisse | `fixtures/test-fixtures.ts` | `test-data/` (site-map.json, site.ts) | `utils/`
 - `tests/<module>/<sub>.spec.ts` | `tests/setup/auth.setup.ts` (login ek baar) | `tests/auth/` bina session ke | `tests/site-health/` (generic checks, har site par)
@@ -35,7 +37,7 @@ User Hinglish (Roman Urdu + English) mein baat karta hai; replies usi style mein
 
 **Naye session ke liye reading order:** `CLAUDE.md` -> `PLAN.md` -> `GUIDELINES.md` -> `README.md`.
 
-## Final report (always the last step)
+## Final report (always the last step of a full run)
 - `docs/final-report/`: `<Project>-QA-Report.html`, `all-test-cases.xlsx` (sheet per module), `all-test-cases.csv`, `meta.json`, `screenshots/`.
 - Steps: write one screenshot test per bug in `scripts/evidence/bugs.spec.ts`, `npm run evidence`, fill `meta.json` (verdict, sign-off per module, coverage, manual), `npm run final-report`.
 - Do not build it from a partial or broken run: it uses the latest run of every sub-module in `reports/history.json`.

@@ -1,6 +1,6 @@
 ---
 name: web-qa
-description: End-to-end automated QA testing of any website from just a URL. Explores the site, writes test plan and test cases, generates Playwright (TypeScript, Page Object Model) automation, runs it, and produces reports, defect log and sign-off. Use when the user gives a web URL and asks to test it, do "automation testing", "QA karo", "site test karo", "web ka link de raha hun test kar do", or invokes /web-qa <URL>.
+description: End-to-end automated QA testing of any website from just a URL. Explores the site, writes test plan and test cases, generates Playwright (TypeScript, Page Object Model) automation, runs it, and produces reports, defect log and sign-off. Use when the user gives a web URL and asks to test it, do "automation testing", "QA karo", "site test karo", "web ka link de raha hun test kar do", or invokes /web-qa <URL>. Also when only one page, feature, module, requirement or bug of a website should be tested ("sirf checkout test karo"): then only that is tested.
 ---
 
 # web-qa: URL do, automation testing ho jayegi
@@ -18,6 +18,11 @@ Skill folder: jahan ye `SKILL.md` hai. `template/` = ready framework, `scripts/i
 5. **CAPTCHA / OTP / 2FA:** bypass nahi karna. Aisa page aaye to user se kaho ke test account ke liye isay band karwaye ya manual step kare, aur wo hissa "Not automated" likho.
 6. **Commit/share:** `.env`, `.auth/`, `reports/`, evidence kabhi commit ya share nahi (screenshots mein internal data hota hai).
 7. **Type column:** har test case aur har bug mein ID ke foran baad **Type** column ho (test cases, defect log, report, aur report mein "By type" summary: cases / pass / fail / open bugs per type). Ek primary type chuno: Functional, UI, Content, Ads, Policy (privacy, terms, cookie consent), Permission, Localization, Performance, Accessibility, Security, SEO, Stability (console errors, crashes), Analytics, Compatibility (browsers, viewports). Same TC ID ka type har run mein same rahe.
+
+## 0a. Scope: full ya focused
+User ne kaam kisi khaas page, feature, module, requirement, ticket, bug ya test type tak mehdood kiya ho to sirf wohi karo: `sr-qa` ki
+`references/focused-task.md` follow karo. Us waqt neeche ke "zaroori / lazmi" steps (crawl, site-health, ads, sign-off, final report)
+nahi chalte. Section 0 ke rules hamesha chalte hain. Sirf URL, ya poori site ke requirements / priorities milein to full run.
 
 ## 1. Input
 User se sirf ye chahiye:
@@ -37,7 +42,8 @@ Ye template copy karta hai, `.env` mein `BASE_URL` set karta hai, `npm install` 
 1. **Crawl:** `npm run crawl` (bina login). Ye `test-data/site-map.json` aur `docs/analysis/site-map.md` banata hai (pages, forms, buttons).
 2. **Login hai?** Agar credentials mile: `.env` bharo, `pages/LoginPage.ts` ke generic locators check karo (browser mein login page kholo; zarurat ho to locators badlo), `npm run setup`, phir `npm run crawl` dobara (logged-in pages `requiresLogin` ke saath aa jate hain).
 3. **Browser se manual explore:** built-in browser (`mcp__Claude_Browser__*`) se key pages kholo (`get_page_text`/`read_page`, screenshot kam). Crawler SPA ke click-only routes, tabs, modals, dropdowns, search/filter nahi pakadta: ye khud dekho. Time-box ~15 min, ek baar.
-4. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
+4. Domain pehchano (e-commerce, fintech, SaaS, tools...): `sr-qa` ki `references/domains.md` se rules aur worst bugs plan mein lo; policies `references/policies.md` se.
+5. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
 
 ## 4. Pehle generic health run (turant value)
 `npm run test:site-health` (8 cases: load, console errors, network errors, broken images, mobile/tablet overflow, broken links, basic accessibility). Natija user ko jaldi dikhao; ye har site par bina kisi custom code ke chalta hai.
@@ -89,6 +95,7 @@ current sprint, Type Bug, severity, developer, QA). Tickets banane se pehle list
 ## 7. Speed aur quality rules
 - Time-box: ek baar explore, ek run, ek fix cycle. Perfection ke bajaye jaldi sign-off aur gaps likh do.
 - Locators sirf `pages/` mein; `getByRole/getByLabel/getByPlaceholder` pehle. Hard `waitForTimeout` nahi.
+- Download ya export wale features: file khol kar content check karo (pages, dimensions, text, size > 0). Sirf filename ya success message kafi nahi.
 - Data dependent cheezein hardcode mat karo (counts, dates): relations check karo.
 - Commit se pehle `npm run check`.
 - Har naya learning `GUIDELINES.md` mein (Date | Area | Learning | Action). Agar learning kisi bhi site par kaam aaye (generic), to skill ke `template/GUIDELINES.md` "Carried-over lessons" mein bhi jodo.

@@ -1,0 +1,58 @@
+# Skill maturity scorecard
+
+Kept by the `qa-skill-coach` agent. Public file: evidence is generic (no app, company, URL or person).
+
+## Levels (evidence only, never a feeling)
+| Level | Meaning | Proof needed |
+|---|---|---|
+| 0 | Missing | - |
+| 1 | Mentioned | A line in a skill |
+| 2 | Guided | Checklist with expected results or decision rules |
+| 3 | Equipped | Working script or template, or a step-by-step procedure that was tried |
+| 4 | Proven | Used in a real run: cases, results and evidence files exist. A run from before the current skill counts, but the row must say so |
+| 5 | Mature | Proven in 2+ different projects, and the last 2 runs showed no new gap in this area |
+
+Rules
+- Only a real run can move an area to 4 or 5. Adding text can never do it.
+- An escaped bug, a wrong result or an expired policy row lowers the area by one until fixed.
+- **Fully mature** = every row at its target, `skill-audit.js` clean, and two reviews in a row without a new gap.
+  After that the coach only watches: policies expire and tools change, so it never ends completely.
+
+## Scores
+| Area | Kind | Level | Target | Reviewed | Evidence and next step |
+|---|---|---|---|---|---|
+| Focused tasks (one screen, feature, requirement) | Field | 3 | 5 | 2026-12-23 | Tried on a local demo page: stayed in scope and found the planted bug; needs real focused runs on web and Android |
+| Web UI functional | Field | 4 | 5 | 2026-12-23 | 3 web projects with cases, results and reports; needs 2 runs with no new gap |
+| Web compatibility and network | Field | 4 | 5 | 2026-12-23 | Cases and results in 3 web projects |
+| Test process and reporting | Field | 4 | 5 | 2026-12-23 | Final reports in 3 web projects, run reports for Android |
+| Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core was used in 2 of them but is not in the `web-qa` template: add it |
+| Security basics | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; map cases to SEC-01 categories |
+| Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; add a Lighthouse script |
+| Android functional | Field | 4 | 5 | 2026-12-23 | Run reports exist (Maestro and Appium), all from before the current `android-qa` skill; next: a run with it |
+| Ads | Field | 3 | 5 | 2026-12-23 | Ads tests and guide ready; needs a full run with an Ads Plan |
+| Subscriptions | Field | 2 | 4 | 2026-12-23 | Checklist only; needs a sandbox run |
+| Firebase and analytics | Field | 2 | 4 | 2026-12-23 | Procedure written; needs a run with baseline and restore |
+| Store policy | Policy | 2 | 5 | 2026-12-23 | Register with dates and sources; use it in one Android run |
+| Privacy, AI and accessibility law | Policy | 2 | 4 | 2026-12-23 | Rows are Secondary; confirm each on the official page |
+| API | Field | 2 | 4 | 2026-12-23 | Guide only; add an API template to `web-qa` |
+| CI/CD | Field | 2 | 4 | 2026-12-23 | Workflow in the template, no proof that it ever ran; needs a real pipeline run |
+| Load performance | Field | 1 | 3 | 2026-12-23 | Guide row only; add a small k6 template with a safety gate |
+| Database and events | Field | 1 | 3 | 2026-12-23 | Guide row only |
+| Contract | Field | 1 | 3 | 2026-12-23 | Guide row only |
+| Localization | Field | 2 | 4 | 2026-12-23 | Checklist in `android-qa`; add web cases |
+| iOS | Field | 2 | 3 | 2026-12-23 | Checklist; blocked without a Mac or TestFlight |
+| AI / LLM features | Field | 3 | 4 | 2026-12-23 | AI cases were run on web and Android and found real bugs; no evaluation set or pass rate yet |
+| Utility tools | Domain | 4 | 5 | 2026-12-23 | 3 web projects in this domain |
+| E-commerce | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
+| Payments / fintech / banking | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
+| SaaS / B2B / CRM / ERP / HR | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
+| AI features | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
+| Games | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
+| Other packs in `domains.md` | Domain | 2 | 3 | 2026-12-23 | Raise only when a project in that domain comes |
+
+## Review log (newest first)
+| Date | Trigger | Changed | Next |
+|---|---|---|---|
+| 2026-12-23 | User asked for iOS store policy | `policies.md` (IOS-05 to IOS-14), `ios.md` | Use them in one iOS review |
+| 2026-12-23 | User asked to merge an older Android skill | `android-qa`: `SKILL.md`, `app-hooks.md`, `live-testing.md`, `lanes.md`, `ads.md`, `preflight.py`, `ads_push.py`, `logcat_watch.py`, `init-android.js`, `assets/`; `sr-qa`: `SKILL.md`, `firebase.md`, `skill-audit.js` | Run the full Android flow with `preflight.py` on a debug build with hooks |
+| 2026-12-23 | First baseline; read web and Android runs of 2026-12-16 and 2026-12-17 | `domains.md`, `tools.md`, `policies.md`, `focused-task.md`, `MATURITY.md`, `skill-audit.js`, all files in `agents/`, `policy.md`, `test-ideas.md`, `crawl.js`, `signoff.js`, web template `CLAUDE.md`, `QA_PROCESS.md` and `test-plan.md`, `SKILL.md` of all three skills, `install.js`, `verify.js`, `README.md` | axe-core in the web template; confirm Secondary policy rows; API template; first Android run through the new policy register |
