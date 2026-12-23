@@ -15,7 +15,9 @@
 ## UI, content, localization, accessibility
 - Against Figma when a link is given: layout, spacing, colors, fonts, icons, states. Never judge missing design as a bug.
 - No overlap, clipping or cut text; keyboard does not hide inputs or buttons; status/navigation bar (edge to edge).
-- Dark and light theme; small and large screen; font scale 1.3 and display size large.
+- Theme: light, dark and system on every main screen, switch while open, choice kept after restart, contrast
+  (full list: `references/theme.md` of the `sr-qa` skill).
+- Small and large screen; font scale 1.3 and display size large.
 - Every supported language: untranslated strings, truncation, RTL layout, date and number formats.
 - Spelling, placeholder text, broken images, correct app name and icon.
 - Touch targets at least 48dp, contrast, content descriptions, TalkBack order on main screens.

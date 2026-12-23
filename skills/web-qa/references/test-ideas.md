@@ -39,6 +39,10 @@ Jo site par applicable ho wahi lo. Har case: ek cheez check, simple English, dat
 - Reload, doosra tab, nayi session mein choice (theme, language, filters) yaad rehti hai?
 - Browser back after action
 
+## Theme (light / dark / system)
+- Har main page dono themes mein; toggle aur browser `colorScheme` dono; reload par choice yaad rahe
+- Contrast, dialogs, forms, error states, images/logos dark mein; full list `sr-qa` skill ki `references/theme.md`
+
 ## Responsive and compatibility
 - Mobile 375, tablet 768, desktop 1440: menu collapse, no sideways scroll, tap targets
 - (Manual) Safari/Firefox, real devices

@@ -84,6 +84,8 @@ Phir `sr-qa` ki `references/ads-apps.md` (Common + Web) se baqi manual checks ka
 Remote Config / flags, Crashlytics, Analytics: `sr-qa` skill ki `references/firebase.md` follow karo. Values Claude
 Firebase mein badal kar verify kare (pehle ijazat, baad mein restore), ya user manually set kare.
 
+**Theme testing (full run mein lazmi):** light, dark aur system theme, `sr-qa` skill ki `references/theme.md` ke mutabiq.
+
 ## 6. Final report (zaroori, iske baghair kaam poora nahi)
 Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
 1. `npm run signoff -- <module>` har module ke liye (`docs/signoff/` + evidence).

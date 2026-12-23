@@ -51,6 +51,10 @@ Read the matching skill's files before testing. Every new QA skill is merged her
 apply to all platforms into this file, and record its learnings in `LEARNINGS.md`. One learnings file for all skills.
 `scripts/verify.js` fails if a skill folder is missing from this table.
 
+## Theme testing (web, Android, iOS)
+Every full run checks light, dark and system theme by `references/theme.md`; a focused run only when the target or the
+request includes UI or theme.
+
 ## Ads-based apps (Android, iOS, web)
 Ads are a main risk area: follow `references/ads-apps.md`, list every placement first, never click a live ad.
 

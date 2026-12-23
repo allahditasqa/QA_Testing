@@ -93,6 +93,8 @@ Automation after the first exploratory pass: Maestro flows in `maestro/` for smo
 Appium + pytest in `appium/` for the full suite when the user wants it. Cite the TC IDs in each flow.
 Only one run per phone at a time, and pick the device that has the app when several are connected.
 
+**Theme testing (every full run):** light, dark and system theme, by `references/theme.md` of the `sr-qa` skill.
+
 ## 6. Run and record
 For each case: act, screenshot, check `adb logcat -d` for `FATAL EXCEPTION` and `ANR in`. Then record:
 ```
