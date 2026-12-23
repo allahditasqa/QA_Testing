@@ -45,7 +45,8 @@ const result = {
   frames, jankPercent, crashes, anrs,
 };
 fs.mkdirSync('reports', { recursive: true });
-fs.writeFileSync(path.join('reports', 'perf.json'), JSON.stringify(result, null, 2));
+const STAMP = new Date().toLocaleString('en-GB').replace(/\//g, '-').replace(', ', '_').replace(/:/g, '-');
+fs.writeFileSync(path.join('reports', `perf_${STAMP}.json`), JSON.stringify(result, null, 2));
 console.log(result);
 if (coldStartMs >= 5000) console.log('FAIL cold start is 5 s or more (Android vitals: excessive)');
 else if (coldStartMs >= 2000) console.log('WARN cold start is 2 s or more');

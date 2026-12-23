@@ -70,7 +70,8 @@ try {
 }
 
 fs.mkdirSync('reports', { recursive: true });
-fs.writeFileSync(path.join('reports', 'apk-audit.json'), JSON.stringify({ info, permissions, findings }, null, 2));
+const STAMP = new Date().toLocaleString('en-GB').replace(/\//g, '-').replace(', ', '_').replace(/:/g, '-');
+fs.writeFileSync(path.join('reports', `apk-audit_${STAMP}.json`), JSON.stringify({ info, permissions, findings }, null, 2));
 console.log(`${info.package} ${info.version} | minSdk ${info.minSdk} targetSdk ${info.targetSdk} | ${info.sizeMB} MB`);
 // One line per kind of finding; every component is listed in the JSON
 const grouped = new Map();
@@ -80,4 +81,4 @@ for (const f of findings) {
 }
 for (const [key, details] of grouped)
   console.log(details.length > 5 ? `${key} x${details.length}: ${details.slice(0, 5).join(', ')} ...` : `${key}${details.length ? `: ${details.join(', ')}` : ''}`);
-console.log(`${findings.length} finding(s) -> reports/apk-audit.json (confirm each before logging it as a bug)`);
+console.log(`${findings.length} finding(s) -> reports/apk-audit_${STAMP}.json (confirm each before logging it as a bug)`);

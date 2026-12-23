@@ -13,6 +13,7 @@ Needs pillow:  python -m pip install pillow
 """
 import argparse
 import json
+import time
 from pathlib import Path
 
 try:
@@ -123,7 +124,7 @@ def main():
                     help="px of status bar to crop from the screenshot")
     a = ap.parse_args()
 
-    out = Path(a.out)
+    out = Path(a.out) / time.strftime("%d-%m-%Y_%H-%M-%S")  # one folder per run
     out.mkdir(parents=True, exist_ok=True)
 
     design = load(a.design)

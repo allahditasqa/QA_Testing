@@ -2,7 +2,7 @@
 """Preflight for an android-qa run.
 
 Checks the device, the app, the QA hooks and the local inputs. Any FAIL means the run
-should not start. Changes nothing on the device except the optional QA status broadcast. Writes reports/preflight.json.
+should not start. Changes nothing on the device except the optional QA status broadcast. Writes reports/preflight_<date_time>.json.
 
     python preflight.py --config run.json
 """
@@ -157,7 +157,7 @@ def main():
     print("\n%d pass, %d warn, %d fail" %
           (len([r for r in results if r['status'] == OK]), len(warns), len(fails)))
 
-    out = Path(a.out or "reports/preflight.json")
+    out = Path(a.out or "reports/preflight_%s.json" % time.strftime('%d-%m-%Y_%H-%M-%S'))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"serial": serial, "results": results}, indent=2),
                    encoding="utf-8")

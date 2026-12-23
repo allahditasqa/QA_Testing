@@ -72,8 +72,9 @@ Follow `references/workflow.md` (7 stages with saved files, source of truth, tes
 
 ## Final report (web and mobile, always the last step of a full run)
 The work is not finished without these local files in `docs/final-report/`:
-`<Project>-QA-Report.html` (verdict, results by module and type, bugs with screenshots, all cases),
-`all-test-cases.xlsx` (sheet per module + Defects), `all-test-cases.csv`, `meta.json`, `screenshots/`.
+`<Project>-QA-Report_<date_time>.html` (verdict, results by module and type, bugs with screenshots, all cases),
+`all-test-cases_<date_time>.xlsx` (sheet per module + Defects), `all-test-cases_<date_time>.csv`, `meta.json`, `screenshots/`.
+Every run writes new files (`DD-MM-YYYY_HH-mm-ss`): never overwrite or delete an earlier report or run output.
 - Web: follow section 6 of the `web-qa` skill (`npm run evidence`, then `npm run final-report`).
 - Mobile: same files and same `docs/` layout (test-plans, test-cases with a Type column after ID, defects, signoff).
   Copy `template/scripts/build-final-report.js` from the `web-qa` skill and feed it the same inputs

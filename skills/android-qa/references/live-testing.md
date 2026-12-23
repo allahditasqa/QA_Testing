@@ -6,10 +6,10 @@ Drive the app and let the screen tell you what exists. Write scripted flows only
 1. **Read** the hierarchy (Maestro or Appium MCP, else `uiautomator dump`): ids, text, bounds.
 2. **Decide**: the next untried control or the next step of the user journey. Write the expected result first.
 3. **Act**: tap, type, swipe, back.
-4. **Capture** a screenshot named `NN-<screen>.png`.
+4. **Capture** a screenshot named `reports/<date_time>/NN-<screen>.png` (one new folder per run, `DD-MM-YYYY_HH-mm`).
 5. **Watch** the log: `FATAL EXCEPTION`, `ANR in`, `AndroidRuntime`, `StrictMode`, `OutOfMemory`
    (`python scripts/logcat_watch.py` in the background, it runs until stopped; or `--once` after each action).
-6. **Note** one line in `reports/log.md`: action, expected, observed, screenshot. Write it now, not at the end.
+6. **Note** one line in `reports/<date_time>/log.md`: action, expected, observed, screenshot. Write it now, not at the end.
 
 End a branch at a screen already covered, when another app opens, or at a purchase or consent dialog (never confirm a purchase;
 use consent only when it is under test or the user agreed).

@@ -5,7 +5,7 @@
     python logcat_watch.py --preset ads --pkg ... --out ...
     python logcat_watch.py --once --pkg ...          # snapshot the buffer and exit
 
-Writes logcat.txt (everything) and findings.json (the hits). Ctrl-C to stop.
+Writes logcat_<date_time>.txt (everything) and findings_<date_time>.json (the hits). Ctrl-C to stop.
 """
 import argparse
 import json
@@ -67,7 +67,8 @@ def main():
     rules = [(re.compile(p), sev, kind) for p, sev, kind in PRESETS[a.preset]]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    logf = (out / "logcat.txt").open("w", encoding="utf-8", errors="replace")
+    stamp = time.strftime('%d-%m-%Y_%H-%M-%S')
+    logf = (out / ("logcat_%s.txt" % stamp)).open("w", encoding="utf-8", errors="replace")
     findings = []
 
     base = [adb_path()] + (["-s", a.serial] if a.serial else [])
@@ -103,7 +104,7 @@ def main():
         except Exception:
             pass
         logf.close()
-        (out / "findings.json").write_text(json.dumps(findings, indent=2), encoding="utf-8")
+        (out / ("findings_%s.json" % stamp)).write_text(json.dumps(findings, indent=2), encoding="utf-8")
 
     fails = [f for f in findings if f["severity"] == "FAIL"]
     warns = [f for f in findings if f["severity"] == "WARN"]

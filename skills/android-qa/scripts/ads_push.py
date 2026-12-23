@@ -101,7 +101,8 @@ def verify(cfg, jpath, serial, out_dir):
     _, log, _ = adb(["logcat", "-d", "-v", "brief"], serial=serial, timeout=120)
 
     Path(out_dir).mkdir(parents=True, exist_ok=True)
-    Path(out_dir, "ads_logcat.txt").write_text(log, encoding="utf-8", errors="replace")
+    stamp = time.strftime('%d-%m-%Y_%H-%M-%S')
+    Path(out_dir, "ads_logcat_%s.txt" % stamp).write_text(log, encoding="utf-8", errors="replace")
 
     declared = {p["unit_id"]: p for p in doc["placements"]}
     rows = []
@@ -144,8 +145,8 @@ def verify(cfg, jpath, serial, out_dir):
         rows.append({"id": "(stray)", "unit_id": s, "verdict": FAIL,
                      "detail": "unit id not declared in ads.json"})
 
-    Path(out_dir, "ads_result.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
-    print("\nwrote %s/ads_result.json" % out_dir)
+    Path(out_dir, "ads_result_%s.json" % stamp).write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    print("\nwrote %s/ads_result_%s.json" % (out_dir, stamp))
     return rows
 
 

@@ -9,6 +9,8 @@ const { parseCsv } = require('./export-test-cases.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'final-report');
+// Each build writes new files (DD-MM-YYYY_HH-mm-ss), older reports are kept
+const STAMP = new Date().toLocaleString('en-GB').replace(/\//g, '-').replace(', ', '_').replace(/:/g, '-');
 fs.mkdirSync(OUT, { recursive: true });
 
 // Report text that depends on the results: edit docs/final-report/meta.json (created on the first run)
@@ -30,9 +32,9 @@ const META_DEFAULT = {
   coverage: [],
   manual: [],
 };
-if (!fs.existsSync(META_FILE)) fs.writeFileSync(META_FILE, JSON.stringify(META_DEFAULT, null, 2));
+if (!fs.existsSync(META_FILE)) fs.writeFileSync(META_FILE, JSON.stringify({ ...META_DEFAULT, date: undefined }, null, 2));
 const META = { ...META_DEFAULT, ...JSON.parse(fs.readFileSync(META_FILE, 'utf8')) };
-const FILE = `${PROJECT.replace(/[^A-Za-z0-9]+/g, '-')}-QA-Report.html`;
+const FILE = `${PROJECT.replace(/[^A-Za-z0-9]+/g, '-')}-QA-Report_${STAMP}.html`;
 const pretty = (s) => s.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const esc = (s) =>
   String(s ?? '')
@@ -178,7 +180,7 @@ const safeWrite = (file, data) => {
     console.warn(`WARN ${path.basename(file)} likh nahi saka (${e.code}). File band karke dobara chalao.`);
   }
 };
-safeWrite(path.join(OUT, 'all-test-cases.csv'), '\uFEFF' + csv);
+safeWrite(path.join(OUT, `all-test-cases_${STAMP}.csv`), '\uFEFF' + csv);
 
 // ── numbers
 const count = (arr, fn) => arr.filter(fn).length;
@@ -355,7 +357,7 @@ items.forEach(e=>{const ok=(!q||e.dataset.s.includes(q))&&(!m||e.dataset.m===m)&
 </script></body></html>`;
 safeWrite(path.join(OUT, FILE), html);
 console.log(`Cases ${total} (pass ${pass}, fail ${fail}, rate ${rate}%), defects ${defects.length}`);
-console.log('CSV : ' + path.join(OUT, 'all-test-cases.csv'));
+console.log('CSV : ' + path.join(OUT, `all-test-cases_${STAMP}.csv`));
 console.log('HTML: ' + path.join(OUT, FILE));
 
 // ── Excel: har module ki alag sheet (+ Summary aur Defects)
@@ -474,14 +476,14 @@ async function buildXlsx() {
   }
   ds.autoFilter = { from: 'A1', to: { row: 1, column: dcols.length } };
   try {
-    await wb.xlsx.writeFile(path.join(OUT, 'all-test-cases.xlsx'));
+    await wb.xlsx.writeFile(path.join(OUT, `all-test-cases_${STAMP}.xlsx`));
   } catch (e) {
     console.warn(`WARN all-test-cases.xlsx likh nahi saka (${e.code}). File band karke dobara chalao.`);
   }
 }
 
 buildXlsx()
-  .then(() => console.log('XLSX: ' + path.join(OUT, 'all-test-cases.xlsx')))
+  .then(() => console.log('XLSX: ' + path.join(OUT, `all-test-cases_${STAMP}.xlsx`)))
   .catch((e) => {
     console.error(e);
     process.exit(1);

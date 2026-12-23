@@ -89,7 +89,7 @@ Sab modules ke baad (ya jab user rukne ko kahe), isi tarteeb se:
 1. `npm run signoff -- <module>` har module ke liye (`docs/signoff/` + evidence).
 2. Har DEF/OBS ke liye `scripts/evidence/bugs.spec.ts` mein ek screenshot test likho, phir `npm run evidence`.
 3. `docs/final-report/meta.json` bharo (file pehli `final-report` run par banti hai): verdict, signoff per module, coverage, manual.
-4. `npm run final-report` -> `docs/final-report/`: `<Project>-QA-Report.html` (bugs with screenshots, module/type results, all cases with filters), `all-test-cases.xlsx` (sheet per module + Defects), `all-test-cases.csv`.
+4. `npm run final-report` -> `docs/final-report/`: `<Project>-QA-Report_<date_time>.html` (bugs with screenshots, module/type results, all cases with filters), `all-test-cases_<date_time>.xlsx` (sheet per module + Defects), `all-test-cases_<date_time>.csv`.
 5. `npm run reports` (history).
 - Deliverables local files hain. Artifact/publish sirf tab jab user khud kahe.
 - Summary user ki zaban mein: cases, pass/fail, top defects, not automated, recommendation, file paths.
