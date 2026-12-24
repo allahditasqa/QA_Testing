@@ -3,7 +3,8 @@ import { test, expect, request, type APIRequestContext, type APIResponse } from 
 import { ENV } from '../../config/env';
 import { API_ENDPOINTS, type ApiEndpoint } from '../../test-data/api';
 
-const LEAKS = /\bat .+\.(js|ts|java|py|php|cs|rb):\d+|Traceback \(most recent|SQLSTATE|ORA-\d{5}|syntax error at or near/i;
+const LEAKS =
+  /\bat .+\.(js|ts|java|py|php|cs|rb):\d+|Traceback \(most recent|SQLSTATE|ORA-\d{5}|syntax error at or near/i;
 const secured = API_ENDPOINTS.filter((e) => e.auth);
 const tokenMissing = secured.length > 0 && !ENV.apiToken;
 
@@ -46,7 +47,8 @@ test.describe('API', () => {
   // Token na ho to secured endpoints ka normal jawab check nahi ho sakta: skip, jhoota fail nahi
   const reachable = API_ENDPOINTS.filter((e) => !e.auth || ENV.apiToken);
   const note = () => {
-    if (tokenMissing) test.info().annotations.push({ type: 'not tested', description: 'Secured endpoints: no API_TOKEN' });
+    if (tokenMissing)
+      test.info().annotations.push({ type: 'not tested', description: 'Secured endpoints: no API_TOKEN' });
     test.skip(!reachable.length, 'API_TOKEN is not set');
   };
 
@@ -136,7 +138,9 @@ test.describe('API', () => {
 
   test('TC_API_07 - Check error answers do not show stack traces or database errors', async () => {
     note();
-    const paths = reachable.flatMap((e) => [e.missing, e.invalid].filter(Boolean).map((p) => ({ ...e, path: p as string })));
+    const paths = reachable.flatMap((e) =>
+      [e.missing, e.invalid].filter(Boolean).map((p) => ({ ...e, path: p as string })),
+    );
     test.skip(!paths.length, 'No error paths listed');
     const problems = await collect(
       paths,

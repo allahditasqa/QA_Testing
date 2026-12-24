@@ -39,16 +39,38 @@ if (process.argv.includes('--update')) {
     fs.copyFileSync(path.join(from, 'docs', f), to);
     console.log(`added   docs/${f}`);
   }
+  // Accessibility suite: only when the project has none of its own and the files it imports are there
+  const has = (f, re) => fs.existsSync(path.join(dir, f)) && re.test(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const suite = ['tests/accessibility/a11y.spec.ts', 'docs/test-cases/accessibility.md'];
+  const own11y = ['tests', 'docs/test-cases'].flatMap((d) => (fs.existsSync(path.join(dir, d)) ? fs.readdirSync(path.join(dir, d), { recursive: true }).map((f) => `${d}/${f}`.replace(/\\/g, '/')) : []))
+    .filter((f) => /\.(ts|md|csv)$/.test(f) && !suite.includes(f) && f !== 'docs/test-cases/accessibility.csv')
+    .filter((f) => /a11y|accessib/i.test(f) || has(f, /TC_A11Y_|@axe-core/));
+  const needs = [['fixtures/test-fixtures.ts', /\btest\b[\s\S]*\bexpect\b/], ['config/env.ts', /hasCredentials/], ['test-data/site.ts', /^(?=[\s\S]*SitePage)(?=[\s\S]*loadPages)/]].filter(([f, re]) => !has(f, re)).map(([f]) => f);
+  const missing = suite.filter((f) => !fs.existsSync(path.join(dir, f)));
+  let a11y = !missing.length;
+  if (missing.length && own11y.length) console.log(`NOTE  own accessibility tests found (${own11y[0]}): the suite of the template was not added`);
+  else if (missing.length && needs.length) console.log(`NOTE  accessibility suite not added, it needs ${needs.join(', ')} as in the template`);
+  else if (missing.length) {
+    a11y = true;
+    for (const f of missing) {
+      fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+      fs.copyFileSync(path.join(from, f), path.join(dir, f));
+      console.log(`added   ${f}`);
+    }
+  }
   const pkgFile = path.join(dir, 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8').replace(/^\uFEFF/, ''));
-  const all = JSON.parse(fs.readFileSync(path.join(from, 'package.json'), 'utf8')).scripts;
-  const added = ['trace', 'test:bugs', 'test:regression', 'test:smoke', 'cases:csv', 'cases:check', 'signoff', 'final-report'].filter((k) => !(pkg.scripts || {})[k]);
-  if (added.length) {
+  const { scripts: all, devDependencies: tools } = JSON.parse(fs.readFileSync(path.join(from, 'package.json'), 'utf8'));
+  const added = ['trace', 'test:bugs', 'test:regression', 'test:smoke', 'cases:csv', 'cases:check', 'signoff', 'final-report', 'perf', ...(a11y ? ['test:a11y'] : [])].filter((k) => !(pkg.scripts || {})[k]);
+  const packages = ['lighthouse', ...(a11y ? ['@axe-core/playwright'] : [])].filter((k) => !(pkg.devDependencies || {})[k] && !(pkg.dependencies || {})[k]);
+  if (added.length || packages.length) {
     pkg.scripts = { ...pkg.scripts, ...Object.fromEntries(added.map((k) => [k, all[k]])) };
+    if (packages.length) pkg.devDependencies = { ...pkg.devDependencies, ...Object.fromEntries(packages.map((k) => [k, tools[k]])) };
     fs.writeFileSync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`);
-    console.log(`added   npm scripts: ${added.join(', ')}`);
+    if (added.length) console.log(`added   npm scripts: ${added.join(', ')}`);
+    if (packages.length) console.log(`added   packages: ${packages.join(', ')}`);
   }
-  console.log(`Project updated: ${dir}\nNext: npm run cases:csv, npm run trace`);
+  console.log(`Project updated: ${dir}\nNext: ${packages.length ? 'npm install, ' : ''}npm run cases:csv, npm run trace`);
   process.exit(0);
 }
 

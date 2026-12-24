@@ -131,7 +131,7 @@ More: [workflow](skills/sr-qa/references/workflow.md), [test techniques](skills/
 | Two phones are connected | Put the serial from `adb devices` in `run.json`, `device_serial` |
 | "the phone has build ..., run.json says ..." | A new build is installed: `python scripts/device.py build` |
 | Website answers 403 or 429 | Wait 10 minutes, crawl slower (`npm run crawl -- --delay 8000`) or ask the owner to allow your IP |
-| An older project misses a script | In PowerShell or Git Bash. Web: `node "$HOME/.claude/skills/web-qa/scripts/init-project.js" --update "<project>"`. Android: `node "$HOME/.claude/skills/android-qa/scripts/init-android.js" --update "<project>"`. Cases, bugs and settings stay |
+| An older project misses a script | In PowerShell or Git Bash. Web: `node "$HOME/.claude/skills/web-qa/scripts/init-project.js" --update "<project>"`. Android: `node "$HOME/.claude/skills/android-qa/scripts/init-android.js" --update "<project>"`. Cases, bugs and settings stay. Web: then `npm install` if it asks for it |
 | "an ad lies over this element" | The script does not tap there. Check the screen: an ad over a button is a finding |
 | "NOT RESTORED on the phone" | Set Wi-Fi, mobile data or rotation by hand, or connect the phone and run any `device.py` command |
 
