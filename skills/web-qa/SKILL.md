@@ -28,6 +28,15 @@ nahi chalte. Section 0 ke rules hamesha chalte hain.
 **Sirf URL mile aur scope na bataya ho:** pehle `sr-qa` ki `references/intake.md` follow karo: checklist dikhao, poocho kya kya test karna
 hai, jawab se pehle project na banao. Phir sirf chuni hui types ke steps, specs aur cases chalao. "Poori testing" kaha ho to full run.
 
+## 0b. Specialists of this route
+`sr-qa` picks this route when it gets a URL. This file runs the web process; the specialists below are read when their area is in scope.
+
+| Specialist | File | Called when | Gives back |
+|---|---|---|---|
+| Image inputs | `image-inputs/SKILL.md` | The site takes an image or prompt (upload, editor, AI generation) | Short check for an old feature, complete check for a new one |
+| Pentest | `pentest/SKILL.md` | Security or pen testing is asked, with written authorization | CVSS-rated findings (WSTG, API Top 10) |
+| Ads, subscriptions, Firebase, API and load | sections 5a to 5d below | The site has them | As described there |
+
 ## 1. Input
 User se sirf ye chahiye:
 - **URL** (zaroori).

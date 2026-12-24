@@ -13,3 +13,13 @@
 | 21-12-2026 | Android ads | DNS ad blocking on Wi-Fi looks like an ad bug | Retest on an open network before logging |
 | 21-12-2026 | Paywall | Store prices load late and use non-breaking spaces | Wait for prices and match any whitespace |
 | 21-12-2026 | Safety | Contact/share actions open real accounts | Discard, never send |
+| 2026-12-23 | Design match | Compare designs made for another platform with the build on fixed values only; widths flex | Note it in the plan |
+| 2026-12-23 | Forms | Default selections (preselected options) are worth a note even if the document is silent | Ask the owner |
+| 2026-12-23 | Release | A debug-only element (for example a skip-sign-in link) should not exist in a release build | Check at release |
+| 2026-12-23 | Interaction | Owners find UX/logic bugs by hand that text and flow checks miss: auto-navigation on selection, jerky or duplicated picker items, badges unlocked at zero progress, toggles with no effect | Use `my-functional/references/interaction-checklist.md` on every app, tailored |
+| 2026-12-23 | Multi-device | Use every connected phone as a separate user for social features; check counts on each | Plan roles per phone |
+| 2026-12-23 | Tooling | Relative taps for tab bars; poll the first control after cold start; stale or lagging dumps need screenshots; uiautomator crashes appear in the crash log | In my-functional Execute |
+| 2026-12-23 | Process | "Not reproduced" is not "fixed"; ask the owner bug / not a bug / ask dev before the developer report | In my-sqa |
+| 2026-12-23 | Hygiene | Record original device settings at preflight (rotation too); verify after | In my-sqa Start of a run |
+| 2026-12-23 | Release | Test hooks (deep-link alias) in a release-signed build, backup flags, permissions without a screen | Note at release |
+| 2026-12-23 | Notifications | Alarms may vanish after reboot on vendor ROMs with auto-start limits; record and ask | Checklist |

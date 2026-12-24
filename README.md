@@ -161,6 +161,8 @@ Skills **test products**. Agents **improve the skills**. People **decide**.
 | `web-qa` | Web SDET | Explores the site, designs cases, Playwright tests; API, ads, accessibility, speed and health checks; bugs with proof | Mobile apps, load on shared servers | `/web-qa <URL>` |
 | `android-qa` | Android QA engineer | Tests on a real phone: functions, UI, permissions, ads, sandbox purchases, performance, Play policy | Live ad clicks, real purchases | `/android-qa <APK or package>` |
 
+Each platform skill has specialists inside it, read when their area is in scope: `android-qa` has `functional`, `ui`, `ads`, `image-inputs` and `pentest`; `web-qa` has `image-inputs` and `pentest`. Image-input checks are **short** for an existing, unchanged feature and **complete** for a new or changed one. The skill's own `SKILL.md` has the table of when each is called.
+
 | Agent | Role | Does | Does not |
 |---|---|---|---|
 | `qa-skill-coach` | Process improvement lead | Scores the skills after a project, finds gaps, improves them; leads the three below | Test apps, commit |

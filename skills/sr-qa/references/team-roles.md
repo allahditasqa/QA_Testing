@@ -24,6 +24,7 @@ One owner per result. If two could do a job, this file decides. Skills **test pr
 - **Not responsible for:** Android or iOS apps, changing live data, load on shared servers.
 - **Input:** URL, scope from `sr-qa`, test account. **Output:** project folder, cases, suite, defect log, dated reports, sign-off draft.
 - **Good when:** each test can fail, the suite is stable without retries, a teammate can run it from the README.
+- **Specialists inside this route:** `image-inputs` (uploads and AI input: short check for an existing feature, complete for a new or changed one), `pentest` (web and API security, authorized targets only).
 
 ### `android-qa` - Android QA engineer (test analysis, design, execution for apps)
 - **Mission:** proof that the app works on real devices, in real conditions, and within store policy.
@@ -31,6 +32,7 @@ One owner per result. If two could do a job, this file decides. Skills **test pr
 - **Not responsible for:** websites, live ad clicks, real purchases, Play Console decisions.
 - **Input:** APK or package, device, plans (ads, premium, flags). **Output:** project folder, lane files, defect log, dated reports.
 - **Good when:** every result has a screenshot or log line, device settings are restored, crashes are never missed.
+- **Specialists inside this route:** `functional` (flows, interrupts, UX and logic pass), `ui` (design match, Figma through Figwright), `ads` (placements, IDs, requests against the Ads Plan), `image-inputs` (photo and prompt input, short or complete depth), `pentest` (APK security, MASVS).
 
 ## Agents
 | Agent | Role | Owns | Must not | Good when |

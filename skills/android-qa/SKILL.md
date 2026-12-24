@@ -32,6 +32,22 @@ full runs. The rules of section 0 always apply.
 what to test. Nothing is installed and no project is made before the answer. Then run only the lanes of the chosen types.
 "Poori testing" = full run.
 
+## 0b. Specialists of this route (read the file, then follow it)
+Roles and flows. `sr-qa` picks this route when it gets an APK, a package name or an Android project. This file then decides which of the
+specialists below take part. A specialist handles only its own area; a finding outside it goes back here as a note.
+
+| Specialist | File | Called when | Gives back |
+|---|---|---|---|
+| Functional | `functional/SKILL.md` (+ `functional/references/interaction-checklist.md`, `functional/scripts/`) | Always in a full run: flows, install / update, permissions, interrupts, offline, crashes, UX and logic pass | Cases, results, defects |
+| UI | `ui/SKILL.md` | Designs given (Figma through Figwright, or images), or UI / theme / layout is in scope | Design-match results; no design = "not tested", with the reason |
+| Ads | `ads/SKILL.md` | The app shows ads, or an Ads Plan is given. Also `sr-qa/references/ads-apps.md` | Placement matrix, ad-log proof, mismatches against the plan |
+| Image inputs | `image-inputs/SKILL.md` | The app takes a photo, picture or prompt from the user (gallery, camera, share-in) | Short check for an old feature, complete check for a new one |
+| Pentest | `pentest/SKILL.md` | Security or pen testing is asked, or authorization is given for it | CVSS-rated findings (MASVS), with `scripts/apk-audit.js` as the static start |
+| Policy, Remote Config, purchases, performance | sections 3 to 5 below and `references/` | By the chosen test types | As described there |
+
+**Flow:** `sr-qa` Analysis (inputs, plan) -> this file's sections 1 to 6 (setup, audit, lanes) -> the specialists above run inside their lanes -> one
+report. If an input is missing the specialist adapts and writes the assumption in the plan; it never stops the run.
+
 ## 1. Input (ask once, only what is missing)
 APK path or package name, device (`adb devices`), and optionally: Figma link, ads list / ads JSON,
 Remote Config flags (Claude changes them in Firebase, or the user sets them manually), test account (in `.env`), release scope. A lane without its input is SKIPPED, never guessed.
@@ -74,7 +90,7 @@ Tell the user the findings early.
 
 ## 5. Lanes
 One test case file per lane in `docs/test-cases/`, checklists in `references/checklists.md`,
-ads details in `references/ads.md`
+ads quick checks in `references/ads.md` (full procedure against an Ads Plan: `ads/SKILL.md`)
 and, for every app with ads, `references/ads-apps.md` of the `sr-qa` skill.
 
 | File | ID prefix | Type |

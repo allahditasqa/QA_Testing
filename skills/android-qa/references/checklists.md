@@ -13,6 +13,7 @@ What can be tested. How deep comes from the risk, how to choose values from the 
 - Double and rapid taps, repeated open/close of the same screen.
 - Deep links, push notifications (foreground, background, killed), widgets if present.
 - No crash, ANR or exception in logcat for any of the above.
+- UX and logic pass (selection vs navigation, pickers, locked and earned states, toggles with a real effect, counters, notifications after reboot, create vs edit): `functional/references/interaction-checklist.md`. How the functional specialist designs and runs cases: `functional/SKILL.md`.
 
 ## UI, content, localization, accessibility
 - Against Figma when a link is given: layout, spacing, colors, fonts, icons, states. Never judge missing design as a bug.
