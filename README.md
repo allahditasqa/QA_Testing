@@ -1,4 +1,4 @@
-# QA_Testing
+# QA Testing Skills and Agents
 
 A QA team for Claude Code. Give it a website link or an Android app (APK): it plans, writes test cases, runs them, logs bugs with proof and
 makes the report. You choose the scope and approve; it does the work.
