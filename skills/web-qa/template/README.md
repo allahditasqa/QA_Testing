@@ -21,6 +21,8 @@ npm test                    # sab tests, report reports/index.html mein
 | `npm run setup` | Login karke session save (`.auth/user.json`) |
 | `npm test` / `npm run test:headed` | Sab tests (headless / browser dikhe) |
 | `npm run test:site-health` | Generic health checks |
+| `npm run test:a11y` | axe-core, keyboard focus, 200% zoom |
+| `npm run perf` | Lighthouse (3 runs, median) -> `docs/analysis/lighthouse.md` |
 | `npm run module:new -- <module> [sub]` | Naya module scaffold |
 | `npm run test:smoke` / `test:regression` | Master CSV se High / sab cases |
 | `npm run cases:csv` / `cases:check` | Master CSV update / traceability check |

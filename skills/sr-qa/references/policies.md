@@ -49,28 +49,28 @@ Checks per app (privacy, ads, payments, listing) are in the `android-qa` skill, 
 | ID | Rule | In force | How QA checks | Status | Checked | Recheck | Source |
 |---|---|---|---|---|---|---|---|
 | SEC-01 | OWASP Top 10:2025. A01 Access Control (now includes SSRF), A02 Misconfiguration, A03 Supply Chain, A04 Cryptography, A05 Injection, A06 Insecure Design, A07 Authentication, A08 Integrity, A09 Logging and Alerting, A10 Exceptional Conditions | 2025 | Tag each security case with its category; look for categories with no case | Confirmed | 2026-12-23 | 2027-06-23 | owasp.org/Top10/2025 |
-| SEC-02 | Mobile: OWASP MASVS groups (storage, crypto, auth, network, platform, code, resilience, privacy) | - | Tag mobile security cases by group | Secondary | 2026-12-23 | 2027-06-23 | mas.owasp.org |
+| SEC-02 | Mobile: OWASP MASVS groups (storage, crypto, auth, network, platform, code, resilience, privacy) | - | Tag mobile security cases by group | Confirmed | 2026-12-24 | 2027-06-24 | mas.owasp.org/MASVS |
 | SEC-03 | PCI DSS 4.0.1: payment page scripts are inventoried, authorized and checked (6.4.3) and tampering is detected (11.6.1). Removed from SAQ A only, with a script-attack condition | 2025-03-31 | List third party scripts on the payment page; card number never in URL, logs, storage or our own API | Secondary | 2026-12-23 | 2027-06-23 | pcisecuritystandards.org |
 
 ## Accessibility
 | ID | Rule | In force | How QA checks | Status | Checked | Recheck | Source |
 |---|---|---|---|---|---|---|---|
-| A11Y-01 | Test against WCAG 2.2 AA; EN 301 549 v4.1.1 (WCAG 2.2) was published in 2026-09, but v3.2.1 (WCAG 2.1 AA) is reported as still the version cited in EU law | - | axe-core plus manual keyboard, zoom and screen reader | Secondary | 2026-12-23 | 2027-03-23 | w3.org/TR/WCAG22 |
-| A11Y-02 | European Accessibility Act: consumer e-commerce, banking, e-books and transport services in the EU | 2025-06-28 | Ask if the product sells to EU consumers; then accessibility bugs in buy and login flows are at least High | Secondary | 2026-12-23 | 2027-06-23 | eur-lex.europa.eu (Directive 2019/882) |
+| A11Y-01 | Test against WCAG 2.2 AA (W3C Recommendation, 2024-12-12). ETSI lists EN 301 549 v4.1.1 (2026-09-02). Which EN version EU law cites was not found on an official page: ask the owner, do not assume | - | axe-core plus manual keyboard, zoom and screen reader | Confirmed | 2026-12-24 | 2027-06-24 | w3.org/TR/WCAG22; etsi.org/deliver/etsi_en/301500_301599/301549 |
+| A11Y-02 | European Accessibility Act (Article 2): services to consumers after 2025-06-28 include e-commerce, consumer banking, e-books, passenger transport (website, app, ticketing), electronic communications and audiovisual media access; products include phones, computers, e-readers, payment and ticketing terminals. Exemptions not checked | 2025-06-28 | Ask if the product sells to EU consumers; then accessibility bugs in buy and login flows are at least High (our severity rule, not the Directive) | Confirmed | 2026-12-24 | 2027-06-24 | eur-lex.europa.eu (Directive 2019/882) |
 
 ## Privacy, AI and children
 | ID | Rule | In force | How QA checks | Status | Checked | Recheck | Source |
 |---|---|---|---|---|---|---|---|
 | PRIV-01 | GDPR / ePrivacy (EU, UK): consent before non-essential cookies, reject as easy as accept, export and delete data | - | Network log before consent; reject path; deletion flow | Secondary | 2026-12-23 | 2027-06-23 | eur-lex.europa.eu (Regulation 2016/679) |
 | PRIV-02 | US state laws (CCPA and others): opt out of sale or sharing, Global Privacy Control respected | - | Opt-out link; send the GPC header and compare trackers | Secondary | 2026-12-23 | 2027-06-23 | oag.ca.gov/privacy/ccpa |
-| PRIV-03 | Children: COPPA (US, under 13), GDPR child consent, Play Families, Apple Kids | - | Age gate is neutral; no personalized ads or tracking for children | Secondary | 2026-12-23 | 2027-06-23 | ftc.gov |
-| AI-01 | EU AI Act Article 50: users are told they talk to an AI; AI content and deep fakes are disclosed. Marking of older systems had a grace period to 2026-12-02 | 2026-08-02 | Disclosure visible before first use; label or metadata on generated files | Secondary | 2026-12-23 | 2027-03-23 | eur-lex.europa.eu (Regulation 2024/1689) |
+| PRIV-03 | Children: COPPA (US, under 13), GDPR child consent, Play Families, Apple Kids | - | Age gate is neutral; no personalized ads or tracking for children. COPPA under 13 and the Rule amendment of 2025-04-22 are on ftc.gov; compliance dates, GDPR child age, Play Families and Apple Kids not checked | Secondary | 2026-12-24 | 2027-06-24 | ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa |
+| AI-01 | EU AI Act Article 50: users are told they talk to an AI; AI content and deep fakes are disclosed. Applies from 2026-08-02 (Commission page, Article 113). A marking grace period for older systems to 2026-12-02 is reported only by secondary sources and is now past | 2026-08-02 | Disclosure visible before first use; label or metadata on generated files | Secondary | 2026-12-24 | 2027-03-24 | eur-lex.europa.eu (Regulation 2024/1689); digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |
 | HEALTH-01 | HIPAA (US health data): access limited, access logged, no patient data in logs, notifications or test data | - | Role checks, log review, lock screen notifications | Secondary | 2026-12-23 | 2027-06-23 | hhs.gov/hipaa |
 
 ## Web ads
 | ID | Rule | In force | How QA checks | Status | Checked | Recheck | Source |
 |---|---|---|---|---|---|---|---|
-| ADS-01 | Better Ads Standards, `ads.txt` / `app-ads.txt`, no invalid traffic | - | `references/ads-apps.md` | Secondary | 2026-12-23 | 2027-06-23 | betterads.org |
+| ADS-01 | Better Ads Standards (web only): pop-ups, prestitials, auto-play video with sound, large sticky ads, ad density over 30% (mobile) or 50% (desktop), and others on the page. `ads.txt` 1.1 and `app-ads.txt` 1.0 (IAB Tech Lab) list authorized sellers. Invalid traffic rules not checked | - | `references/ads-apps.md` | Confirmed | 2026-12-24 | 2027-06-24 | betterads.org/standards; iabtechlab.com/ads-txt |
 
 ## Testing standards
 Used for words and methods (`qa-foundations.md`, `test-design.md`), not for bugs in a product.
