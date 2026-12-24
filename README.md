@@ -213,13 +213,25 @@ More: [workflow](skills/sr-qa/references/workflow.md), [test techniques](skills/
 | "NOT RESTORED on the phone" | Set Wi-Fi, mobile data or rotation by hand, or connect the phone and run any `device.py` command |
 
 ## 10. Update
-`sr-qa` tells you when a new version exists: beta users hear about new betas, all others about new stable versions. Then, in the `QA_Testing` folder
-(beta: `git checkout release` in the first line):
+`sr-qa` tells you when a new version exists: beta users hear about new betas, all others about new stable versions. Run the commands of your
+version in the `QA_Testing` folder. They update the skills and the agents.
+
+**Stable** (`main`):
 ```
 git checkout main
 git pull
 node install.js
 ```
+
+**Beta** (`release`), to update it or to change from stable to beta:
+```
+git fetch
+git checkout release
+git pull
+node install.js
+```
+The last line of the installer shows the version: `Version: BETA (branch release)` or `Version: branch main, updates from main`. Then open a **new**
+Claude Code session. No `QA_Testing` folder yet? See [Install](#1-install).
 
 Projects you already have keep their old scripts: update each one once (table above, "An older project misses a script").
 
