@@ -35,9 +35,11 @@ Work limited to one screen, feature, module, requirement, ticket, bug, test type
 `references/focused-task.md` and do only that. Extra inputs for the whole app (requirements, Figma, priorities) stay full. The "always" and "mandatory" steps below are for full runs and for the types that were chosen. Safety rules always apply.
 
 ## Tested before? Re-run fast
-First look for an existing QA project of this app or site. Found: follow `references/rerun.md` (reuse its memory, run the
-existing cases while exploring only what changed, update cases during the run). Ask only the scope, not the first-time
-questions that the project already answers.
+**Interrupted run first:** an unfinished cycle or a `NEXT:` line in `reports/progress.md` of the same build = go on there, not from the start
+(`references/workflow.md`, "Interrupted?"). During any run keep that place: save each result at once.
+First look for an existing QA project of this app or site. Found: follow `references/rerun.md`. Test cases, device script and design frames are in its
+folder: run those cases on the new build, retest the open bugs, update cases only for additions and changes. No exploring, no cases from scratch, no
+first-time questions.
 
 ## Any web link or APK
 - Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).

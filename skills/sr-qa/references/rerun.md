@@ -1,56 +1,84 @@
-# Re-run: the app was tested before (start from the project memory, test fast)
+# Second cycle and later: run again, do not start again
 
-Use this when a QA project for the same app or site already exists (look for its folder before creating one; never run
-`init-project` / `init-android` over it). It replaces the first-time crawl and full exploration. The safety rules and
-the asked scope still apply.
+Use this when a QA project for the same app or site already exists (look for its folder before creating one). The first cycle explored and
+wrote everything down. From now on: **run the written cases on the new build, retest the open bugs, update only what was added or changed.**
+No new exploration of the app, no cases from scratch. The safety rules and the asked scope still apply.
 
-## 1. Load the memory (read, do not rebuild)
-The project's `CLAUDE.md`, `PLAN.md`, `GUIDELINES.md`, site map (`docs/analysis/`), test cases, page objects or flows,
-`docs/defects/`, the last final report and `reports/history.json`. Say in one line what is reused: "N cases, M open bugs,
-last run on <date>".
+## What the project folder keeps from the first cycle
+| Kept | Where | Used in the next cycle for |
+|---|---|---|
+| Test cases with exact steps | `docs/test-cases/*.md` | What is run, unchanged IDs |
+| Device script (Android) | `device/*.steps`, `scripts/device.py` | Running the cases without exploring |
+| Automation (web) | `tests/`, `pages/` | The same |
+| Design frames | `docs/design/<screen>.png` and its `README.md` | UI check without reading Figma again |
+| Accepted screens | `device/screens/*.json` | Finding additions and changes automatically |
+| Bugs, last results | `docs/defects/`, `reports/history.json` | Retest list, "since last run" |
+| Knowledge | `CLAUDE.md`, `PLAN.md`, `GUIDELINES.md` (web), `docs/product-brief.md`, `docs/requirements.md`, `docs/analysis/` | Risks, journeys, known traps |
 
-Memory can be old. Trust it for where to look, not for what passes: every result in the new report comes from this run.
+One of these is missing at the end of a first cycle = the cycle is not finished (design frames: only when a design was given).
+Memory can be old. Trust it for where to look, not for what passes: every result in the new report comes from this build.
 
-## 2. Let the user choose (one question; skip it if the request already says)
-| Choice | What runs |
+## The cycle
+**0. Project older than the scripts?** Bring all scripts up to date together (they depend on each other). Cases, steps, bugs and settings stay, changed
+scripts are kept in `reports/old-scripts_<date>/`:
+```
+node "<web-qa skill>/scripts/init-project.js" --update "<projectDir>"          # web
+node "<android-qa skill>/scripts/init-android.js" --update "<projectDir>"      # Android
+```
+Never run the two without `--update` on an existing project.
+
+**1. New build.** Say in one line what is reused: "N cases (M scripted), K open bugs, last run on <date>". Ask only for the change list
+(ticket, release notes) if it was not given. No list: go on; Android finds changed screens by itself.
+- Android: `adb install -r`, then `python scripts/device.py build`. Results of the old build do not count from here on. Same build as before: stop, tell the user.
+- Web: note version or date. No crawl when the change list is known. Without one: keep a dated copy of `test-data/site-map.json`, one `npm run crawl`
+  after step 2, and compare the two maps only to find new, changed or missing pages. Changes inside a page then stay unseen: say so in the report.
+
+**2. Retest and rerun** (scripted)
+| | Open bugs first | Then all cases, High first |
+|---|---|---|
+| Android | `python scripts/device.py run --bugs` | `python scripts/device.py run` |
+| Web | `npm run test:bugs` | `npm run test:regression` |
+
+Then the cases listed as BY HAND, exactly by their written steps, recorded with `scripts/record.js`. Smoke rule: the app must
+start. The device script checks that first, and stops after 5 failures in a row; web: `npm run test:smoke` first. Start or login broken = stop, send the build back.
+
+**Interrupted?** Give the same command again: it goes on where it stopped (`workflow.md`, "Interrupted?"). A second cycle of the same build from the first case: `--fresh`.
+
+**3. Sort the result** (look only at failures, blocked cases, `SCREEN` and `DESIGN` lines; any other pass needs no second look)
+| Seen | Do |
 |---|---|
-| New additions only | What was added or changed since the last run, and what it directly touches. A **focused** run (`focused-task.md`) |
-| New additions + regression (suggest this) | The same, plus the smoke suite and a retest of open bugs |
-| Full again | Every case and every chosen type |
+| Old bug gone | Finish the retest by `test-types.md` (close variants, neighbours), then `Closed (build, date, evidence)`; its case stays |
+| Old bug still there | Same defect ID, add the build. Do not log it again |
+| New failure | Look at the evidence: app bug, changed app or weak step. App bug: new defect with proof |
+| `DESIGN` line | Open the overlay: real data instead of dummy text is fine, a wrong color, spacing or element is a UI bug. The percentage alone decides nothing |
+| "an ad lies over this element" | Look: an ad over a button is a policy and ads finding (`ads-apps.md`), not a script problem |
+| Blocked, skipped | Remove the cause, run just those: `run --only TC_X_01,TC_X_02`. Not run is never a pass |
 
-Choose the regression cases by the impact check of `workflow.md`. Tests wear out: vary the data, and in the area with the most past bugs add one
-short exploratory session (not with "New additions only").
-
-Name what you know is new (build notes, ticket, new pages or screens). If you cannot tell, ask, or compare after a
-quick look. The report says which choice was taken and what was therefore not tested.
-
-## 3. Start at once, in parallel
-- The suites below follow the choice: with "New additions only" run just the cases of the touched modules.
-
-- Web: copy `test-data/site-map.json` and `docs/analysis/site-map.md` with the date in the name, then start
-  `npm run test:smoke` (or the existing suite) in the background.
-- Android: check the version (`preflight.py`, `apk-audit`), then start the existing smoke flows.
-- While they run: retest the open bugs and explore only what changed (new build notes, new or missing pages and screens
-  from a new crawl after the suite ends, failed cases).
-
-Parallel means different work at the same time, inside the same limits: keep the configured Playwright workers on
-shared and live sites (no second crawl or suite against the same site at once), one run per Android device (more devices
-= one run each), one test account per parallel flow so they do not disturb each other.
-
-## 4. Update the cases while testing (in parallel)
-A new addition is tested and written down at the same time: add its cases and automation as soon as it is understood,
-while the existing suite runs in the background. Do not leave the updating for the end.
-
-| Seen at runtime | Do |
+**4. Update only the difference.** Sources: the change list, `SCREEN ... new / gone` lines of the device script, failed locators.
+| Seen | Do |
 |---|---|
-| New page, screen, field or flow | Add cases with the next free ID, then run them |
-| Locator, label, wait or step changed, behaviour the same | Fix the page object or step and the case text, run again |
-| Feature removed | Mark the case "Obsolete" with the date; do not delete it or reuse the ID |
-| Behaviour or expected result changed | **Do not** change the expected result to match the app. Ask: intended change or bug? Until answered, report it as a failure or "needs confirmation" |
-| Test fails | Look at the evidence first: app bug, changed app or weak test. Never make a case pass by removing its check |
-| Old bug gone | Retest by `test-types.md`, then status `Closed (build, date, evidence)`; its case stays in regression |
-| Old bug still there | Keep the same defect ID; do not log it again |
+| Addition (screen, field, flow) | Look at **that part only**. Add cases with the next free ID: positive, negative and edge; add their steps; run them |
+| Label, locator or step changed, behaviour the same | Correct the case text and the step, run again |
+| Feature removed | Title becomes `Obsolete (date): <old title>`, delete its steps or test. The ID is not reused; the case no longer counts |
+| Behaviour or expected result changed | **Do not** change the expected result to match the app. Ask: intended or bug? Until answered it is a failure or "needs confirmation" |
+| Design changed (the user says so, or a new frame) | Read only that frame again and replace its file in `docs/design/` |
 
-## 5. Finish
-New dated reports (older ones stay). Run the traceability check again (new requirements need cases). Add a "Since last run" part: new, fixed, still open, cases added / updated /
-obsolete, and what was not re-tested. Update `GUIDELINES.md` and `PLAN.md` so the next run starts from here.
+When every changed screen is decided: `python scripts/device.py run --only <cases> --accept` saves it as the new normal. Never `--accept` before looking.
+Never make a case pass by removing its check.
+
+**5. Finish.** `node scripts/export-test-cases.js`, `node scripts/traceability.js`, new dated report with a "Since last run" part: fixed, still open,
+reopened, new, cases added / changed / obsolete, not retested. Update `GUIDELINES.md` and `PLAN.md` (Android: the test plan in `docs/test-plans/`).
+
+## When less or more is wanted
+| The user says | Run |
+|---|---|
+| nothing special | The whole cycle above |
+| "sirf nayi cheezein" | Steps 1 and 4 plus the cases of the touched modules (`focused-task.md`) |
+| "sirf bugs retest" | Steps 1, 2 (bugs) and 3 |
+| "Poori testing" again, or a redesign, new framework, new main flow | The cycle, plus one short exploratory session in the area with the most past bugs: old cases do not find new kinds of bugs. Say so in the report |
+
+The report names what was therefore not tested.
+
+## Speed, inside the same limits
+Hand work and script work may run at the same time, never on the same device or account. One run per phone (more phones = one run each), the
+configured Playwright workers on shared and live sites, no second suite against the same site at once.

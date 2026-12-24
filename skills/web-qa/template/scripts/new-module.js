@@ -43,7 +43,17 @@ Is sub-module ka 2-3 line ka taaruf.
 ## Scope and notes
 - Kya test hota hai, kya nahi, koi khatra (live data, lockout).
 
-## A. Group name
+## A. Positive
+
+| ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## B. Negative
+
+| ID | Type | Title | Priority | Preconditions | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## C. Edge
 
 | ID | Type | Title | Priority | Preconditions | Steps | Expected result |
 | --- | --- | --- | --- | --- | --- | --- |

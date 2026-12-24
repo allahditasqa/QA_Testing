@@ -17,7 +17,7 @@ Requirement review ke sawal: kya saaf nahi, adhoora hai ya test nahi ho sakta (`
 
 | Sub-module | Test case doc | Spec file | Cases |
 | --- | --- | --- | --- |
-| | `docs/test-cases/<module>-<sub>.md` | `tests/<module>/<sub>.spec.ts` | |
+| | `docs/test-cases/<module>-<sub>.md` | `tests/<module>/<sub>.spec.ts` (web) or `device/<lane>.steps` (Android) | |
 
 ## 4a. Risk and test design
 Score 1 se 3. Likelihood x impact: 6 ya 9 = High, 3 ya 4 = Medium, 1 ya 2 = Low. Owner ne na bataya ho to "Assumed" likho.
@@ -30,7 +30,7 @@ Score 1 se 3. Likelihood x impact: 6 ya 9 = High, 3 ya 4 = Medium, 1 ya 2 = Low.
 
 | Type | Approach | Automated / Manual |
 | --- | --- | --- |
-| Functional (positive / negative) | | |
+| Functional (positive / negative / edge) | | |
 | Validation | | |
 | Security basics | | |
 | UI / usability | | |

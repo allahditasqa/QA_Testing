@@ -115,6 +115,15 @@ async function crawl(browser, storageState) {
     return;
   }
 
+  // Half a crawl must not replace a full map
+  const mapFile = path.join(ROOT, 'test-data', 'site-map.json');
+  let known = 0;
+  try { known = (JSON.parse(fs.readFileSync(mapFile, 'utf8')).pages || []).length; } catch { /* no map yet */ }
+  if (stopped && known > new Set([...authed.keys(), ...anon.keys()]).size) {
+    console.error(`Only a part was read. The old site map (${known} pages) was not changed.`);
+    return;
+  }
+
   const all = new Map([...authed, ...anon]);
   const pages = [...all.values()].map((i) => ({
     name: i.h1 || i.title || i.path,

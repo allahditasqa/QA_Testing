@@ -10,7 +10,7 @@ How to design cases: `test-design.md`. Types and run labels: `test-types.md`. Pr
 | Exhaustive testing is impossible | Choose by risk and by technique; name what is left out |
 | Early testing saves time and money | Review requirements, designs and API documents before any case is written (static testing, below) |
 | Defects cluster together | After 2 or more bugs in one area, test that area deeper: more variants and one exploratory session |
-| Tests wear out | On a re-run change the data and add new cases or a charter; do not only repeat the old suite |
+| Tests wear out | The scripted rerun proves old features still work; it finds few new bugs. So every change gets new cases, and a big round ("Poori testing" again) one charter (`rerun.md`) |
 | Testing depends on the context | Domain, product stage and platform decide the depth: a bank transfer and a wallpaper app are not tested alike |
 | "No defects" does not mean a useful product | Verify against the requirements **and** validate against the need of the user (`product-quality.md`) |
 

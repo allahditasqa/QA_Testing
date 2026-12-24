@@ -6,7 +6,8 @@ IDs: `DEF_<MODULE>_NN` (confirmed bug), `OBS_<MODULE>_NN` (observation: product 
 
 | ID | Type | Title | Severity | Status | Steps to reproduce | Expected | Actual | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DEF_MODULE_01 | Functional | [Screen] what is wrong, when | High | Open | Build, browser, role. 1. ... 2. ... | ... (source: REQ_...) | ... Impact: who cannot do what | TC_MODULE_01 |
+
+Example (copy without the backticks): `| DEF_MODULE_01 | Functional | [Screen] what is wrong, when | High | Open | Build, browser, role. 1. ... 2. ... | ... (source: REQ_...) | ... Impact: who cannot do what | (failed case IDs) |`
 
 **Type** = test type (Functional, UI, Security ...), same list as the test cases. **Evidence** = failed case IDs (the report links them); screenshots are named by the defect ID.
 

@@ -29,7 +29,7 @@ def adb(args, serial=None, adb_bin=None, timeout=60, check=False):
         cmd += ["-s", serial]
     cmd += list(args)
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True,
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                            timeout=timeout, errors="replace")
     except FileNotFoundError:
         return 127, "", "adb not found: set ADB env var or pass --adb"

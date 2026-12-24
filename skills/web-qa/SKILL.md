@@ -36,7 +36,7 @@ User se sirf ye chahiye:
 Checklist (0a) ke jawab ke baad baqi sab khud decide karo. Zyada sawal mat puchho.
 
 ## 2. Project banao (1 command)
-**Project pehle se hai?** Naya mat banao aur poora explore dobara mat karo: `sr-qa` skill ki `references/rerun.md` follow karo.
+**Project pehle se hai?** Ye second cycle hai: `sr-qa` skill ki `references/rerun.md` follow karo. `npm run test:bugs`, phir `npm run test:regression`, phir sirf naye ya badle hue hisse ke cases update. Crawl, explore aur cases dobara shuru se nahi.
 
 Default folder: current working directory mein **project ke naam ka folder** (app/site ka naam, jaise "My Shop App"; koi " QA" suffix nahi). Naam `--name="..."` se do ya script khud og:site_name / page title se nikalti hai (fallback hostname). User ne jagah batayi ho to wahan.
 ```
@@ -51,7 +51,8 @@ Ye template copy karta hai, `.env` mein `BASE_URL` set karta hai, `npm install` 
 4. Domain pehchano (e-commerce, fintech, SaaS, tools...): `sr-qa` ki `references/domains.md` se rules aur worst bugs plan mein lo; policies `references/policies.md` se.
 5. **Product brief:** `docs/product-brief.md` bharo: main user, maqsad, 3 se 7 critical journeys, kya kabhi ghalat nahi hona chahiye (`sr-qa` ki `references/product-quality.md`). Jo owner ne nahi bataya wo "Assumed".
 6. **Requirement review (static testing):** requirements mili hon to pehle unhein parkho: saaf, poori, testable, aapas mein takrao nahi (`sr-qa` ki `references/qa-foundations.md`). Har in-scope requirement aur journey `docs/requirements.md` mein ek row. Requirements na hon to results **Observed**.
-7. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
+7. **Design mila ho (Figma):** har page ka frame ek dafa PNG mein `docs/design/<page>.png` save karo aur `docs/design/README.md` mein row likho. Usi size ka screenshot lo aur compare karo: `python "<android-qa skill>/scripts/ui_compare.py" --design docs/design/<page>.png --shot <screenshot>.png --out reports/ui/<page>` (`pillow` chahiye), overlay khud dekho. Agle cycles mein yehi files; Figma sirf naye ya badle hue frame ke liye.
+8. Jo mila (flows, rules, risks, gotchas) `docs/analysis/` aur `GUIDELINES.md` mein note karo.
 
 ## 4. Pehle generic health run (turant value)
 `npm run test:site-health` (8 cases: load, console errors, network errors, broken images, mobile/tablet overflow, broken links, basic accessibility). Natija user ko jaldi dikhao; ye har site par bina kisi custom code ke chalta hai.
@@ -62,7 +63,7 @@ Site par ads hon to 5a zaroor chalao.
 Site ke hisaab se modules chuno (examples: auth, navigation, forms, search-filter, listing, profile, checkout...). Checklist: `references/test-ideas.md`. Har module ke liye (`docs/QA_PROCESS.md` ka lifecycle, shortcut nahi):
 1. `npm run module:new -- <module> [sub]` (plan, cases doc, spec, page object, defect log scaffold)
 2. Test plan (1 page) `docs/test-plans/<module>.md`, section 4a (risk, technique, coverage) ke sath
-3. Test cases doc `docs/test-cases/<module>-<sub>.md` (`docs/TEST_CASE_STANDARD.md`: simple English, 15-25 cases per sub-module, High/Medium/Low risk se). Case IDs `docs/requirements.md` mein jodo
+3. Test cases doc `docs/test-cases/<module>-<sub>.md` (`docs/TEST_CASE_STANDARD.md`: simple English, exact repeatable steps, groups Positive / Negative / Edge, teeno chalane hain, 15-25 cases per sub-module, High/Medium/Low risk se). Case IDs `docs/requirements.md` mein jodo
 4. Page object (`pages/`), `fixtures/test-fixtures.ts` mein add, spec (`tests/<module>/<sub>.spec.ts`), title `TC_<SUB>_NN - ...` doc ke ID se match
 5. `npm run cases:csv`, `npm run cases:check`, `npm run trace`, `npx playwright test --list`
 6. Smoke pehle, phir run: `npx playwright test tests/<module>` (report + CSV auto). Fail ho to: screenshot dekho, test ka locator/wait theek karo (ek fix cycle), asli bug ho to defect log.
@@ -119,6 +120,7 @@ current sprint, Type Bug, severity, developer, QA). Tickets banane se pehle list
 - Project ke `CLAUDE.md` Status aur `PLAN.md` tracker session khatam karne se pehle update.
 
 ## 8. Agar kuch fail ho
+- **Run beech mein ruk jaye** (internet, computer, session): wahi `npm run test:regression` / `test:smoke` / `test:bugs` command dobara do, baqi cases se aage chalta hai. Ek module: `npm run test:regression -- --module <module>`. Seedha `npx playwright test` resume nahi hota, is liye lambi run hamesha in commands se. Haath wala kaam: `reports/progress.md` ki `NEXT:` line se (`sr-qa` ki `references/workflow.md`, "Interrupted?").
 - `npm install` / browser download fail: network check, dobara try, phir user ko batao.
 - Site `ERR_CONNECTION_*` / 429: ruko, workers 1, user ko batao (VPN / local network / rate limit ho sakta hai). Dobara dobara hit mat karo.
 - Crawl khali (SPA/JS-heavy ya bot-block): browser se routes khud dekho aur `test-data/site-map.json` haath se likho.

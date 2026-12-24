@@ -28,6 +28,10 @@ interface Row {
   retry: number;
   error: string;
   shots: { name: string; src: string }[];
+  key?: string; // test.id
+  module?: string;
+  sub?: string;
+  at?: number; // khatam hone ka waqt (ms)
 }
 
 interface Group {
@@ -88,6 +92,8 @@ export default class OfflineReporter implements Reporter {
   private csvFiles = new Map<string, string>(); // module/sub -> CSV ka relative path
   private reportsDir: string;
   private autoOpen: boolean;
+  // scripts/run-regression.js deta hai: har test ka natija foran yahan likha jata hai, taake ruka hua run wahin se aage chale
+  private progress = process.env.QA_PROGRESS ?? '';
 
   constructor(options: { outputDir?: string; open?: boolean } = {}) {
     this.reportsDir = path.resolve(options.outputDir ?? 'reports');
@@ -109,6 +115,12 @@ export default class OfflineReporter implements Reporter {
     }
     const d = this.startedAt;
     const stamp = `${two(d.getDate())}-${two(d.getMonth() + 1)}-${d.getFullYear()}_${two(d.getHours())}-${two(d.getMinutes())}`;
+
+    // Ek ID kai browsers (projects) mein ho sakti hai: runner ko maloom ho ke kaun se tests abhi baqi hain
+    if (this.progress) {
+      const plan = suite.allTests().map((t) => ({ key: t.id, id: t.title.match(/TC_[A-Z0-9_.]+/)?.[0] ?? '' }));
+      fs.appendFileSync(this.progress, JSON.stringify({ plan: plan.filter((x) => x.id) }) + '\n');
+    }
 
     const planned = new Map<string, { module: string; sub: string; tests: { id: string; title: string }[] }>();
     for (const t of suite.allTests()) {
@@ -165,7 +177,7 @@ export default class OfflineReporter implements Reporter {
     const group = test.titlePath().slice(2, -1).join(' › ');
     const id = fullTitle.match(/TC_[A-Z0-9_.]+/)?.[0] ?? '';
     // Retry hone par aakhri attempt ka result rakhte hain
-    this.groups.get(key)!.rows.set(test.id, {
+    const row: Row = {
       id,
       title: fullTitle,
       group,
@@ -174,10 +186,32 @@ export default class OfflineReporter implements Reporter {
       retry: result.retry,
       error: result.error ? (result.error.message ?? String(result.error)) : '',
       shots,
-    });
+    };
+    this.groups.get(key)!.rows.set(test.id, row);
+    if (this.progress)
+      fs.appendFileSync(this.progress, JSON.stringify({ ...row, key: test.id, module, sub, at: Date.now() }) + '\n');
+  }
+
+  // Isi run ke pehle hisse ke natije (rukne se pehle wale) report mein shamil karo. Naya natija purane par bhaari hai.
+  private addEarlierPart(): void {
+    if (!this.progress || !fs.existsSync(this.progress)) return;
+    for (const line of fs.readFileSync(this.progress, 'utf8').split('\n')) {
+      let r: Row;
+      try {
+        r = JSON.parse(line);
+      } catch {
+        continue; // khali ya adhoori line
+      }
+      if (!r.key || !r.module || !r.sub) continue;
+      const k = `${r.module}/${r.sub}`;
+      if (!this.groups.has(k)) this.groups.set(k, { module: r.module, sub: r.sub, rows: new Map() });
+      this.groups.get(k)!.rows.set(r.key, r); // file ki tarteeb = waqt ki tarteeb, is run ke natije bhi isi mein hain
+    }
   }
 
   onEnd(result: FullResult): void {
+    this.addEarlierPart();
+    if (this.progress) fs.appendFileSync(this.progress, JSON.stringify({ end: result.status }) + '\n');
     if (this.groups.size === 0) return; // koi test chala hi nahi (e.g. --list): koi report nahi banti
 
     const d = this.startedAt;
@@ -201,7 +235,17 @@ export default class OfflineReporter implements Reporter {
       const dir = path.join(this.reportsDir, g.module);
       fs.mkdirSync(dir, { recursive: true });
 
-      const name = `${this.bases.get(`${g.module}/${g.sub}`) ?? `${g.sub.replace(/[-_]/g, ' ')} test ${stamp}`}.html`;
+      const key = `${g.module}/${g.sub}`;
+      let base = this.bases.get(key) ?? `${g.sub.replace(/[-_]/g, ' ')} test ${stamp}`;
+      if (fs.existsSync(path.join(dir, `${base}.html`))) base += `-${two(d.getSeconds())}`; // purani report overwrite nahi
+      const name = `${base}.html`;
+      if (this.progress && !this.csvFiles.has(key)) this.csvFiles.set(key, `${g.module}/${this.csvName(base)}`);
+      if (this.progress && this.csvFiles.has(key))
+        fs.writeFileSync(
+          path.join(this.reportsDir, this.csvFiles.get(key)!),
+          toCsv(buildRows(g.module, g.sub, rows)),
+          'utf8',
+        );
       const full = path.join(dir, name);
 
       const e: Entry = {

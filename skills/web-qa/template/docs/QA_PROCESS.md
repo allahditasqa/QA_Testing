@@ -26,7 +26,7 @@ Technique feature dekh kar chuno; High risk par kam se kam do. Examples aur cove
 | Feature mein kya hai | Technique | Kam se kam |
 | --- | --- | --- |
 | Values ke groups | **Equivalence partitioning** | Har valid aur invalid group se ek value |
-| Limit (length, amount, date) | **Boundary values** | Limit aur uske bahar wali value; High risk: pehle, limit, baad |
+| Limit (length, amount, date) | **Boundary values** | Limit aur uske bahar wali value; High risk: har limit value aur uske dono taraf |
 | Kai conditions mil kar faisla (coupon, fee, role) | **Decision table** | Har mumkin rule ek dafa |
 | States (login, order, subscription, theme) | **State transition** | Har sahi move, aur mehngi ghalat moves |
 | Bohot settings (browser x language x plan) | **Pairwise** | Har do values ka jora ek dafa |
@@ -35,7 +35,7 @@ Technique feature dekh kar chuno; High risk par kam se kam do. Examples aur cove
 | Exact expected value nahi (search, AI, filter) | **Metamorphic** | Aisa relation jo hamesha sach ho (sakht filter = zyada results kabhi nahi) |
 | Purane bugs, naya ilaqa | **Error guessing**, **exploratory** | Checklist ya ek charter |
 
-- **Positive aur negative** dono; ek negative case mein sirf ek ghalat value.
+- **Positive, negative aur edge** teeno likho aur chalao (`docs/TEST_CASE_STANDARD.md` 3b); ek negative case mein sirf ek ghalat value.
 - **Security basics** (injection text, script text, access without login, lockout / rate limit).
 - **Persistence** (reload, doosra page, nayi session) aur **cross-page consistency**.
 - **UI checks** (elements visible, text sahi, keyboard use).
@@ -53,8 +53,8 @@ Technique feature dekh kar chuno; High risk par kam se kam do. Examples aur cove
 - Sab **High priority** cases execute hue aur pass.
 - Overall pass rate **95% ya zyada** (executed cases par).
 - Koi **Critical ya High** defect open nahi.
-- Har in-scope requirement aur critical journey ka case chala ho (`npm run trace`; requirements na hon to results Observed).
-- Jo cases skip hue unki wajah likhi ho aur plan mein risk accept kiya gaya ho.
+- Har in-scope requirement aur critical journey ke cases chale hon (`npm run trace`). Requirement na ho, ya source "Proposed by QA" / "Assumed" ho, to results Observed hain: tab Conditional.
+- Sab cases chale hon. Koi Medium ya Low case skip hua ho to wajah likho: natija Conditional hai.
 - Sign-off report likhi ho.
 
 ## 4. Severity aur priority
@@ -77,8 +77,8 @@ Priority (test cases mein, risk se aati hai): **High** = core flow, fail ho to a
 
 ## 5. Sign-off decision ke 3 natije
 - **Signed off:** exit criteria poore, koi blocker nahi.
-- **Conditional sign-off:** exit criteria lagbhag poore, par kuch known gaps hain: pending manual checks, open observations, ya na chale hue (skipped) cases. Jab ye sab band ho jayein to Signed off.
-- **Not signed off:** Critical/High defect open ya High case fail.
+- **Conditional sign-off:** exit criteria lagbhag poore, par kuch known gaps hain: pending manual checks, open observations, na chale hue Medium / Low cases, ya aisi requirements jo owner ne confirm nahi ki. Jab ye sab band ho jayein to Signed off.
+- **Not signed off:** Critical/High defect open, High case fail **ya chala hi nahi**, ya defect log ki koi row parhi na ja sake.
 
 Final approval product owner / TPM ka hota hai. QA sirf recommendation deta hai.
 
@@ -86,7 +86,7 @@ Final approval product owner / TPM ka hota hai. QA sirf recommendation deta hai.
 10 saal ka QA kaam tez karta hai: tools se repeat kaam khatam, docs chhote, ek hi baar sahi.
 - **Scaffold:** naya module `npm run module:new -- <module> [sub]`: plan, test case doc, spec, page object, defect log ek command mein.
 - **Sign-off draft khud banta hai:** `npm run signoff -- <module>`: numbers, High-priority check, exit criteria, defects, evidence archive, recommendation. QA sirf review aur 2-3 line narrative jodta hai.
-- **Regression / smoke master CSV se:** `npm run test:smoke` (sirf High, jaldi check), `npm run test:regression` (sab Regression = Yes).
+- **Regression / smoke master CSV se:** `npm run test:smoke` (sirf High, jaldi check), `npm run test:regression` (sab Regression = Yes), `npm run test:bugs` (sirf open bugs ka retest). Beech mein ruk jaye to wahi command dobara: baqi cases se aage chalta hai (`-- --fresh` = shuru se).
 - **Time-box:** ek baar explore (zyada se zyada ~15 min per sub-module), test plan 1 page, ek sub-module mein ~15 se 25 cases, ek run, ek fix cycle. Perfect banane ke bajaye jaldi sign-off, gaps likh do.
 - **Run tez:** retries 0, trace/video band, workers 2, serial sirf login ke liye. Sirf wahi chalao jo badla (`npm run test:<module>` ya `-g`).
 - **Docs chhote:** jo cheez automation ya generator se aati hai (counts, results) haath se mat likho.

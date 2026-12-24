@@ -1,6 +1,33 @@
 # Live testing on the device
 
-Drive the app and let the screen tell you what exists. Write scripted flows only after this first pass.
+Drive the app and let the screen tell you what exists. This is for the **first cycle** and for additions; later cycles run the saved steps (`rerun.md` of `sr-qa`).
+
+## Device script
+`python scripts/device.py` (all commands: `--help`) reads the screen, acts by visible text or id, and stops when another app or an ad is in front.
+```
+python scripts/device.py ui                                          # texts and ids on the screen
+python scripts/device.py tap "Settings" -- see "Language" -- shot settings
+```
+As soon as a case works live, write the same words as its block in `device/<lane>.steps` (lane = name of the case file):
+```
+TC_FUNC_01
+tap "Settings"
+set id:dark_switch on
+restart
+tap "Settings"
+is id:dark_switch on
+shot settings
+```
+- Every block needs a check (`see`, `gone`, `is`), or it can never fail. Prefer `id:` for icons and repeated texts.
+- Switches: `set id:dark_switch on`, not `tap`. A case that was cut in the middle runs again from its first step, and a second tap would switch back.
+- A block starts with a closed and reopened app and must not need another case first. It leaves no data behind that breaks the next run.
+- Login: `type env:TEST_PASSWORD` takes the value from `.env`. Never write a password, a real email or a phone number in a `.steps` file.
+- A case that leaves the app on purpose (back on the start screen) ends with `closed`. Otherwise a missing app at the end is a failure.
+- Ads are recognised by id or class name (`ad_view`, `adContainer`). An ad without such a name is not recognised: on every new screen look where the
+  ads are, and run scripted cases on a build with test ads. `offline` needs a cable, not adb over Wi-Fi.
+- `python scripts/device.py check` shows wrong steps and the cases still done BY HAND: look and feel, sound, camera, purchases, other languages'
+  keyboards, notifications. Those keep exact written steps. Aim: every High case that can be scripted is scripted.
+- Drawn screens without texts (games, some Flutter or Unity apps): the script cannot read them; use Maestro or Appium, or run by hand.
 
 ## Loop per screen
 1. **Read** the hierarchy (Maestro or Appium MCP, else `uiautomator dump`): ids, text, bounds.

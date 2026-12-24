@@ -18,6 +18,7 @@
     "trace": "node scripts/traceability.js",
     "typecheck": "tsc --noEmit -p .",
     "test:smoke": "node scripts/run-regression.js --priority High",
+    "test:bugs": "node scripts/run-regression.js --bugs",
     "test:regression": "node scripts/run-regression.js",
     "module:new": "node scripts/new-module.js",
     "signoff": "node scripts/signoff.js",

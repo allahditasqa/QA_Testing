@@ -32,8 +32,9 @@ designs, test and release build, premium test account and registered test device
 **Suspend** (stop and tell the user): build unusable, environment down, a data leak or wrong charge, or most cases blocked by one defect.
 **Resume:** new build or fixed environment, smoke passed again.
 **Exit (Signed off):** all High cases passed; pass rate 95% or more of the executed cases; no open Critical or High defect; every in-scope
-requirement covered; skipped cases explained; critical journeys work.
-**Conditional:** only small gaps, each named, and the owner accepts the risk. **Not signed off:** an open Critical or High defect, or a High case that failed.
+requirement covered by confirmed, completely run cases (positive, negative and edge for High risk); no case skipped; critical journeys work.
+**Conditional:** only small gaps, each named, and the owner accepts the risk: skipped Medium or Low cases with the reason, open observations, no or
+unconfirmed requirements. **Not signed off:** an open Critical or High defect, or a High case that failed **or was not run**.
 Time is over but criteria are not met: report that honestly. Going live is then the owner's risk decision, not a QA pass.
 
 ## Monitoring and control (during the run)
@@ -45,13 +46,28 @@ After each module or lane, one line to the user: done / planned, failed, new Cri
 | Scope or build changed | Update the plan line, do an impact check, run smoke again |
 | Behind plan | Drop Low risk cases first, never evidence; list what was dropped |
 
+## Interrupted? Go on where it stopped, never from the start
+Phone unplugged, network lost, screen locked, computer or session ended, usage limit: what is judged stays judged.
+| Work | What keeps the place | How it goes on |
+|---|---|---|
+| Android, scripted | Every result is saved at once in `reports/cycle_<date_time>/results.json` | Phone, network, lock: the script waits up to 10 minutes and repeats only the case that was cut. Stopped: give the same `device.py run` command again |
+| Web, scripted | `reports/run-progress_<id>.jsonl` | Site or internet gone: the runner waits up to 10 minutes and repeats only the cases that failed then. Stopped: give the same `npm run test:regression` (or `test:smoke`, `test:bugs`) command again within 24 hours |
+| By hand, exploring, writing cases | `reports/progress.md`: one line after each case or screen, last line `NEXT: <case or screen, state, account>`. Results at once with `record.js`, bugs at once in the log | Read the last line, bring the product to that state, go on |
+
+- **A new session starts with this check:** an unfinished cycle, a progress file or a `NEXT:` line of the same build? Say "N of M done, going on with X" and go on. Do
+  not ask and do not start again, except when the user says so (`--fresh`).
+- The case that was cut starts again from its first step: half a case proves nothing. Undo what its first half left behind.
+- A failure while the phone, network or site was gone is not a bug and not a pass. Losing the connection is a **test** only when the case says so (`offline`).
+- New build in between: old results do not count, start the cycle of that build.
+- The report names an interruption only if something stayed untested.
+
 ## Fit the process to the job
 | Job | Process |
 |---|---|
 | Full run, first release | All 7 stages |
 | Sprint feature | Stages 1 to 6 for the feature, regression by impact; acceptance criteria are the exit criteria |
 | Hotfix | Confirmation test, neighbours, smoke, rollback check; report in a few lines |
-| Tested before | `rerun.md` |
+| Tested before | `rerun.md`: run the written cases, retest open bugs, update only the difference |
 | One small task | `focused-task.md`: none of these files |
 
 **Impact check for regression:** what changed -> which screens, APIs and data use it -> cases of those + smoke + open bugs. Shared parts (login, payment,

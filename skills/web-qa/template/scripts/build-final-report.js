@@ -5,7 +5,7 @@
 const fs = require('fs');
 const ExcelJS = require('exceljs');
 const path = require('path');
-const { parseCsv, isClosedDefect } = require('./export-test-cases.js');
+const { parseCsv, parseDefects, expandIds, isClosedDefect, isObsolete, runsOfBuild } = require('./export-test-cases.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'final-report');
@@ -52,7 +52,11 @@ if (!fs.existsSync(HISTORY)) {
   console.error('No test run yet (reports/history.json is missing). Run the tests first.');
   process.exit(1);
 }
-const history = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
+const history = runsOfBuild(JSON.parse(fs.readFileSync(HISTORY, 'utf8')));
+if (!history.length) {
+  console.error('No run of the current build yet (build_label in run.json). Run the cases on this build first.');
+  process.exit(1);
+}
 const latest = new Map();
 for (const e of history.sort((a, b) => sortKey(b).localeCompare(sortKey(a)) || b.ts.localeCompare(a.ts))) {
   const k = `${e.module}/${e.sub}`;
@@ -64,35 +68,11 @@ const defects = [];
 const defOf = new Map(); // TC id -> [defect ids]
 const defDir = path.join(ROOT, 'docs', 'defects');
 for (const f of (fs.existsSync(defDir) ? fs.readdirSync(defDir) : []).filter((x) => x.endsWith('.md'))) {
-  for (const ln of fs.readFileSync(path.join(defDir, f), 'utf8').split(/\r?\n/)) {
-    const m = ln.match(/^\|\s*((?:DEF|OBS)_[A-Z0-9_]+)\s*\|(.*)\|\s*$/);
-    if (!m) continue;
-    const c = m[2].split('|').map((x) => x.trim());
-    const d = {
-      id: m[1],
-      type: c[0],
-      title: c[1],
-      severity: c[2],
-      status: c[3],
-      steps: c[4],
-      expected: c[5],
-      actual: c[6],
-      evidence: c[7],
-      module: f.replace('.md', ''),
-    };
-    defects.push(d);
-    // evidence: "TC_A_16, 17, 18" jaise short form bhi
-    let prefix = '';
-    for (const tok of d.evidence.split(/[,\s]+/).filter(Boolean)) {
-      let mm = tok.match(/^(TC_[A-Z0-9]+_)(\d+)$/);
-      if (mm) {
-        prefix = mm[1];
-        add(prefix + mm[2], d.id);
-        continue;
-      }
-      mm = tok.match(/^(\d+)$/);
-      if (mm && prefix) add(prefix + mm[1].padStart(2, '0'), d.id);
-    }
+  const { rows, bad } = parseDefects(fs.readFileSync(path.join(defDir, f), 'utf8'), `docs/defects/${f}`);
+  for (const b of bad) { console.error(`ERROR ${b}: this bug is missing in the report`); process.exitCode = 1; }
+  for (const d of rows) {
+    defects.push({ ...d, module: f.replace('.md', '') });
+    for (const tc of expandIds(d.evidence)) add(tc, d.id);
   }
 }
 function add(tc, id) {
@@ -105,8 +85,10 @@ const DOCS = path.join(ROOT, 'docs', 'test-cases');
 const cases = [];
 for (const f of fs.readdirSync(DOCS).filter((x) => x.endsWith('.csv'))) {
   const [h, ...rows] = parseCsv(fs.readFileSync(path.join(DOCS, f), 'utf8').replace(/^﻿/, ''));
+  if (!h) continue; // empty file
   const ix = Object.fromEntries(h.map((n, i) => [n, i]));
   for (const r of rows) {
+    if (isObsolete(r[ix['Title']])) continue; // feature removed: kept in the case file only
     const module = r[ix['Module']];
     const sub = r[ix['Sub-module']];
     const e = latest.get(`${module}/${sub}`);
@@ -294,13 +276,13 @@ ${META.cross ? `<div class="card"><b>${esc(META.cross)}</b><span>Cross-browser s
 </div>
 
 ${
-  META.journeys.length
+  (META.journeys || []).length
     ? `<h2>Critical user journeys</h2>
 <table><tr><th>Journey</th><th>Result</th><th>What it means for the user</th></tr>
 ${META.journeys.map((j) => `<tr><td><b>${esc(j.name)}</b></td><td>${badge(j.result, { Works: 'ok', Broken: 'bad', Partly: 'warn' }[j.result] || 'na')}</td><td>${esc(j.impact || '-')}</td></tr>`).join('')}</table>`
     : ''
 }
-${META.risks.length ? `<h2>Remaining risk</h2>\n<ul>${META.risks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+${(META.risks || []).length ? `<h2>Remaining risk</h2>\n<ul>${META.risks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 
 <h2 id="res">1. Results by module</h2>
 <table><tr><th>Module</th><th class="n">Cases</th><th class="n">Pass</th><th class="n">Fail</th><th>Pass rate</th><th>Sign-off</th></tr>

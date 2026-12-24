@@ -34,6 +34,9 @@ Details are in `skills/sr-qa/references/` (file names in brackets).
 - Requirement review before testing: clear, complete, testable (`qa-foundations.md`).
 - One-page test strategy per release, risk = likelihood x impact (`workflow.md`).
 - Cases by technique: partitions, boundaries, decision table, state transition, pairwise, CRUD, scenario, exploratory (`test-design.md`).
+- Positive, negative and edge cases for every feature, with exact steps that a script or another person can repeat (`test-design.md`).
+- Second cycle: run the saved cases on the new build, retest open bugs, update only additions and changes (`rerun.md`).
+- Interrupted testing goes on where it stopped; only the case that was cut runs again (`workflow.md`).
 - Traceability: requirement -> case -> result -> bug (`npm run trace`).
 - Entry and exit criteria (example: no sign-off while a High defect is open).
 - Bugs tracked with severity (QA), priority (product owner) and retest status; "Fixed" is open until retested (`defects-metrics.md`).

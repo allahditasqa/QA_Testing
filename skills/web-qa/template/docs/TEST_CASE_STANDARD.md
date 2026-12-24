@@ -31,7 +31,7 @@ Har file in sections ke saath, isi order mein:
 1. **Title:** `# <Module> - <Sub-module> Test Cases`
 2. **Overview:** 2-3 lines. Ye sub-module kya karta hai.
 3. **Scope / Notes:** kya test hota hai, kya nahi, koi khatra (e.g. lockout, live data).
-4. **Test case tables:** type ke hisab se groups (UI, Positive, Negative, Security, Access).
+4. **Test case tables:** groups `## A. Positive`, `## B. Negative`, `## C. Edge` (zarurat ho to aur: `## D. Security (negative)`). Script inhi alfaaz se ginti karta hai: heading mein "Negative" ya "Edge" na ho to case Positive gina jata hai.
 5. **Summary table:** kitne cases, kitne automated.
 
 ### Test case table ke columns (kabhi na badlein)
@@ -39,13 +39,13 @@ Har file in sections ke saath, isi order mein:
 | ID | Type | Title | Priority | Preconditions | Steps | Expected result |
 | --- | --- | --- | --- | --- | --- | --- |
 
-**Type** (right after ID): Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission, Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config. Same ID keeps the same type. Smoke, Regression, Negative, Retest and Exploratory are run labels, not types: Smoke = High priority, Negative = group heading (`## C. Negative`).
+**Type** (right after ID): Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission, Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config. Same ID keeps the same type. Smoke, Regression, Negative, Retest and Exploratory are run labels, not types: Smoke = High priority, Positive, Negative, Edge = group headings.
 
 - **ID:** upar wala rule.
 - **Title:** ek chhota sentence. "User can ..." ya "System shows ..." jaisa.
 - **Priority:** `High` (core feature, fail ho to app unusable), `Medium`, `Low` (cosmetic).
 - **Preconditions:** test se pehle kya hona chahiye (e.g. "User is logged out"). Kuch nahi to `None`.
-- **Steps:** numbered, chhote, action wale: `1. Open the login page. 2. Type the email. 3. Click Sign in.`
+- **Steps:** numbered, exact, har dafa ek jaise (neeche 3a). `1. Open "/login". 2. Type "user@example.com" in "Email". 3. Click "Sign in".`
 - **Expected result:** saaf aur check hone wala (e.g. "The workspace page opens.").
 
 ### Writing rules
@@ -55,11 +55,33 @@ Har file in sections ke saath, isi order mein:
 3. Exact UI text quotes mein likho: "Incorrect email or password".
 4. Numbers jo badalte rehte hain (counts, dates) hardcode mat karo; relation likho ("All = sum of statuses").
 5. Test cases read-only rakho jahan data live ho (create/delete nahi).
-6. Naya case add karo to ID naya do, purane ID kabhi reuse nahi.
+6. Naya case add karo to ID naya do, purane ID kabhi reuse nahi. Feature hat jaye to title `Obsolete (date): ...`; wo case phir na chalta hai na ginti mein aata hai.
 7. Expected result requirement ya design se aata hai, app dekh kar nahi. Requirement na ho to result Observed hai.
 8. Har case kisi requirement ya journey se juda ho: ID `docs/requirements.md` ki row mein likho, phir `npm run trace`.
-9. High risk condition: kam se kam ek negative ya boundary case. Technique plan ke section 4a mein likhi ho.
+9. High risk condition: positive, negative aur edge case (3b). Technique plan ke section 4a mein likhi ho.
 10. Case fail ho sakta ho: socho kaun sa bug pakrega. Jawab na ho to case ki zarurat nahi.
+
+### 3a. Exact aur repeatable steps (taake agla cycle script chalaye)
+| Rule | Ghalat | Sahi |
+| --- | --- | --- |
+| Shuru ki jagah aur data likho | "User is ready" | Preconditions: "Fresh start, home screen, no saved item" |
+| Ek step = ek action, screen par likha hua label quotes mein | "Go to settings and change the theme" | `1. Tap "Settings". 2. Tap the switch "Dark theme".` |
+| Asli data likho | "Enter a long name" | `Type a name of 51 letters "a"` |
+| Intezar shart se, waqt se nahi | "Wait a bit" | `Wait until "Saved" is shown (max 10 s)` |
+| Result dekha ja sake | "Works correctly" | `"Saved" is shown, and after a restart the switch is still on` |
+| Khatam par safai | - | `5. Delete the item "QA test 1".` |
+
+"etc", "some data", "properly", "as expected" jaisa lafz ho to `npm run cases:csv` NOTE deta hai. Do log alag tarah chala sakein to step exact nahi.
+
+### 3b. Positive, negative, edge: teeno likhne aur **chalane** hain
+| Kind | Sawal | Example |
+| --- | --- | --- |
+| Positive | Sahi data aur sahi tarteeb se kaam hota hai? | Password of 12 letters opens the workspace |
+| Negative | Ghalat data, ghalat tarteeb, bina ijazat, bina internet: saaf message, koi nuqsan nahi? | Wrong password shows "Incorrect email or password" |
+| Edge | Limit par, limit ke bahar, khali, bohat zyada, do dafa, beech mein ruk kar? | Password of 7, 8, 64 and 65 letters |
+
+High risk requirement: teeno lazmi (`npm run trace` warna ERROR). Medium: positive aur negative. Koi kism mumkin hi na ho to requirement ki row mein wajah:
+`TC_X_01, 02 (no edge: one fixed button)`.
 
 ## 4. Naya sub-module add karne ka checklist
 - [ ] `docs/test-cases/<module>-<submodule>.md` is format mein likhi

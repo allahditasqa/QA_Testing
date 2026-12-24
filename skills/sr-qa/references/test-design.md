@@ -13,8 +13,8 @@ Score each feature or condition with the product owner's facts, or mark the scor
 
 | Likelihood x impact | Risk = case priority | Test depth |
 |---|---|---|
-| 6, 9 | **High** | Two techniques or more, positive + negative + boundary, all roles and states, automate; full run: one exploratory session |
-| 3, 4 | **Medium** | One technique, main positive and negative, limits |
+| 6, 9 | **High** | Two techniques or more, positive + negative + edge, all roles and states, automate |
+| 3, 4 | **Medium** | One technique, main positive and negative, limits as edge |
 | 1, 2 | **Low** | One check or a checklist; may be skipped if the report says so |
 
 Run order: High risk first. Something that would stop all other tests (login, start, install) goes before everything.
@@ -23,7 +23,7 @@ Run order: High risk first. Something that would stop all other tests (login, st
 | The feature has | Technique | Minimum coverage |
 |---|---|---|
 | An input with groups of values that behave the same | **Equivalence partitioning** | One value of every valid **and** invalid group; only one invalid value per case |
-| A limit: length, amount, date, count, size | **Boundary value analysis** | 2-value: the limit and its neighbour outside. High risk, 3-value: before, on, after |
+| A limit: length, amount, date, count, size | **Boundary value analysis** | 2-value: each limit and its neighbour outside. High risk, 3-value: each of these with both neighbours |
 | Several conditions that decide together (coupon, fee, permission) | **Decision table** | Every possible rule (column) once |
 | States or a lifecycle (order, subscription, login, player) | **State transition** | Every valid move, and every forbidden move that could cost something |
 | Many settings to combine (browser x language x plan) | **Pairwise** (combinatorial) | Every pair of values once, plus combinations known to fail |
@@ -38,7 +38,7 @@ Combine them: a scenario gives the path, partitions and limits give its data, a 
 
 ## 3. Short examples
 **Partitions and boundaries.** Password 8 to 64 characters. Groups: too short, valid, too long, empty, not allowed characters.
-2-value boundaries: 7, 8, 64, 65. 3-value: 7, 8, 9, 63, 64, 65. A test with 20 characters alone would miss `<` written instead of `<=`.
+2-value boundaries: 7, 8, 64, 65. 3-value: 6, 7, 8, 9, 63, 64, 65, 66. A test with 20 characters alone would miss `<` written instead of `<=`.
 
 **Decision table.** Coupon, minimum cart value:
 | | Rule 1 | Rule 2 | Rule 3 |
@@ -63,6 +63,25 @@ More than 4 settings: use a tool (for example PICT) instead of doing it by hand.
 **Use case.** Buy as a guest. Main: add, address, pay, confirmation. Alternatives: coupon, other delivery, log in on the way.
 Exceptions: card declined, item sold out while paying, network lost after Pay.
 
+## 3a. Positive, negative, edge and every corner
+High risk features get all three kinds, Medium at least positive and negative, Low one check, **written and run**. When in doubt write all three. Case groups are named "Positive", "Negative" and "Edge"; the traceability script counts them and
+fails when a High risk requirement misses one.
+
+Then go through the corners once per feature. Each corner is a case, or one line in the plan why it does not apply:
+| Corner | Ask |
+|---|---|
+| Data | Valid, invalid, empty, limit, too long, special characters, duplicate |
+| Order and time | Wrong order, double tap, back in the middle, expired, other time zone |
+| State | First use, returning, logged out, expired plan, nothing there, very many |
+| Rights | Each role, no permission, permission taken away later |
+| Interruption | Background, call, rotation, app killed, reload, second tab |
+| Network | Offline, slow, lost while saving |
+| Environment | Small and large screen, oldest and newest version, theme, language, large font |
+| After the action | Saved after a restart, right on the other screens, no duplicate, undo or delete works |
+| Around it | Ads, purchase, analytics, notification that the feature touches |
+
+"All corners" means every row was decided, not every combination was run: exhaustive testing is impossible, so risk sets the depth (section 1).
+
 ## 4. Error guessing list (use on every form and flow)
 Empty, only spaces, spaces around, very long, 0, negative, decimals, leading zero, emoji, accents, right to left text, `<script>`, quotes, copy and
 paste, autofill, 29 February, end of month, midnight, other time zone, wrong clock, double tap, back, refresh, two tabs, session expired,
@@ -73,7 +92,9 @@ network lost at the worst moment, permission taken away, storage full, first ite
 - Exact data and an **expected result that can be checked**, taken from the test basis. "Works correctly" is not a result.
 - Independent: sets its own state, does not need another case to run first.
 - Linked to a requirement, a journey or a risk. No link = why does it exist?
-- For every High condition at least one negative or boundary case. A set of only happy paths is not finished.
+- For every High condition a positive, a negative and an edge case. A set of only happy paths is not finished.
+- **Exact and repeatable:** start state, labels in quotes, real data, one action per step, a result that can be read on the screen. The next cycle is run
+  by a script from these steps (`rerun.md`). It must also work when it is started again after being cut in the middle.
 - It can fail: think of the bug it would catch. No answer = delete it.
 
 ## 6. Test data

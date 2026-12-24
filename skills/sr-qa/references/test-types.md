@@ -14,7 +14,7 @@ Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Con
 | Smoke | Few critical cases: is this build testable? | Web: priority High (`npm run test:smoke`). Android: Maestro tag `smoke` |
 | Regression | Did old features survive the change? | All cases that are not opt-in (`npm run test:regression`), chosen from the change list |
 | Sanity | Narrow check after a small change: does the changed part make sense, is a deeper test worth it? | Run note with the build |
-| Negative | Wrong input, wrong order, no permission | Group heading of the case table (`## C. Negative`) |
+| Positive, Negative, Edge | Right use; wrong input, order or rights; limits and interruptions | Group headings of the case table (`## B. Negative`) |
 | Retest (confirmation) | Is a reported bug really fixed? | Status and note in the defect log |
 | Exploratory | Learning and testing at the same time, without written cases | Session note (below) |
 | End to end | One journey across all screens and systems | Scenario in the plan (critical journeys) |
@@ -33,7 +33,7 @@ are not Types either.
 | Small fix or text change | Sanity on the change, then smoke |
 | Bug fix | Retest, then regression of the neighbours |
 | Feature merged | Its cases, regression by impact (`workflow.md`) |
-| Release candidate, SDK or framework update, migration | Full regression, one exploratory session |
+| Release candidate, SDK or framework update, migration | Full regression; exploratory session by the rule of `rerun.md` (last table) |
 
 A regression suite wears out: remove obsolete cases, vary the data, add a case for each fixed High bug, and keep it small enough to be run.
 

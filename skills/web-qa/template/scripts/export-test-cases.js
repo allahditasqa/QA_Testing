@@ -16,6 +16,8 @@ const HEADER = ['ID', 'Type', 'Module', 'Sub-module', 'Group', 'Title', 'Priorit
 const MASTER_HEADER = [...HEADER, 'Regression', 'Last Updated'];
 const quote = (v) => `"${String(v).replace(/"/g, '""')}"`;
 const clean = (v) => v.trim().replace(/`/g, '');
+// Feature hata di gayi: title "Obsolete (24-12-2026): ...". Case doc mein rehta hai, par na chalta hai na ginti mein aata hai.
+const isObsolete = (title) => /^\W*obsolete\b/i.test(String(title || ''));
 const byId = (a, b) => a[0].localeCompare(b[0], undefined, { numeric: true });
 
 function today() {
@@ -23,6 +25,9 @@ function today() {
   const two = (n) => String(n).padStart(2, '0');
   return `${two(d.getDate())}-${two(d.getMonth() + 1)}-${d.getFullYear()}`;
 }
+
+// Rows that start with a case ID but could not be read (wrong number of columns, bad ID): never drop them silently
+const unread = new Set();
 
 // Har .md doc ko parh kar { base, module, sub, rows } deta hai
 function listDocs() {
@@ -40,13 +45,13 @@ function listDocs() {
       const h = line.match(/^##\s+(?:[A-Z]\.\s*)?(.*)$/);
       if (h) { group = h[1].trim(); continue; }
       const m = line.match(/^\|\s*(TC_[A-Z0-9_.]+)\s*\|(.*)\|\s*$/);
-      if (!m) continue;
+      if (!m) { if (/^\s*\|?\s*[*`]*TC[_-][\w.-]+[*`]*\s*\|/.test(line)) unread.add(`${file}: ${line.slice(0, 60)}`); continue; }
       const cells = m[2].split('|').map(clean);
-      if (cells.length !== 5 && cells.length !== 6) continue;
+      if (cells.length !== 5 && cells.length !== 6) { unread.add(`${file}: ${m[1]} has ${cells.length + 1} columns instead of 7 (no pipe sign inside a cell)`); continue; }
       // Type column ID ke foran baad (cells.length 6); purane 5-column docs ka type khali rehta hai
       const [type, title, priority, pre, steps, expected] = cells.length === 6 ? cells : ['', ...cells];
       rows.push([m[1], type, module, sub, group, title, priority, pre, steps, expected,
-        /\(Opt-in\)/i.test(title) ? 'Opt-in (skipped by default)' : 'Yes']);
+        isObsolete(title) ? 'No (obsolete)' : /\(Opt-in\)/i.test(title) ? 'Opt-in (skipped by default)' : 'Yes']);
     }
     if (rows.length) out.push({ base, module, sub, rows });
   }
@@ -99,7 +104,7 @@ function parseCsv(text) {
   return rows;
 }
 
-const regressionFlag = (auto) => (auto === 'Yes' ? 'Yes' : 'Optional (RUN_LOCKOUT_TESTS=1)');
+const regressionFlag = (auto) => (auto === 'Yes' ? 'Yes' : /^No\b/.test(auto) ? 'No' : 'Optional (RUN_LOCKOUT_TESTS=1)');
 const masterPath = (base) => path.join(DOCS, `${base}.csv`);
 
 function readMaster(base) {
@@ -170,10 +175,11 @@ function traceability() {
   };
   if (fs.existsSync(root)) walk(root);
   const docIds = new Set();
-  for (const d of listDocs()) for (const r of d.rows) docIds.add(r[0]);
+  const obsolete = new Set();
+  for (const d of listDocs()) for (const r of d.rows) { docIds.add(r[0]); if (isObsolete(r[5])) obsolete.add(r[0]); }
   const inSpec = (id) => exact.has(id) || prefixes.some((p) => id.startsWith(p));
   return {
-    missingInSpec: [...docIds].filter((id) => !inSpec(id)),
+    missingInSpec: [...docIds].filter((id) => !inSpec(id) && !obsolete.has(id)),
     undocumented: [...exact.keys()].filter((id) => !docIds.has(id)),
     duplicates: [...exact.entries()].filter(([, n]) => n > 1).map(([id]) => id),
   };
@@ -202,7 +208,66 @@ function expandIds(text) {
 // "Fixed (retest pending)", "Not fixed" and "Deferred" are still open: a fix counts after the retest.
 const isClosedDefect = (status) => /^\W*(closed|rejected|duplicate)\b/i.test(String(status || ''));
 
-module.exports = { expandIds, isClosedDefect, typeMap, buildRows, toCsv, exportMaster, checkMaster, traceability, parseCsv };
+// Group heading -> kind of check: "## B. Negative", "## C. Edge", "## D. Security (negative)". Everything else is positive.
+const kindOf = (group) => (/\bnegative\b/i.test(group) ? 'Negative' : /\b(edge|boundary|boundaries)\b/i.test(group) ? 'Edge' : 'Positive');
+
+// Results of an older build are not proof for the new one. Android keeps the build in run.json ("build_label");
+// without it (web, older projects) every run counts.
+function currentBuild() {
+  try { return JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'run.json'), 'utf8').replace(/^\uFEFF/, '')).build_label || ''; } catch { return ''; }
+}
+function runsOfBuild(history) {
+  const build = currentBuild();
+  return build ? history.filter((e) => e.build === build) : history;
+}
+
+// Steps that two people would do differently cannot be rerun or scripted
+const VAGUE = /\b(etc|somehow|properly|correctly|as expected|works? fine|appropriate(ly)?|and so on|if needed|some (text|value|data|item)s?|valid data|invalid data)\b/i;
+function vagueCases() {
+  const out = [];
+  for (const d of listDocs()) for (const r of d.rows) {
+    if (isObsolete(r[5])) continue;
+    const why = [];
+    if (!/^\s*1[.)]\s/.test(r[8])) why.push('steps are not numbered');
+    if (!r[9].trim()) why.push('no expected result');
+    const word = `${r[8]} ${r[9]}`.match(VAGUE);
+    if (word) why.push(`"${word[0]}" is not exact`);
+    if (why.length) out.push(`${r[0]}: ${why.join(', ')}`);
+  }
+  return out;
+}
+function printVague() {
+  const list = vagueCases();
+  for (const u of unread) console.log(`NOTE  row not read as a test case: ${u}`);
+  if (list.length) console.log(`NOTE  ${list.length} case(s) not exact enough to repeat (exact labels, exact data, one checkable result):\n  ${list.slice(0, 15).join('\n  ')}${list.length > 15 ? '\n  ...' : ''}`);
+}
+
+// What expandIds cannot read ("TC_A_02-09", "TC-A-1"): must be reported, not ignored
+function unreadIds(text) {
+  let prefix = false;
+  return String(text || '').replace(/`/g, '').split(/[,\s]+/).filter((tok) => {
+    if (!tok || tok === '-') return false;
+    if (/^TC_[A-Z0-9_]+_\d+(\.\d+)?$/.test(tok)) { prefix = true; return false; }
+    return !(prefix && /^\d+(\.\d+)?$/.test(tok));
+  });
+}
+
+// Defect log rows. A row with other than 9 columns (often a "|" inside a cell) could hide a Critical bug, so it is an error.
+const DEFECT_COLUMNS = ['id', 'type', 'title', 'severity', 'status', 'steps', 'expected', 'actual', 'evidence'];
+function parseDefects(text, name = '') {
+  const rows = [], bad = [];
+  for (const line of String(text || '').split(/\r?\n/)) {
+    if (!/^\s*\|?\s*[*`]*(DEF|OBS)[_-][^|]*\|/.test(line)) continue;
+    const c = line.trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
+    const id = c[0].replace(/[*`]/g, '');
+    if (c.length !== 9) bad.push(`${name}: ${id} has ${c.length} columns instead of 9 (no pipe sign inside a cell)`);
+    else if (!/^(DEF|OBS)_[A-Z0-9_]+$/.test(id)) bad.push(`${name}: ${id} is not a valid ID (DEF_<MODULE>_NN)`);
+    else rows.push(Object.fromEntries(DEFECT_COLUMNS.map((k, i) => [k, i ? c[i] : id])));
+  }
+  return { rows, bad };
+}
+
+module.exports = { unreadIds, parseDefects, kindOf, isObsolete, currentBuild, runsOfBuild, vagueCases, expandIds, isClosedDefect, typeMap, buildRows, toCsv, exportMaster, checkMaster, traceability, parseCsv };
 
 if (require.main === module) {
   if (process.argv.includes('--check')) {
@@ -214,11 +279,13 @@ if (require.main === module) {
     if (t.missingInSpec.length) { console.log(`ERROR in docs but no test in code: ${t.missingInSpec.join(', ')}`); bad = true; }
     if (t.duplicates.length) { console.log(`ERROR duplicate test IDs in code: ${t.duplicates.join(', ')}`); bad = true; }
     if (t.undocumented.length) console.log(`WARN  tests without a doc entry (${t.undocumented.length}): ${t.undocumented.join(', ')}`);
+    printVague();
     if (!bad) console.log('OK   every documented case has a test, no duplicate IDs.');
     process.exit(bad ? 1 : 0);
   } else {
     for (const s of exportMaster()) {
       console.log(`${s.file}: ${s.total} cases (new ${s.added}, changed ${s.changed}, removed ${s.removed})`);
     }
+    printVague();
   }
 }

@@ -37,19 +37,21 @@ APK path or package name, device (`adb devices`), and optionally: Figma link, ad
 Remote Config flags (Claude changes them in Firebase, or the user sets them manually), test account (in `.env`), release scope. A lane without its input is SKIPPED, never guessed.
 
 ## 2. Project (1 command)
-**Project already there?** Do not create or explore it from zero: follow `references/rerun.md` of the `sr-qa` skill.
+**Project already there?** This is a second cycle: follow `references/rerun.md` of the `sr-qa` skill. New build, `device.py run`, retest open bugs, update only
+additions and changes. No exploring, no cases from scratch.
 
 ```
 node "<skill>/scripts/init-android.js" <apk-or-package> ["<targetDir>"] --name="App Name"
 ```
-Creates `<App Name>/` with `docs/` (test-plans, test-cases, defects, final-report), `reports/` and the report scripts.
+Creates `<App Name>/` with `docs/` (test-plans, test-cases, defects, design, final-report), `device/` (steps), `reports/` and the scripts.
+Cases, device steps and design frames stay there for the next cycles.
 It needs the `web-qa` skill installed next to this one. Work inside that folder.
 
 Then fill `run.json` (all fields: `<skill>/assets/run.example.json`) and check device, app and inputs before you start:
 ```
 python scripts/preflight.py
 ```
-A FAIL stops the run: tell the user, do not work around it.
+A FAIL stops the run: tell the user, do not work around it. Then `python scripts/device.py build` saves the build under test.
 
 ## 3. Explore
 Loop, failure rules and commands for the device: `references/live-testing.md`.
@@ -91,25 +93,27 @@ How to test install / update, localization, analytics, exploratory sessions, ret
 negative are not types: `references/test-types.md` of the `sr-qa` skill.
 
 Choose cases by risk and technique (`references/test-design.md` of `sr-qa`): partitions and boundaries for inputs, state transitions for
-interrupts, login and purchase, pairwise for device x Android version x language, scenarios for the journeys. High risk: positive, negative and
-boundary. UI vs Figma, Remote Config and ads JSON: `references/lanes.md`. Developer hooks: `references/app-hooks.md`.
+interrupts, login and purchase, pairwise for device x Android version x language, scenarios for the journeys. Positive,
+negative and edge cases, written and run (group headings "Positive", "Negative", "Edge"; section 3a there). UI vs Figma, Remote Config and ads JSON: `references/lanes.md`. Developer hooks: `references/app-hooks.md`.
 Firebase (Remote Config, Crashlytics, Analytics) follows `references/firebase.md` of the `sr-qa` skill.
 Google Play policy is mandatory in every full run: `references/policy.md` (IDs TC_POL_ in `policy.md`, Type Policy).
 
 Table format (the header must keep this column order):
 `| ID | Type | Title | Priority | Preconditions | Steps | Expected |`
-About 15-25 cases per lane, High / Medium / Low. Then `node scripts/export-test-cases.js` (creates the CSVs)
+Exact, repeatable steps: labels in quotes, real data, one action per step, a result to read on the screen. About 15-25 cases per lane, High / Medium / Low. Then `node scripts/export-test-cases.js` (creates the CSVs)
 and `node scripts/traceability.js` (every in-scope requirement has a case; again after the run for the results).
 
-Automation after the first exploratory pass: Maestro flows in `maestro/` for smoke (tags, `continueOnFailure`),
-Appium + pytest in `appium/` for the full suite when the user wants it. Cite the TC IDs in each flow.
+**Device script (every run):** write each case that works live as steps in `device/<lane>.steps` (`references/live-testing.md`), check with
+`python scripts/device.py check`. The next cycle runs from it. Maestro (`maestro/`) or Appium + pytest (`appium/`) only when the user wants them or the
+screen has no readable texts. Cite the TC IDs in each flow.
 Only one run per phone at a time, and pick the device that has the app when several are connected.
 
 **Theme testing (every full run):** light, dark and system theme, by `references/theme.md` of the `sr-qa` skill.
 
 ## 6. Run and record
 Smoke first: install, start, critical journeys. Failed: stop and tell the user. Then High risk cases, then the rest.
-For each case: act, screenshot, check `adb logcat -d` for `FATAL EXCEPTION` and `ANR in`. Then record:
+Scripted cases: `python scripts/device.py run` (records the results itself; unplugged, offline or stopped: it goes on where it was, give the same command again).
+Hand work: after each case a line in `reports/progress.md`, last line `NEXT: ...` (`references/workflow.md` of `sr-qa`, "Interrupted?"). The others, for each case: act, screenshot, check `adb logcat -d` for `FATAL EXCEPTION` and `ANR in`. Then record:
 ```
 node scripts/record.js functional TC_FUNC_01=pass TC_FUNC_02=fail TC_FUNC_03=skip TC_FUNC_04=obs
 ```
