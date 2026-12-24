@@ -23,3 +23,15 @@
 | 2026-12-23 | Hygiene | Record original device settings at preflight (rotation too); verify after | In my-sqa Start of a run |
 | 2026-12-23 | Release | Test hooks (deep-link alias) in a release-signed build, backup flags, permissions without a screen | Note at release |
 | 2026-12-23 | Notifications | Alarms may vanish after reboot on vendor ROMs with auto-start limits; record and ask | Checklist |
+
+## From a release run (generic, 24 Dec 2026)
+| Date | Area | Learning | Action |
+| --- | --- | --- | --- |
+| 2026-12-24 | Claims | "Verified" was said for items re-checked on an older build only | Candidate register with a build per claim (`rerun.md`) |
+| 2026-12-24 | UI | An element was called missing after looking at the top of a scrolling screen | Scroll to the end first (`live-testing.md`) |
+| 2026-12-24 | Portal | Tickets moved before the verified list was approved had to be moved back | Verify, then approve the exact list, then move (`bug-portal.md`) |
+| 2026-12-24 | Tooling | Select and confirm chained in one step; stale dumps | Wait between steps, screenshots plus relative taps |
+| 2026-12-24 | Devices | Two phones dropped off adb during a request | List devices before a split and say so at once |
+| 2026-12-24 | Coverage | "Is offline / localization done?" had no single answer place | `coverage-matrix.md` |
+| 2026-12-24 | Planning | Offline and localization were cut first in every run | Protected minimum slices (`workflow.md`) |
+| 2026-12-24 | Bug classes | Flag changed with no action, text sent to an AI before consent, plan parts not adding to the total, change note not matching the app, time format after a language switch, log out with no confirmation, entry screen after cold start | Added to `interaction-checklist.md` |

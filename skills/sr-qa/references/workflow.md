@@ -15,7 +15,7 @@ holds only a link and the decisions. Never write the same content twice.
 | 4. Execution | Environment, data and accounts ready; **smoke passed** | High risk first; confirmation tests, regression; in a "Poori testing" run also one exploratory session in the riskiest area | Every planned case has a result and evidence; unrun cases listed with the reason | `04-results.md` |
 | 5. Validation | Results complete | Reproduce and sort each failure, triage (`defects-metrics.md`) | Every failure is sorted: app bug, test problem or environment problem. Only app bugs are reported | `05-validation.md` |
 | 6. Report | Defects confirmed | Completion report: journeys, results, defects with user impact, untested areas, residual risk | Recommended verdict given to the product owner | `06-report.md` |
-| 7. Retro | Verdict given | What was missed and why, root causes, data cleaned up, accounts and settings restored, cases kept for regression | Learnings and skill fixes recorded | `07-retro.md` |
+| 7. Retro | Verdict given | What was missed and why, root causes, data cleaned up, accounts and settings restored, cases kept for regression, coverage matrix and candidate register updated (`coverage-matrix.md`, `rerun.md`) | Learnings and skill fixes recorded | `07-retro.md` |
 
 ## Inputs and source of truth
 Ask for: requirements (functional, UI), Ads Plan (full ads test), Premium Plan (if the app sells premium),
@@ -83,3 +83,6 @@ assumptions. Prefer the numbers of earlier runs of the same project over a feeli
 - An area that is not tested is named in the report, for example "Ads: not tested".
 - Keep `known-bugs.md` and the approved regression cases and flows; reuse them on each build, chosen from the change list.
 - Every reported bug must reproduce (or say how often it does). A person signs off.
+- **Protected minimum slices.** Every plan keeps a small slice for offline and for localization that only the owner can drop, in chat: for offline, at least cold start, one main flow, and the return of the connection; for localization, at least three languages (one of them right-to-left when the app offers one) with date and time format. A dropped slice is written in the coverage matrix as "skipped by owner". When time is short, drop Low risk cases first, not these.
+- **Account state in every result.** Each result line says guest or signed in (and which role). Behaviour often differs (start screen, social features, log out).
+- **Retest claims.** Follow the candidate register in `rerun.md`: a claim names its build and evidence.

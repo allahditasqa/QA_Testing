@@ -108,3 +108,10 @@ adb shell am broadcast -a com.android.systemui.demo -e command exit
 - Clear logcat before a case; after it check `adb logcat -b crash -d` and `ANR in` lines for the app's package.
 - Save a screenshot for each case and a log for each failure.
 - If a screen dump fails (constant animation), use screenshots.
+
+## Rules added from the 24 Dec 2026 run (generic)
+- **Absent means checked to the end.** Before reporting an element missing, scroll the screen (and any list inside it) to the end and write that you did. A sticky button can hide the last items: scroll with a swipe that starts away from it.
+- **Scripted taps.** With a stale or lagging dump use screenshots and relative taps. After selecting an option, wait for the screen to settle before pressing the confirm button; never chain select and confirm in one step. In a wizard whose positions are not known, take a screenshot after each step. Button positions can change when a secondary link appears under them.
+- **Devices before work.** List the devices at the start and before any split of work between phones. If one is missing, say so in the first reply and give the changed plan (what runs where). Do not wait until the end to say it.
+- **Clock changes.** Moving the clock is allowed only with a restore step in the same plan. At the end verify auto time and auto time zone are on again and write the command output in the close-out.
+- **Deep links in a release build** save time; note them as a hygiene item, and check they do not skip a sign-in or consent step.

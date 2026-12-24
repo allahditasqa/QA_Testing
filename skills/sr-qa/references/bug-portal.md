@@ -57,3 +57,10 @@ The form has two steps: titles, then **Next** shows the fields. Nothing is creat
 4. After a yes, fill the form, check every field, press **Generate** once.
 5. Confirm the tickets appear, and write each ticket number in the defect log status (e.g. `Open (ticket #12)`).
 Never press Delete, Start timer or change other people's tickets.
+
+## Moving tickets to another status
+Verification and status changes are separate steps.
+1. Verify on the current build first; write the result per ticket ("verified on <build>, evidence <file>").
+2. Show two lists: "verified, to move" and "not verified, stays". Ask for a yes for the exact list.
+3. Move only that list, one by one. A ticket that was verified on an older build only stays where it is.
+4. After moving, read the board again and report the count per status. If a ticket was moved by mistake, say so at once and move it back.
