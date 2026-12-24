@@ -48,7 +48,7 @@ no ads in widgets, extensions or notifications. Details: `ios.md`.
 - Consent banner (CMP) blocks ad and tracking requests until consent; reject works.
 - Ad slots reserve space: no layout shift (CLS); ads load lazily below the fold and do not slow LCP / INP.
 - Desktop, tablet and phone sizes: no overflow, covered content or sticky ads that hide buttons.
-- Interstitials and popups follow Better Ads Standards; no auto playing sound; no forced redirects or popunders.
+- Interstitials and popups follow Better Ads Standards (web ads only, `policies.md` ADS-01); no auto playing sound; no forced redirects or popunders.
 - With an ad blocker or failed ad script the site still works.
 - SPA route changes do not duplicate slots or refresh ads too often.
 - Console and network: ad errors, mixed content, unexpected third party requests.

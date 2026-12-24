@@ -14,7 +14,7 @@ Skill folder: jahan ye `SKILL.md` hai. `template/` = ready framework, `scripts/i
 
 ## 0. Pehle ye (rules, kabhi skip nahi)
 1. **Authorization:** site user ki apni ho ya user ke paas testing ki permission ho. Agar site clearly kisi aur ki production site lagti hai (bank, social, e-commerce giant), pehle puchho ke permission hai. Bina permission ke sirf passive health checks (site-health) bhi mat chalao.
-2. **Read-only default:** live/production par kuch create/edit/delete/pay/send/subscribe nahi. Form submit sirf tab jab user ne test environment ka explicit OK diya ho, aur sirf test data ke saath.
+2. **Read-only default:** live/production par kuch create/edit/delete/pay/send/subscribe nahi. Form submit sirf tab jab user ne test environment ka explicit OK diya ho, aur sirf test data ke saath. **Agar site ka main kaam (upload, process, checkout, save) bina POST ke chal hi nahi sakta, to usay chupchap block mat karo:** user se test server par OK mango. OK na mile to wo journey sign-off aur final report mein "Not tested" ho aur test plan ke Manual list mein jaye. Aisi site "Signed off" nahi ho sakti.
 3. **Credentials:** sirf `.env` mein (gitignored). Chat, code, README, test titles, reports mein kabhi nahi. Real admin/production account mat maango: "test account do".
 4. **Load:** workers 2, koi stress/DoS/brute-force nahi. Galat login attempts max 3 (lockout ka khatra).
 5. **CAPTCHA / OTP / 2FA:** bypass nahi karna. Aisa page aaye to user se kaho ke test account ke liye isay band karwaye ya manual step kare, aur wo hissa "Not automated" likho.
@@ -55,6 +55,7 @@ Ye template copy karta hai, `.env` mein `BASE_URL` set karta hai, `npm install` 
 
 ## 4. Pehle generic health run (turant value)
 `npm run test:site-health` (8 cases: load, console errors, network errors, broken images, mobile/tablet overflow, broken links, basic accessibility). Natija user ko jaldi dikhao; ye har site par bina kisi custom code ke chalta hai.
+Phir `npm run test:a11y` (axe-core WCAG 2.2 AA, keyboard focus, 200% zoom; 3 cases) aur `npm run perf` (Lighthouse, har page 3 dafa, median, `docs/analysis/lighthouse.md`; production par sirf kam pages). Lighthouse sirf lab number hai: perf cases us se likho, "fast" mat likho.
 
 ## 5. Module-wise functional testing
 Site par ads hon to 5a zaroor chalao.

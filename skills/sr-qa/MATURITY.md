@@ -30,15 +30,15 @@ Rules
 | Test design techniques | Field | 2 | 5 | 2026-12-23 | Technique table with coverage rules and examples; next: a plan with risk scores and techniques in a real run |
 | Defect life, triage, root cause | Field | 2 | 4 | 2026-12-23 | Rules written; sign-off counts a fix as open until the retest (sample only); needs a run with fixes |
 | Usability | Field | 2 | 4 | 2026-12-23 | Heuristics and `TC_USE_` cases, not tried |
-| Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core was used in 2 of them but is not in the `web-qa` template: add it |
+| Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core is now in the `web-qa` template (`tests/accessibility`, tried on a good and a faulty local page, all 3 cases can fail); not yet used in a real run. A third run (2026-12-21) had only basic checks |
 | Security basics | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; map cases to SEC-01 categories |
-| Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; add a Lighthouse script |
+| Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; `scripts/lighthouse.js` added to the web template (median of runs, tried on a local page, 1 run); needs a real run |
 | Android functional | Field | 4 | 5 | 2026-12-23 | Run reports exist (Maestro and Appium), all from before the current `android-qa` skill; next: a run with it |
 | Ads | Field | 3 | 5 | 2026-12-23 | Ads tests and guide ready; needs a full run with an Ads Plan |
 | Subscriptions | Field | 2 | 4 | 2026-12-23 | Checklist only; needs a sandbox run |
 | Firebase and analytics | Field | 2 | 4 | 2026-12-23 | Procedure written; needs a run with baseline and restore |
 | Store policy | Policy | 2 | 5 | 2026-12-23 | Register with dates and sources; use it in one Android run |
-| Privacy, AI and accessibility law | Policy | 2 | 4 | 2026-12-23 | Rows are Secondary; confirm each on the official page |
+| Privacy, AI and accessibility law | Policy | 2 | 4 | 2026-12-23 | A11Y-01, A11Y-02 confirmed 2026-12-24; PRIV-01, PRIV-02 (page not reachable), PRIV-03, AI-01, HEALTH-01 (page not reachable) still Secondary |
 | API | Field | 3 | 4 | 2026-12-23 | Read-only suite in the web template, tried on a good and a broken local server; needs a real project |
 | CI/CD | Field | 2 | 4 | 2026-12-23 | Workflow in the template, no proof that it ever ran; needs a real pipeline run |
 | Load performance | Field | 2 | 3 | 2026-12-23 | k6 script with an approval gate; gate checked without k6, script never run in k6 yet |
@@ -50,7 +50,7 @@ Rules
 | Intake (checklist before testing) | Field | 2 | 5 | 2026-12-23 | Flow written, not tried with a user yet |
 | iOS | Field | 2 | 3 | 2026-12-23 | Checklist; blocked without a Mac or TestFlight |
 | AI / LLM features | Field | 3 | 4 | 2026-12-23 | AI cases were run on web and Android and found real bugs; no evaluation set or pass rate yet |
-| Utility tools | Domain | 4 | 5 | 2026-12-23 | 3 web projects in this domain |
+| Utility tools | Domain | 4 | 5 | 2026-12-24 | 3 web projects in this domain. A 2026-12-21 run signed off the main output as untested without asking for a test-server OK: rule added to `web-qa` and the domain row; needs a run that tests the main output |
 | E-commerce | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
 | Payments / fintech / banking | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
 | SaaS / B2B / CRM / ERP / HR | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
@@ -61,6 +61,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-24 | Regular review; read one web run of 2026-12-21; policy watcher on 10 Secondary rows | `policies.md` (SEC-02, A11Y-01, A11Y-02, ADS-01 Confirmed; PRIV-03, AI-01 reworded), web template: `tests/accessibility/a11y.spec.ts`, `docs/test-cases/accessibility.md` and `.csv`, `scripts/lighthouse.js`, `package.json`, `README.md`; `web-qa/SKILL.md` (core POST needs a test-server OK; a11y and perf step); `domains.md` (utility tools); `ads-apps.md` (Better Ads is web only); `MATURITY.md` | Open PCI DSS v4.0.1 and GDPR/ePrivacy pages for SEC-03 and PRIV-01; retry PRIV-02 and HEALTH-01; use the new a11y and Lighthouse files in a real run. Open gaps from the run: unfilled sign-off section 6, "Negative" used as defect Type, tracker docs not updated, no server-side upload checks in test ideas |
 | 2026-12-23 | User changed the branch flow: `development` added between `qa_testing` and `release` | `sr-qa`: `SKILL.md`; `README.md` | - |
 | 2026-12-23 | User asked for a review of all skills, agents and job descriptions against the QA process and test theory, with a product view. Gaps: techniques only named, no requirement review or traceability, no product brief, no roles, sign-off counted "Fixed (retest pending)" and "Not fixed" as closed. Not independently verified | New in `sr-qa`: `qa-foundations.md`, `test-design.md`, `product-quality.md`, `defects-metrics.md`, `team-roles.md`; changed: `SKILL.md`, `workflow.md`, `test-types.md`, `intake.md`, `focused-task.md`, `rerun.md`, `tools.md`, `policies.md` (STD rows), `bug-portal.md`; web template: new `traceability.js`, `product-brief.md`, `requirements.md`, changed `signoff.js`, `build-final-report.js`, `export-test-cases.js`, `package.json`, `CLAUDE.md`, `PLAN.md`, `README.md`, `QA_PROCESS.md`, `TEST_CASE_STANDARD.md`, `docs/templates/`; `web-qa`: `SKILL.md`, `test-ideas.md`; `android-qa`: `SKILL.md`, `checklists.md`, `init-android.js`; all files in `agents/`; `verify.js`, `README.md`, `GUIDELINES.md` | One full run (web or Android) from product brief to go / no-go; run `qa-skill-verifier` on this change |
 | 2026-12-23 | User asked for weak test types to be filled and for a checklist before testing | `sr-qa`: `intake.md`, `test-types.md`, `type-details.md`, `focused-task.md`, `workflow.md`, `tools.md`; web template: API suite, `load-test.mjs`, `signoff.js`; `SKILL.md` of all three skills, `README.md` | Try the checklist flow on one web and one Android app; run `load-test.mjs` in k6 on an own test server |
