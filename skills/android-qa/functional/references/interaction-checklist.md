@@ -56,3 +56,14 @@ mark the rest "not applicable" with a reason. Never limit yourself to bug types 
 
 ## Spec gaps
 - Elements in the design or doc that the app lacks, each listed separately; and the reverse (extra elements: note only).
+
+## Added from the 24 Dec 2026 run (generic)
+- **Changes without user action:** an icon, flag, label or count that differs between launches or tab switches. Relaunch and switch tabs several times and compare.
+- **Personal text sent to a service:** a consent notice must appear before anything is sent. Test Allow, Not now, and the setting switched off.
+- **Plans that split an amount or time:** the parts must add up to the total, or the screen must say why not.
+- **Release or change notes:** every stated behaviour is a test case (for example "opens Home after the tick").
+- **Time and date format after a language switch:** labels and times follow the language.
+- **Log out and Delete:** a confirmation, then a clear signed-out screen, not a toast on the same screen.
+- **Cold start while signed in:** must not show an entry screen again. Test guest and signed in separately.
+- **Day 1 and empty-data screens:** no trend or percentage figure with nothing to compare.
+- **Dates for one item must agree** in title, range and label.

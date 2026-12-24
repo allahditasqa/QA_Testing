@@ -66,7 +66,7 @@ start. The device script checks that first, and stops after 5 failures in a row;
 When every changed screen is decided: `python scripts/device.py run --only <cases> --accept` saves it as the new normal. Never `--accept` before looking.
 Never make a case pass by removing its check.
 
-**5. Finish.** `node scripts/export-test-cases.js`, `node scripts/traceability.js`, new dated report with a "Since last run" part: fixed, still open,
+**5. Finish.** Update the coverage matrix (`coverage-matrix.md`) and the candidate register above. `node scripts/export-test-cases.js`, `node scripts/traceability.js`, new dated report with a "Since last run" part: fixed, still open,
 reopened, new, cases added / changed / obsolete, not retested. Update `GUIDELINES.md` and `PLAN.md` (Android: the test plan in `docs/test-plans/`).
 
 ## When less or more is wanted
@@ -82,3 +82,9 @@ The report names what was therefore not tested.
 ## Speed, inside the same limits
 Hand work and script work may run at the same time, never on the same device or account. One run per phone (more phones = one run each), the
 configured Playwright workers on shared and live sites, no second suite against the same site at once.
+
+## Candidate register: every claim has a build
+Keep `candidates.md` in the app folder: id, first seen build, last checked build, state (candidate / confirmed / fixed / not reproduced / owner ruled), evidence file.
+- A state from an earlier build is shown as "carried over", never as verified or fixed. "Verified" in a message or report names the build and the evidence file.
+- After each new build, re-check every open candidate on that build before saying anything about it. Say how many were re-checked and how many were not.
+- "Not reproduced" is not "fixed": say which conditions were tried. Owner rulings (not a bug, ignore) are written once and not asked again.

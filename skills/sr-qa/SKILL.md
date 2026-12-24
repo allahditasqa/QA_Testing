@@ -59,6 +59,7 @@ first-time questions.
 - `references/domains.md`: find the app's business domain, use its rules, worst bugs and questions. No pack: write one.
 - `references/policies.md`: store, security, privacy, accessibility and AI rules with dates. Row past `Recheck` or
   `Secondary`: open the official page before reporting a bug from it.
+- `references/coverage-matrix.md`: one answer place for "is X done?" (area, build, result, what was not run).
 - `references/intake.md`: the testing flow from a new URL / APK to the report, with the checklist.
 - `references/type-details.md`: ready cases (steps, expected, fail when) for subscription, analytics, localization, retest,
   install / update and API.
