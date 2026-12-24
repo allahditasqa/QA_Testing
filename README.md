@@ -1,4 +1,4 @@
-# QA_Testing
+# QA Testing Skills and Agents
 
 QA skills for Claude Code: test a web app (URL) or an Android app (APK) as a Senior QA engineer.
 
