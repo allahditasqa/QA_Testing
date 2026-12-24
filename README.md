@@ -30,6 +30,6 @@ git checkout main && git pull && node install.js
 You can also click **Watch** on GitHub to get notifications.
 
 ## Branches
-`qa_testing` -> `release` -> `main`. Run `node scripts/verify.js` before each push. Users install from `main`.
+`qa_testing` -> `development` -> `release` -> `main`. Run `node scripts/verify.js` before each push. Users install from `main`.
 
 Test only apps you own or have permission to test.
