@@ -28,13 +28,13 @@ Rules
 | Product view (brief, critical journeys, go / no-go) | Field | 2 | 5 | 2026-12-23 | Guide and templates written, not used in a run yet |
 | Requirement review and traceability | Field | 3 | 5 | 2026-12-24 | Script and sign-off gave wrong results in the independent check, fixed and tried again on samples; needs a run with real requirements |
 | Second cycle (scripted rerun, retest, only differences updated) | Field | 3 | 5 | 2026-12-24 | `device.py` tried against a simulated phone (two builds, crash, ad, other app, lock); needs a real phone and a real second build |
-| Interrupted runs go on where they stopped | Field | 3 | 5 | 2026-12-24 | Web: killed run and lost server tried with real Playwright on a local site. Android: unplugged, locked, offline and killed on a simulated phone only; needs a real one |
+| Interrupted runs go on where they stopped | Field | 3 | 5 | 2026-12-24 | Web: killed run continued on a real site. Android: lost connection and killed script continued on a real phone (small project, 5 cases); locked screen only on a simulated phone |
 | Test design techniques | Field | 2 | 5 | 2026-12-23 | Technique table with coverage rules and examples; next: a plan with risk scores and techniques in a real run |
 | Defect life, triage, root cause | Field | 2 | 4 | 2026-12-23 | Rules written; sign-off counts a fix as open until the retest (sample only); needs a run with fixes |
 | Usability | Field | 2 | 4 | 2026-12-23 | Heuristics and `TC_USE_` cases, not tried |
-| Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core is now in the `web-qa` template (`tests/accessibility`, tried on a good and a faulty local page, all 3 cases can fail); not yet used in a real run. A third run (2026-12-21) had only basic checks |
+| Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core is now in the `web-qa` template (`tests/accessibility`, tried on a good and a faulty local page, all 3 cases can fail) and on one page of a real site: the focus case gave a false alarm there, fixed. A third run (2026-12-21) had only basic checks |
 | Security basics | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; map cases to SEC-01 categories |
-| Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; `scripts/lighthouse.js` added to the web template (median of runs, tried on a local page, 1 run); needs a real run |
+| Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; `scripts/lighthouse.js` added to the web template (median of runs, tried on a real site, 1 page, 1 run); needs a full run |
 | Android functional | Field | 4 | 5 | 2026-12-23 | Run reports exist (Maestro and Appium), all from before the current `android-qa` skill; next: a run with it |
 | Ads | Field | 3 | 5 | 2026-12-23 | Ads tests and guide ready; needs a full run with an Ads Plan |
 | Subscriptions | Field | 2 | 4 | 2026-12-23 | Checklist only; needs a sandbox run |
@@ -63,6 +63,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-24 | First try on a real phone and a real site: on Windows a lost phone was not recognised (`adb.exe:` in the message), a run without the phone stopped instead of waiting; the focus case took icon buttons without text for one element | `device.py`, `a11y.spec.ts`, `README.md`, `web-qa` template `README.md` | Locked screen on a real phone; a full project |
 | 2026-12-24 | Check after a merge: updated web projects missed the accessibility and Lighthouse parts; a new project failed its own format check | `init-project.js` (`--update` adds them, keeps an own suite), `tests/api/api.spec.ts` (format only), `README.md` | Run the Lighthouse script in a real project |
 | 2026-12-24 | User: testing must go on where it stopped after a lost device, network or any other interruption | `device.py` (waits, saves each case, continues, `set`), `record.js`, `run-regression.js`, `offline-report.ts`, `init-project.js`, `workflow.md`, `rerun.md`, `test-design.md`, `live-testing.md`, `QA_PROCESS.md`, `GUIDELINES.md`, `README.md`, the three `SKILL.md` | Unplug a real phone during a run |
 | 2026-12-24 | Second independent check said BLOCK: in a simulation `device.py` tapped an ad over a button, read other apps, missed a native crash and could lose phone settings; old results counted in updated projects; indented defect rows were ignored | `device.py`, `export-test-cases.js`, `traceability.js`, `run-regression.js`, `build-final-report.js`, `init-android.js`, `init-project.js`, `rerun.md`, `test-design.md`, `test-types.md`, `live-testing.md`, `web-qa/SKILL.md`, `README.md` | First run on a real phone with a test-ads build |

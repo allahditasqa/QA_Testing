@@ -5,12 +5,12 @@ Live (first cycle):   python scripts/device.py ui              what is on the sc
                       python scripts/device.py tap "Text" -- see "Text" -- shot NAME   (same words as below, -- between steps)
 Build under test:     python scripts/device.py build          reads the installed build into run.json (a new build = a new cycle)
 Check without phone:  python scripts/device.py check          every case scripted? any step wrong? any case that cannot fail?
-Rerun:                python scripts/device.py run [lane ...] [--only TC_X_01,TC_X_02] [--bugs] [--accept]
+Rerun:                python scripts/device.py run [lane ...] [--only TC_X_01,TC_X_02] [--bugs] [--accept] [--fresh]
                       order: cases of open bugs, then High, Medium, Low. --bugs = only the cases of open bugs.
+                      --accept = the screens changed on purpose, save them as the new baseline.
 Interrupted?          Phone unplugged, network lost, screen locked: the script waits up to 10 minutes and goes on with the same case.
                       Script, computer or session stopped: give the same run command again, it goes on where it stopped
                       (every result is saved at once; blocked cases run again). --fresh = from the first case.
-                      --accept = the screens changed on purpose, save them as the new baseline.
 
 Steps are in device/<lane>.steps, one block per case. Each case starts with a closed and reopened app (first line "keep" = do not):
     TC_FUNC_01
@@ -74,6 +74,7 @@ class Lost(Blocked):
     """Phone or network is gone: wait for it, then run the same case again."""
 
 
+ADB_ERROR = re.compile(r"^(error|adb(\.exe)?): ", re.M)  # Windows writes "adb.exe: device not found"
 WAIT = int(os.environ.get("QA_WAIT", 600))  # seconds to wait for the phone, the network or an unlocked screen
 
 
@@ -213,24 +214,38 @@ def check():
 
 # ---------- phone ----------
 class Phone:
-    def __init__(self):
+    def __init__(self, wait=False):
         self.cfg = common.load_config(ROOT / "run.json")
         self.pkg = self.cfg.get("package") or ""
         if not re.fullmatch(r"[A-Za-z][\w]*(\.\w+)+", self.pkg):
             common.die('run.json has no valid "package"')
-        code, out, err = common.adb(["devices"])
-        if code:
-            common.die(err or out)
-        ready = [l.split("\t")[0] for l in out.splitlines() if l.endswith("\tdevice")]
-        self.serial = self.cfg.get("device_serial") or (ready[0] if len(ready) == 1 else "")
-        if self.serial not in ready:
-            common.die("%d phones connected, put the right one in run.json device_serial" % len(ready) if ready else "no phone connected")
+        wanted, end, told = self.cfg.get("device_serial") or "", time.time() + (WAIT if wait else 0), ""
+        while True:
+            code, out, err = common.adb(["devices"])
+            if code:
+                common.die(err or out)
+            seen = dict(l.split("\t")[:2] for l in out.splitlines() if "\t" in l)
+            ready = [k for k, state in seen.items() if state == "device"]
+            self.serial = wanted or (ready[0] if len(ready) == 1 else "")
+            if self.serial in ready:
+                break
+            if len(ready) > 1 and not wanted:
+                common.die("%d phones connected, put the right one in run.json device_serial" % len(ready))
+            problem = "the phone %sis %s" % ("of run.json device_serial " if wanted else "", seen.get(wanted) or "not connected")
+            if time.time() >= end:
+                common.die(problem)
+            if problem != told:
+                print("WAIT  %s. Waiting up to %d minutes" % (problem, WAIT // 60), flush=True)
+                told = problem
+            time.sleep(3)
+            if ":" in wanted:
+                common.adb(["connect", wanted])  # wireless
         self.ads, self.secrets = [], []
         self.restore()
 
     def sh(self, cmd, timeout=60):
         code, out, err = common.shell(cmd, serial=self.serial, timeout=timeout)
-        if code in (124, 127) or code and re.search(r"^(error|adb): ", err, re.M):
+        if code in (124, 127) or code and ADB_ERROR.search(err):
             raise Lost("the phone does not answer: " + err)
         return out
 
@@ -385,6 +400,11 @@ class Phone:
         if failed:
             raise (Lost if lost else Blocked)("NOT RESTORED on the phone: %s. Set it by hand, or connect the phone and run any command again" % ", ".join(failed))
 
+    def link(self):
+        """Changes with every new connection, empty without one: tells if the connection was cut, also when it is already back."""
+        m = re.search(r"^%s\s+device\b.*?transport_id:(\d+)" % re.escape(self.serial), common.adb(["devices", "-l"])[1], re.M)
+        return m.group(1) if m else ""
+
     def online(self):
         return "Active default network: none" not in self.sh("dumpsys connectivity")
 
@@ -438,7 +458,7 @@ class Phone:
     def png(self, file):
         self.guard()
         p = subprocess.run([common.adb_path(), "-s", self.serial, "exec-out", "screencap", "-p"], capture_output=True, timeout=30)
-        if p.returncode and re.search(rb"(error|adb): ", p.stderr or b""):
+        if p.returncode and ADB_ERROR.search((p.stderr or b"").decode("utf-8", "replace")):
             raise Lost("the phone does not answer")
         if not p.stdout.startswith(b"\x89PNG"):
             raise Blocked("no screenshot could be taken, so there is no proof")
@@ -600,7 +620,7 @@ def run(args):
     rank = {"High": 1, "Medium": 2, "Low": 3}
     todo.sort(key=lambda x: 0 if x[1] in bugs else rank.get(cases[x[1]][1], 3))
 
-    phone = Phone()
+    phone = Phone(wait=True)
     build, label = phone.installed(), phone.cfg.get("build_label") or ""
     if build not in label:
         common.die("the phone has build %s, run.json says '%s': run 'device.py build' to start the cycle of this build" % (build, label))
@@ -623,8 +643,7 @@ def run(args):
     else:
         folder, done = REPORTS / ("cycle_" + stamp()), {}
     print("\nBuild %s, %d cases\n" % (label, len(todo)), flush=True)
-    if phone.locked():
-        common.die("the phone is locked: unlock it and keep the screen on")
+    phone.wait_ready(False)
     network = data.get("network", False) or phone.soon_online(15)
     if not network:
         print("NOTE  the phone has no network: all cases run offline\n")
@@ -643,6 +662,7 @@ def run(args):
         part.replace(folder / "results.json")
 
     def run_case(lane, case):
+        link = phone.link()
         since, status, why, prints = phone.sh("date +%s").strip(), "pass", "", {}
         steps = lanes[lane][case]
         try:
@@ -665,6 +685,8 @@ def run(args):
             status, why = "fail", str(e)
         except Blocked as e:
             status, why = "skip", "blocked, " + str(e)
+        if status != "pass" and phone.link() != link:
+            raise Lost("the connection was cut")
         crash = phone.crashed(since)
         if crash:
             status, why = "fail", crash + (" (%s)" % why if why else "")

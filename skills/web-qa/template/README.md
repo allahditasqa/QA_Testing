@@ -24,10 +24,12 @@ npm test                    # sab tests, report reports/index.html mein
 | `npm run test:a11y` | axe-core, keyboard focus, 200% zoom |
 | `npm run perf` | Lighthouse (3 runs, median) -> `docs/analysis/lighthouse.md` |
 | `npm run module:new -- <module> [sub]` | Naya module scaffold |
-| `npm run test:smoke` / `test:regression` | Master CSV se High / sab cases |
+| `npm run test:smoke` / `test:regression` / `test:bugs` | Master CSV se High / sab / sirf open bugs ke cases. Ruk jaye to wahi command dobara (24 ghante ke andar): baqi cases se aage. Shuru se: `-- --fresh` |
+| `npm run test:ads` / `test:api` | Ads (10 cases) / API (8 cases, read-only) |
 | `npm run cases:csv` / `cases:check` | Master CSV update / traceability check |
 | `npm run trace` | Requirement -> cases -> result -> open bugs (`docs/requirements.md`) |
 | `npm run signoff -- <module>` | Sign-off report draft |
+| `npm run evidence` / `final-report` | Bugs ke screenshots / team ke liye HTML, Excel, CSV report (`docs/final-report/`) |
 | `npm run reports` | Reports history kholo |
 | `npm run check` | typecheck + lint + format + cases:check |
 

@@ -23,12 +23,16 @@ node install.js
 Open a **new** Claude Code session and type `/`. You should see `sr-qa`, `web-qa` and `android-qa`.
 The installer keeps a copy of older versions in `~/.claude/skills-backup`.
 
+This installs the released version (`main`). To try newer work before its release: `git checkout development` before `node install.js`.
+
 ## 2. Your first test
 1. Open Claude Code in the folder where your QA projects should live.
 2. Type `/sr-qa https://your-site.example` or `/sr-qa C:\builds\app.apk`.
 3. You get a checklist of test types. Answer with numbers (`1,2,5`), `recommended` or `poori testing` (everything).
 4. Say what must not be touched and what must never go wrong. Put a test account in the project's `.env` file, not in the chat.
 5. The tests run. You are asked before anything risky (uninstall, clearing data, live settings, creating tickets).
+   Live websites are only read. If the main job of the site needs a form, an upload or a payment, you are asked for a test server; without it
+   that journey is reported as "Not tested".
 6. Read the report in `<project>/docs/final-report/`. It recommends; the product owner decides about the release.
 
 ## 3. What to type
@@ -44,6 +48,7 @@ Any language works. Not sure which skill? Use `/sr-qa`, it chooses.
 | **New build of an app tested before** | `naya build aya hai, second cycle chalao` |
 | Go on after an interruption | `testing wahin se continue karo` |
 | Check fixed bugs | `open bugs retest karo` |
+| Accessibility or speed of a website | `accessibility check karo`, `site ki speed check karo` |
 | Compare with the design | `Figma se UI match karo` + link to the frame |
 | Ads, subscription, Remote Config | `ads test karo`, `subscription check karo`, `flag on/off check karo` |
 | Release decision | `release sign-off ki recommendation do` |
@@ -63,8 +68,39 @@ The first cycle costs time, the next ones should not: everything that was learne
 
 Results of an old Android build never count for the new one. Details: [rerun.md](skills/sr-qa/references/rerun.md).
 
-**Interrupted?** Phone unplugged, internet gone, computer or session closed: testing goes on where it stopped, not from the start. The scripts wait up to
-10 minutes by themselves. After that, or in a new session, type `testing wahin se continue karo`, or give the same command again.
+### Interrupted? It goes on where it stopped
+Phone unplugged, screen locked, internet or website gone, computer or session closed: finished cases stay finished. Only the case that was cut runs again.
+
+| What happened | What to do |
+|---|---|
+| Phone, internet or website is back within 10 minutes | Nothing, the run waits and goes on by itself |
+| The run stopped, or the computer or session was closed | Give the same command again, or type `testing wahin se continue karo` in a new session. Web: within 24 hours, later it starts again |
+| You want to start again from the first case | Android: add `--fresh`. Web: `npm run test:regression -- --fresh` |
+| A new build came in between | Android: `python scripts/device.py build`, old results do not count. Web cannot see a new version: use `--fresh` |
+
+Testing by hand keeps its place in `reports/progress.md` (last line `NEXT: ...`). On the web only `npm run test:regression`, `test:smoke` and
+`test:bugs` can continue; the short ready checks (`test:a11y`, `test:ads` and so on) and `npx playwright test` start again.
+
+### Commands in a project
+Claude runs these for you. You can run them too, in the project folder.
+
+| Web | Does |
+|---|---|
+| `npm run test:regression`, `test:smoke`, `test:bugs` | All cases, only High priority, only cases of open bugs |
+| `npm run test:site-health`, `test:ads`, `test:api` | Ready checks: broken pages and links, ads, API (read-only) |
+| `npm run test:a11y` | Accessibility: axe-core (WCAG 2.2 AA), keyboard focus, 200% zoom |
+| `npm run perf` | Speed with Lighthouse, result in `docs/analysis/lighthouse.md`. Lab numbers, not real users |
+| `npm run trace`, `npm run signoff -- <module>` | Requirements without a case or result; sign-off draft of a module |
+| `npm run final-report`, `npm run reports` | Report for the team; history of all runs |
+
+| Android | Does |
+|---|---|
+| `python scripts/preflight.py` | Checks phone, app and settings before the start |
+| `python scripts/device.py build` | Saves the installed build as the build under test |
+| `python scripts/device.py check` | Checks the written steps, no phone needed |
+| `python scripts/device.py run` | Runs all cases: open bugs first, then High, Medium, Low. `--bugs`: only open bugs. `--only TC_FUNC_01`: only these |
+| `python scripts/device.py run --accept` | Screens changed on purpose: saves them as the new normal |
+| `node scripts/traceability.js`, `node scripts/build-final-report.js` | Requirements without a case or result; report for the team |
 
 ## 5. Where things are in a project
 | Folder | What is inside |
@@ -74,9 +110,11 @@ Results of an old Android build never count for the new one. Details: [rerun.md]
 | `docs/test-cases/` | Cases (`.md` is edited, `.csv` is generated) |
 | `docs/defects/` | Bugs with severity, status and proof |
 | `docs/design/` | Saved design frames |
+| `docs/analysis/` (web) | Site map, notes, Lighthouse result |
+| `docs/signoff/` (web) | Sign-off per module |
 | `device/` (Android), `tests/` and `pages/` (web) | The automated steps |
 | `docs/final-report/` | Report for the team: HTML, Excel, CSV |
-| `reports/` | Raw results of every run, with date and time |
+| `reports/` | Raw results of every run, with date and time; the place where an interrupted run goes on |
 
 ## 6. Team roles
 Skills **test products**. Agents **improve the skills**. People **decide**.
@@ -84,7 +122,7 @@ Skills **test products**. Agents **improve the skills**. People **decide**.
 | Skill | Role | Does | Does not | Start it with |
 |---|---|---|---|---|
 | `sr-qa` | QA lead | Scope, requirement review, risks, strategy, bug triage, report, recommendation; chooses the right skill | Platform automation, the release decision | `/sr-qa` |
-| `web-qa` | Web SDET | Explores the site, designs cases, Playwright tests, API, ads and health checks, bugs with proof | Mobile apps, load on shared servers | `/web-qa <URL>` |
+| `web-qa` | Web SDET | Explores the site, designs cases, Playwright tests; API, ads, accessibility, speed and health checks; bugs with proof | Mobile apps, load on shared servers | `/web-qa <URL>` |
 | `android-qa` | Android QA engineer | Tests on a real phone: functions, UI, permissions, ads, sandbox purchases, performance, Play policy | Live ad clicks, real purchases | `/android-qa <APK or package>` |
 
 | Agent | Role | Does | Does not |
@@ -128,6 +166,9 @@ More: [workflow](skills/sr-qa/references/workflow.md), [test techniques](skills/
 | `adb` shows no device, or "unauthorized" | USB debugging on, accept the question on the phone, `adb devices` |
 | Black screenshots, "phone is locked" | Unlock the phone and keep the screen on |
 | "WAIT the phone is not connected" | Plug it in (or unlock it, or bring the network back): the run goes on by itself |
+| "WAIT site or internet not reachable" | Bring the network or VPN back: the run goes on by itself |
+| "STOP ..." | Fix what the line names, then give the same command again |
+| "lighthouse is not installed" | `npm install` in the project folder |
 | Two phones are connected | Put the serial from `adb devices` in `run.json`, `device_serial` |
 | "the phone has build ..., run.json says ..." | A new build is installed: `python scripts/device.py build` |
 | Website answers 403 or 429 | Wait 10 minutes, crawl slower (`npm run crawl -- --delay 8000`) or ask the owner to allow your IP |
@@ -142,6 +183,8 @@ git checkout main
 git pull
 node install.js
 ```
+
+Projects you already have keep their old scripts: update each one once (table above, "An older project misses a script").
 
 ## 11. Change the skills (maintainers)
 Branches: `qa_testing` -> `development` -> `release` -> `main`. Work starts on `qa_testing`, no branch is skipped, users install from `main`.

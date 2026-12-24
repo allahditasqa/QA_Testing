@@ -47,8 +47,8 @@ test.describe('Accessibility', () => {
   }) => {
     const issues = await eachPage(page, async () => {
       const found: string[] = [];
-      const seen = new Set<string>();
-      let last = '';
+      const seen = new Set<number>();
+      let last = -1;
       let same = 0; // lagatar Tab par ek hi element = focus trap
       for (let i = 0; i < 25; i++) {
         await page.keyboard.press('Tab');
@@ -58,17 +58,24 @@ test.describe('Accessibility', () => {
           const s = getComputedStyle(el);
           const outline = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0;
           const shadow = s.boxShadow !== 'none';
-          const key = `${el.tagName}|${el.id}|${(el.textContent || '').trim().slice(0, 30)}|${el.getAttribute('href') || ''}`;
+          // Element khud pehchana jata hai, text se nahi: kai icon buttons ka text khali hota hai
+          const w = window as unknown as { qaFocus?: Element[] };
+          const known = (w.qaFocus ??= []);
+          if (!known.includes(el)) known.push(el);
+          const name =
+            (el.textContent || '').trim() || el.getAttribute('aria-label') || el.getAttribute('name') || el.id;
           return {
-            key,
+            key: known.indexOf(el),
             visible: outline || shadow,
-            label: `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 30)}"`,
+            // In ke andar kai Tab stops hote hain aur activeElement wahi rehta hai: ye trap nahi
+            inner: el.matches('iframe, video, audio, input[type^="date"], input[type="time"]') || !!el.shadowRoot,
+            label: `${el.tagName.toLowerCase()} "${name.slice(0, 30)}"`,
           };
         });
         if (!info) continue;
         same = info.key === last ? same + 1 : 0;
         last = info.key;
-        if (same === 3) found.push(`focus is stuck on ${info.label}`);
+        if (same === 3 && !info.inner) found.push(`focus is stuck on ${info.label}`);
         if (!info.visible && !seen.has(info.key)) found.push(`no visible focus style on ${info.label}`);
         seen.add(info.key);
       }
