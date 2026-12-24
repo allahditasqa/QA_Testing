@@ -187,9 +187,17 @@ node install.js
 Projects you already have keep their old scripts: update each one once (table above, "An older project misses a script").
 
 ## 11. Change the skills (maintainers)
-Branches: `qa_testing` -> `development` -> `release` -> `main`. Work starts on `qa_testing`, no branch is skipped, users install from `main`.
+Flow: `development` -> `release` -> `main`. No branch is skipped, users install from `main`.
+
+| Branch | Who writes and merges | Code comes from |
+|---|---|---|
+| Own branch (`allahditta`, `haris_yousaf`, ...) | Its owner | Own work |
+| `development` | All collaborators | Own branches, or directly |
+| `release` | Admin only | `development` |
+| `main` | Admin only | `release` |
+
 1. Edit in this repository, not in `~/.claude`.
 2. `node scripts/verify.js` must say OK before each push (syntax, private data, job descriptions).
 3. Let `qa-skill-verifier` check the change before it goes to `release`.
 
-No write access? Open a pull request to `qa_testing`. Scores and history of the skills: [MATURITY.md](skills/sr-qa/MATURITY.md).
+No write access? Open a pull request to `development`. Scores and history of the skills: [MATURITY.md](skills/sr-qa/MATURITY.md).

@@ -148,10 +148,11 @@ journeys. Formulas and traps: `references/defects-metrics.md`. Counts with every
    run and improves them. Without the agent: `node "<this skill folder>/scripts/skill-audit.js"`.
 
 ## Publishing flow (only after a yes)
-`qa_testing` -> `development` -> `release` -> `main`. One step at a time, no branch is skipped, also for a small fix.
-1. Commit on `qa_testing`, run `node scripts/verify.js`, push `qa_testing`.
-2. If verify passes: merge `qa_testing` into `development`, run verify again, push `development`. New work is tried here.
-3. If it works there: merge `development` into `release`, run verify again, push `release`. Only fixes from here on, and they start on `qa_testing` too.
-4. If there is no issue: ask the user again, then merge `release` into `main` and push `main`. Users install from `main`.
-5. Any failure: stop, explain, do not move to the next branch. No force push, no direct commit on `development`, `release` or `main`.
-At the end switch back to `qa_testing`. Users without write access: offer a pull request to `qa_testing` instead.
+`development` -> `release` -> `main`. One step at a time, no branch is skipped, also for a small fix. All collaborators write and merge in
+`development`; only the admin writes in `release` and `main`.
+1. Commit on your own branch (the admin uses `allahditta`), run `node scripts/verify.js`, push it.
+2. If verify passes: merge it into `development`, run verify again, push `development`. New work is tried here.
+3. Admin only, if it works there: merge `development` into `release`, run verify again, push `release`. Only fixes from here on, and they go through `development` too.
+4. Admin only, if there is no issue: ask the user again, then merge `release` into `main` and push `main`. Users install from `main`.
+5. Any failure: stop, explain, do not move to the next branch. No force push, no direct commit on `release` or `main`.
+At the end switch back to your own branch. Users without write access: offer a pull request to `development` instead.
