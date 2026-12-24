@@ -23,21 +23,43 @@ node install.js
 Open a **new** Claude Code session and type `/`. You should see `sr-qa`, `web-qa` and `android-qa`.
 The installer keeps a copy of older versions in `~/.claude/skills-backup`.
 
-This installs the stable version. There are two versions:
+This installs the **stable** version of all skills and agents. There is also a beta:
 
 | Version | Branch | For whom |
 |---|---|---|
 | **Stable** | `main` | Everyone, daily work |
 | **Beta** | `release` | Those who want new features early and report problems. It can still have bugs |
 
-To install the beta, in the `QA_Testing` folder:
+`development` is work in progress, not a version to install.
+
+### Install the beta (skills and agents)
+**First time on this computer:**
+```
+git clone -b release https://github.com/allahditasqa/QA_Testing
+cd QA_Testing
+node install.js
+```
+**You already have the `QA_Testing` folder:** run this in it:
 ```
 git fetch
 git checkout release
 git pull
 node install.js
 ```
-Back to stable: the same with `git checkout main`. `development` is work in progress, not a version to install.
+- The last line must say `Version: BETA (branch release)`. Then open a **new** Claude Code session.
+- You get the beta of the skills (`sr-qa`, `web-qa`, `android-qa`) and of the agents (`qa-skill-coach`, `qa-evidence-reviewer`, `qa-policy-watcher`,
+  `qa-skill-verifier`). It replaces the stable version: only one of them is installed at a time.
+- `sr-qa` tells you when a new beta is out.
+- Found a problem? Open an [issue](https://github.com/allahditasqa/QA_Testing/issues) with "Beta" in the title: what you typed, what happened, what
+  you expected. The repository is public: no app names, links, passwords or screenshots of a real project.
+
+**Back to stable**, in the same folder:
+```
+git checkout main
+git pull
+node install.js
+```
+Files that exist only in the beta stay in `~/.claude`; the installer does not delete anything.
 
 ## 2. Your first test
 1. Open Claude Code in the folder where your QA projects should live.
