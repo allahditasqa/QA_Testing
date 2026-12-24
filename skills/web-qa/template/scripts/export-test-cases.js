@@ -165,12 +165,15 @@ function traceability() {
       const f = path.join(dir, e.name);
       if (e.isDirectory()) { if (e.name !== 'setup') walk(f); continue; }
       if (!e.name.endsWith('.spec.ts')) continue;
-      for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
-        const m = line.match(/^\s*test(?:\.\w+)?\(\s*[`'"](TC_[A-Z0-9]+_\d+(?:\.\d+|\.\$\{[^}]*\})?)/);
-        if (!m) continue;
+      // Poori file par regex: Prettier lambe title ko agli line par le jata hai (test(\n  'TC_...'). Comment mein band test nahi gina jata
+      const text = fs.readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+      for (const m of text.matchAll(/\btest(?:\.\w+)?\(\s*[`'"](TC_[A-Z0-9]+_\d+(?:\.\d+|\.\$\{[^}]*\})?)/g)) {
         if (m[1].includes('${')) prefixes.push(m[1].split('${')[0]);
         else exact.set(m[1], (exact.get(m[1]) || 0) + 1);
       }
+      // Loop se banne wale tests, test(`${id} - ...`): IDs list mein quotes ke andar likhi hoti hain
+      if (/\btest(?:\.\w+)?\(\s*(?:`\$\{|title\b)/.test(text))
+        for (const m of text.matchAll(/['"`](TC_[A-Z0-9]+_\d+)['"`]/g)) if (!exact.has(m[1])) exact.set(m[1], 1);
     }
   };
   if (fs.existsSync(root)) walk(root);

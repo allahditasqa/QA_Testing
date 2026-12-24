@@ -63,6 +63,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-24 | Update of 5 older web projects: `cases:check` called tests in a list or with the title on the next line missing; two projects had a better check of their own | `export-test-cases.js` | `--update` should name scripts that were changed in the project before it replaces them |
 | 2026-12-24 | First try on a real phone and a real site: on Windows a lost phone was not recognised (`adb.exe:` in the message), a run without the phone stopped instead of waiting; the focus case took icon buttons without text for one element | `device.py`, `a11y.spec.ts`, `README.md`, `web-qa` template `README.md` | Locked screen on a real phone; a full project |
 | 2026-12-24 | Check after a merge: updated web projects missed the accessibility and Lighthouse parts; a new project failed its own format check | `init-project.js` (`--update` adds them, keeps an own suite), `tests/api/api.spec.ts` (format only), `README.md` | Run the Lighthouse script in a real project |
 | 2026-12-24 | User: testing must go on where it stopped after a lost device, network or any other interruption | `device.py` (waits, saves each case, continues, `set`), `record.js`, `run-regression.js`, `offline-report.ts`, `init-project.js`, `workflow.md`, `rerun.md`, `test-design.md`, `live-testing.md`, `QA_PROCESS.md`, `GUIDELINES.md`, `README.md`, the three `SKILL.md` | Unplug a real phone during a run |
