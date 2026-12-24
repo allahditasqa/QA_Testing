@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy to ads-profile.json in the project and edit. log_patterns are regexes per logcat line; these match the stock Google Mobile Ads SDK.",
+  "package": "com.example.app",
+  "full_screen_activity_hints": ["AdActivity"],
+  "home_markers": ["Home", "Settings"],
+  "screens": [
+    {"name": "Home", "scroll": true},
+    {"name": "Example inner screen", "scroll": true}
+  ],
+  "expected_requests": {},
+  "log_patterns": {
+    "tag_filter": "Ads|GoogleMobileAds|AdMob",
+    "key": "(ca-app-pub-\\d+/\\d+)",
+    "request": "(?i)(Requesting ad|ad request|loading .*ad)",
+    "loaded": "(?i)(Ad finished loading|ad loaded|onAdLoaded)",
+    "failed": "(?i)(Failed to load ad|No fill|onAdFailedToLoad|Ad request cancelled)",
+    "impression": "(?i)(impression)"
+  }
+}

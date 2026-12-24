@@ -1,0 +1,15 @@
+{
+  "_comment": "Example for an app with its own ad wrapper. Replace the tag and messages with what your app logs.",
+  "package": "com.example.app",
+  "full_screen_activity_hints": ["AdActivity"],
+  "home_markers": ["Home"],
+  "screens": [{"name": "Home", "scroll": true}],
+  "log_patterns": {
+    "tag_filter": "MyAds_",
+    "key": "(ca-app-pub-\\d+/\\d+)",
+    "request": "(banner loading|native requesting|full screen requesting)",
+    "loaded": "(banner loaded|native loaded|full screen loaded)",
+    "failed": "(?i)(ad failed|failed to load|No fill)",
+    "impression": "(?i)(impression)"
+  }
+}

@@ -46,6 +46,8 @@ first-time questions.
 - APK, package name or Android project -> follow the `android-qa` skill.
 - iOS -> `references/ios.md` plus the mobile checklist below. Other platforms -> the mobile checklist.
 - App or site that shows ads -> `references/ads-apps.md` is mandatory.
+- App or site that takes images or prompts -> `image-inputs/` of the route (`web-qa` or `android-qa`) is mandatory, NSFW included: **complete** depth for a new or changed feature, **short** for an existing unchanged one, decided from the app and the plan or requirements.
+- Security or pen testing asked -> `pentest/` of the route, only with written authorization.
 - Read `LEARNINGS.md` (next to this file) before planning and apply it.
 
 ## Knowledge (read what fits the app, before the test plan)
@@ -63,12 +65,13 @@ first-time questions.
 - `references/test-types.md`: the one list of Types, run labels (smoke, regression, negative, retest, exploratory) and how to do
   API, load, unit, install / update, localization, analytics, exploratory and retest.
 - `references/tools.md`: which field needs which tool, traps, and Sr SDET judgement.
+- `references/run-rules.md`: earlier bug list, owner review before the developer report, conflicting documents, missing inputs, several devices, mid-run requests.
 
 ## Skills this playbook covers (sr-qa is the master)
 | Skill | Knowledge |
 |---|---|
-| `web-qa` | SKILL.md, references/test-ideas.md, template/ (framework, final report) |
-| `android-qa` | SKILL.md, references/ (live-testing, checklists, ads, lanes, app-hooks, policy), assets/, scripts/ |
+| `web-qa` | SKILL.md, references/test-ideas.md, template/ (framework, final report); specialists: `image-inputs/`, `pentest/` |
+| `android-qa` | SKILL.md, references/ (live-testing, checklists, ads, lanes, app-hooks, policy), assets/, scripts/; specialists: `functional/`, `ui/`, `ads/`, `image-inputs/`, `pentest/` |
 
 Read the matching skill's files before testing. Every new QA skill is merged here: add a row, move rules that
 apply to all platforms into this file, and record its learnings in `LEARNINGS.md`. One learnings file for all skills.

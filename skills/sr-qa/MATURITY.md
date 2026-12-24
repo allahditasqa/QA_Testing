@@ -35,6 +35,9 @@ Rules
 | Accessibility | Field | 4 | 5 | 2026-12-23 | Own suite in 2 web projects, basic checks in a third. axe-core is now in the `web-qa` template (`tests/accessibility`, tried on a good and a faulty local page, all 3 cases can fail) and on one page of a real site: the focus case gave a false alarm there, fixed. A third run (2026-12-21) had only basic checks |
 | Security basics | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; map cases to SEC-01 categories |
 | Web performance | Field | 4 | 5 | 2026-12-23 | Cases in 2 web projects; `scripts/lighthouse.js` added to the web template (median of runs, tried on a real site, 1 page, 1 run); needs a full run |
+| Pentest (web, API, Android) | Field | 3 | 5 | 2026-12-24 | `web-qa/pentest` and `android-qa/pentest`, merged from the lab; used in one lab run on a web app, evidence kept in the lab, not here; needs a run on each route in this repo |
+| Image inputs (short and complete depth) | Field | 3 | 5 | 2026-12-24 | `image-inputs` in both routes with a fixture generator; depth chosen from the app and the plan; needs a run with an old and a new feature |
+| UX and logic pass (interaction checklist) | Field | 3 | 5 | 2026-12-24 | `android-qa/functional/references/interaction-checklist.md`; found bugs in a lab release run that flow checks missed; needs a run in this repo |
 | Android functional | Field | 4 | 5 | 2026-12-23 | Run reports exist (Maestro and Appium), all from before the current `android-qa` skill; next: a run with it |
 | Ads | Field | 3 | 5 | 2026-12-23 | Ads tests and guide ready; needs a full run with an Ads Plan |
 | Subscriptions | Field | 2 | 4 | 2026-12-23 | Checklist only; needs a sandbox run |
@@ -63,6 +66,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-24 | Merged specialists from the lab: `functional`, `ui`, `ads`, `image-inputs`, `pentest` (Android) and `image-inputs`, `pentest` (web); `run-rules.md`; generic learnings | `android-qa`, `web-qa`, `sr-qa/references/run-rules.md`, `LEARNINGS.md`, `team-roles.md` | A real run per new specialist |
 | 2026-12-24 | User declared `release` the beta version of the skills | `install.js` (saves the version), `check-update.js` (beta users get updates from `release`), `README.md`, `sr-qa`: `SKILL.md` | - |
 | 2026-12-24 | User changed the branch flow: `qa_testing` renamed to `allahditta` (own branch of the admin), all collaborators write in `development`, only the admin in `release` and `main` | `README.md`, `sr-qa`: `SKILL.md`; `qa-skill-coach.md` | - |
 | 2026-12-24 | Update of 5 older web projects: `cases:check` called tests in a list or with the title on the next line missing; two projects had a better check of their own | `export-test-cases.js` | `--update` should name scripts that were changed in the project before it replaces them |

@@ -76,3 +76,35 @@ adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 120
 adb shell am broadcast -a com.android.systemui.demo -e command exit
 ```
 `pm clear <pkg>` gives a fresh install state but deletes the app's data: ask first.
+
+## Tooling lessons (from real runs; also used by `functional/SKILL.md`)
+- Maestro for smoke flows, Appium for longer paths, adb when neither can read the screen.
+- Start the app with `am start -n <pkg>/<MainActivity>`, not `monkey`: debug builds often have a second launcher
+  (for example LeakCanary). `force-stop` before each cold start, and after any date or state change, so old
+  screens do not persist.
+- Toasts vanish fast: tap by coordinates and screenshot at once (a UI dump takes 1-2 s). On animated screens wait
+  for the expected text before tapping; taps during an animation can be lost.
+- Never tap blind coordinates on result screens (for example a task-done screen with Share): dump or screenshot
+  first. A blind tap once opened a share chooser and a mail draft (nothing sent).
+- Wheel and time pickers move unpredictably with swipes: read the value, nudge, read again, in a loop.
+- `functional/scripts/drive.py` (tap by text or coordinates, type, swipe, screenshot, dump) and `functional/scripts/setdate.py` (change
+  the device date through the Settings UI) are reusable. The date-grid coordinates in `setdate.py` are specific to
+  one device and month: re-derive them per device. Restore auto time and time zone at the end and verify.
+- A note such as "no confirm on this screen" must be re-checked on the other entry point before it goes into a
+  report.
+- One run per device; always pass the serial. With several phones, run multi-user features on all of them at once.
+- Tab bars and bottom navigation: tap by relative position (fraction of width/height), not by text (text taps can hit
+  wrong nodes). They mirror in RTL languages.
+- Before tapping the first control after a cold start, poll for it (splash may still run); a loop that taps too early
+  loses days or steps.
+- Screen dumps can be stale on animated screens and lag one step on some vendor builds (OPPO Android 9): use screenshots.
+- Scroll every screen to the bottom and capture it; do not report an element missing before that.
+- `adb logcat -b crash -d`: read the process and stack. `com.android.uiautomator` entries are tool crashes, not app crashes.
+- Notifications and alarms: read `dumpsys alarm` and `dumpsys notification`; inexact alarms have long windows, so waiting is
+  not a test. After a reboot (only on a device without a secure lock) check the alarms again; vendor auto-start limits
+  (OPPO, Xiaomi) can block boot receivers: record, do not call it a bug without asking.
+- Debug deep links (an `OpenScreen`-style alias) speed navigation; list test hooks found in a release-signed build as a hygiene note.
+- Record original values of every setting you change (rotation, density, font scale, airplane, language) before changing them.
+- Clear logcat before a case; after it check `adb logcat -b crash -d` and `ANR in` lines for the app's package.
+- Save a screenshot for each case and a log for each failure.
+- If a screen dump fails (constant animation), use screenshots.

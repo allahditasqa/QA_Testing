@@ -1,5 +1,7 @@
 # Ads testing
 
+This file: quick checks and the proof table, used in every lane run. The full procedure against an Ads Plan (placement matrix, suites S1-S10, log analysis, report) is `ads/SKILL.md`; pushing an ads JSON is the "Ads JSON" lane in `references/lanes.md` (`scripts/ads_push.py`). Android-wide ad rules for any app: `references/ads-apps.md` of `sr-qa`.
+
 First confirm the build uses **test ad units** or the device is a registered test device. If neither is true,
 load and look only; never tap an ad.
 
