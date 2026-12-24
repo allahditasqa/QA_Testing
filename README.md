@@ -23,7 +23,21 @@ node install.js
 Open a **new** Claude Code session and type `/`. You should see `sr-qa`, `web-qa` and `android-qa`.
 The installer keeps a copy of older versions in `~/.claude/skills-backup`.
 
-This installs the released version (`main`). To try newer work before its release: `git checkout development` before `node install.js`.
+This installs the stable version. There are two versions:
+
+| Version | Branch | For whom |
+|---|---|---|
+| **Stable** | `main` | Everyone, daily work |
+| **Beta** | `release` | Those who want new features early and report problems. It can still have bugs |
+
+To install the beta, in the `QA_Testing` folder:
+```
+git fetch
+git checkout release
+git pull
+node install.js
+```
+Back to stable: the same with `git checkout main`. `development` is work in progress, not a version to install.
 
 ## 2. Your first test
 1. Open Claude Code in the folder where your QA projects should live.
@@ -177,7 +191,8 @@ More: [workflow](skills/sr-qa/references/workflow.md), [test techniques](skills/
 | "NOT RESTORED on the phone" | Set Wi-Fi, mobile data or rotation by hand, or connect the phone and run any `device.py` command |
 
 ## 10. Update
-`sr-qa` tells you when a new version exists. Then, in the `QA_Testing` folder:
+`sr-qa` tells you when a new version exists: beta users hear about new betas, all others about new stable versions. Then, in the `QA_Testing` folder
+(beta: `git checkout release` in the first line):
 ```
 git checkout main
 git pull
@@ -187,14 +202,14 @@ node install.js
 Projects you already have keep their old scripts: update each one once (table above, "An older project misses a script").
 
 ## 11. Change the skills (maintainers)
-Flow: `development` -> `release` -> `main`. No branch is skipped, users install from `main`.
+Flow: `development` -> `release` -> `main`. No branch is skipped. `release` is the beta version, `main` the stable one.
 
 | Branch | Who writes and merges | Code comes from |
 |---|---|---|
 | Own branch (`allahditta`, `haris_yousaf`, ...) | Its owner | Own work |
 | `development` | All collaborators | Own branches, or directly |
-| `release` | Admin only | `development` |
-| `main` | Admin only | `release` |
+| `release` (beta) | Admin only | `development` |
+| `main` (stable) | Admin only | `release` |
 
 1. Edit in this repository, not in `~/.claude`.
 2. `node scripts/verify.js` must say OK before each push (syntax, private data, job descriptions).

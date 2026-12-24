@@ -26,7 +26,7 @@ skills and agents, who decides what, and handovers: `references/team-roles.md`.
 
 ## Step 0: update check (every time, first)
 Run `node "<this skill folder>/scripts/check-update.js"`. If it reports an update, tell the user what changed and ask
-before updating (`git pull` in the repo folder, then `node install.js`). If it prints nothing, say nothing.
+before updating with the command it prints. "(BETA)" = the user has the beta version (branch `release`): say so. If it prints nothing, say nothing.
 
 ## Scope first: ask, full or focused
 A new app or site without a stated scope: **show the checklist and ask what to test** (`references/intake.md`), then test only the
@@ -152,7 +152,7 @@ journeys. Formulas and traps: `references/defects-metrics.md`. Counts with every
 `development`; only the admin writes in `release` and `main`.
 1. Commit on your own branch (the admin uses `allahditta`), run `node scripts/verify.js`, push it.
 2. If verify passes: merge it into `development`, run verify again, push `development`. New work is tried here.
-3. Admin only, if it works there: merge `development` into `release`, run verify again, push `release`. Only fixes from here on, and they go through `development` too.
+3. Admin only, if it works there: merge `development` into `release`, run verify again, push `release`. This is the beta version of the skills. Only fixes from here on, and they go through `development` too.
 4. Admin only, if there is no issue: ask the user again, then merge `release` into `main` and push `main`. Users install from `main`.
 5. Any failure: stop, explain, do not move to the next branch. No force push, no direct commit on `release` or `main`.
 At the end switch back to your own branch. Users without write access: offer a pull request to `development` instead.

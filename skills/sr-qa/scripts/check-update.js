@@ -12,11 +12,13 @@ try {
       stdio: ['ignore', 'pipe', 'ignore'],
       env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
     }).trim();
-  git('fetch', '-q', 'origin', 'main');
-  const log = git('log', '--oneline', `${info.commit}..origin/main`);
+  const beta = info.channel === 'beta';
+  const branch = beta ? 'release' : 'main';
+  git('fetch', '-q', 'origin', branch);
+  const log = git('log', '--oneline', `${info.commit}..origin/${branch}`);
   if (log) {
-    console.log(`UPDATE AVAILABLE for the QA skills:\n${log}`);
-    console.log(`To update: git -C "${info.path}" checkout main && git -C "${info.path}" pull && node "${path.join(info.path, 'install.js')}"`);
+    console.log(`UPDATE AVAILABLE for the QA skills${beta ? ' (BETA)' : ''}:\n${log}`);
+    console.log(`To update: git -C "${info.path}" checkout ${branch} && git -C "${info.path}" pull && node "${path.join(info.path, 'install.js')}"`);
   }
 } catch {
   // offline or not installed from the repo: stay quiet

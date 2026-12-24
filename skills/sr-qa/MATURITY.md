@@ -63,6 +63,7 @@ Rules
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-24 | User declared `release` the beta version of the skills | `install.js` (saves the version), `check-update.js` (beta users get updates from `release`), `README.md`, `sr-qa`: `SKILL.md` | - |
 | 2026-12-24 | User changed the branch flow: `qa_testing` renamed to `allahditta` (own branch of the admin), all collaborators write in `development`, only the admin in `release` and `main` | `README.md`, `sr-qa`: `SKILL.md`; `qa-skill-coach.md` | - |
 | 2026-12-24 | Update of 5 older web projects: `cases:check` called tests in a list or with the title on the next line missing; two projects had a better check of their own | `export-test-cases.js` | `--update` should name scripts that were changed in the project before it replaces them |
 | 2026-12-24 | First try on a real phone and a real site: on Windows a lost phone was not recognised (`adb.exe:` in the message), a run without the phone stopped instead of waiting; the focus case took icon buttons without text for one element | `device.py`, `a11y.spec.ts`, `README.md`, `web-qa` template `README.md` | Locked screen on a real phone; a full project |
