@@ -26,6 +26,14 @@ Steps are in device/<lane>.steps, one block per case. Each case starts with a cl
 Also: long, scrollto "Text", swipe up|down|left|right, back, clear (empties the focused field), wait S (max 10), background S, offline,
 online, rotate landscape|portrait, restart. "#" at the start of a line = comment.
 
+Drawn screens without texts (games): save a piece of the screen once, then use it as a target. Places are percent of the screen: left,top,right,bottom.
+    python scripts/device.py picture play_button 35,80,65,90        saves device/pictures/play_button.png
+    see pic:play_button 60         waits until that piece of the screen looks like the picture; also: gone pic:NAME
+    tap pic:play_button            taps it, only when it is there; also: long
+    tap at:50,88                   taps a place without looking: only right after a "see pic:"
+    drag 20,60 80,60 400           from, to, milliseconds
+These taps cannot see a banner ad, so they need "ads_in_build": "test" or "none" in run.json. "game": true there = shot saves no texts.
+
 It stops a case when another app, the notification shade or a full screen ad is in front, and does not tap where it recognises an ad (ids and
 classes that name one: an ad view without such a name cannot be recognised, so use test ads). It never clears app data and puts back network
 and rotation. Results go to reports/cycle_<date_time>/ and, by record.js, into the final report.
@@ -44,6 +52,8 @@ import common
 
 ROOT = Path(__file__).resolve().parent.parent
 STEPS, SCREENS, REPORTS = ROOT / "device", ROOT / "device" / "screens", ROOT / "reports"
+PICTURES = STEPS / "pictures"
+PLACE = r"(?:100|\d{1,2}(?:\.\d+)?),(?:100|\d{1,2}(?:\.\d+)?)"  # percent of the screen: 50,88
 SAVED = REPORTS / "device-settings-to-restore.json"
 PERMISSION = ("com.google.android.permissioncontroller", "com.android.permissioncontroller", "com.android.packageinstaller")
 AD_SCREEN = re.compile(r"AdActivity|applovin|ironsource|unity3d\.(ads|services)|vungle|bytedance|mbridge|inmobi|facebook\.ads|chartboost", re.I)
@@ -57,7 +67,7 @@ COMMANDS = {
     "keep": (0, None), "restart": (0, None), "tap": (1, r"#\d+"), "long": (1, r"#\d+"), "type": (1, None), "clear": (0, None),
     "see": (1, r"\d+"), "gone": (1, r"\d+"), "is": (1, r"(on|off|enabled|disabled|selected)( #\d+)?"), "set": (1, r"(on|off)( #\d+)?"), "scrollto": (1, None),
     "swipe": (1, None), "back": (0, None), "wait": (1, None), "background": (1, None), "offline": (0, None), "online": (0, None),
-    "rotate": (1, None), "shot": (1, None), "closed": (0, None),
+    "rotate": (1, None), "shot": (1, None), "closed": (0, None), "drag": (1, PLACE + r"( \d{1,4})?"),
 }
 CHECKS = ("see", "gone", "is", "closed")
 
@@ -76,6 +86,17 @@ class Lost(Blocked):
 
 ADB_ERROR = re.compile(r"^(error|adb(\.exe)?): ", re.M)  # Windows writes "adb.exe: device not found"
 WAIT = int(os.environ.get("QA_WAIT", 600))  # seconds to wait for the phone, the network or an unlocked screen
+
+
+SAME = 12  # percent of a picture that may differ: light effects and small animations
+
+
+def pillow():
+    try:
+        from PIL import Image
+    except ImportError:
+        common.die("pictures need pillow: python -m pip install pillow")
+    return Image
 
 
 def is_ad(name):
@@ -117,6 +138,12 @@ def parse_step(line):
         return (cmd, target, rest), None
     if cmd == "type" and (not target.startswith('"') or not target.isascii() or "%s" in target):
         return None, 'text in quotes, ASCII only, without %s (other letters: run this case by hand)'
+    if cmd == "drag":
+        return ((cmd, target, rest), None) if rest and re.fullmatch(PLACE, target) else (None, "two places expected, for example: drag 20,60 80,60 400")
+    if cmd in ("tap", "long") and target.startswith("at:") or cmd in ("tap", "long", "see", "gone") and target.startswith("pic:"):
+        if not re.fullmatch(r"at:%s|pic:[\w-]+" % PLACE, target):
+            return None, "at:left,top in percent of the screen, or pic:name"
+        return ((cmd, target, rest), None) if not (rest and rest.startswith("#")) else (None, "a place or picture has no #number")
     if cmd in ("tap", "long", "see", "gone", "is", "set", "scrollto") and target in ('""', '~""', "id:"):
         return None, "empty target"
     if cmd in ("tap", "long", "see", "gone", "is", "set", "scrollto") and not re.match(r'~?"|id:', target):
@@ -149,6 +176,8 @@ def load_steps():
                 problems.append('%s:%d "%s": %s' % (f.name, no, line, error))
             else:
                 cases[current].append((no, step))
+                if (step[1] or "").startswith("pic:") and not all((PICTURES / (step[1][4:] + end)).exists() for end in (".png", ".json")):
+                    problems.append("%s:%d no saved picture %s: device.py picture %s left,top,right,bottom" % (f.name, no, step[1][4:], step[1][4:]))
         for case, steps in cases.items():
             if not any(s[0] in CHECKS for _, s in steps):
                 problems.append("%s: %s checks nothing (see, gone, is), so it can never fail" % (f.name, case))
@@ -358,6 +387,60 @@ class Phone:
         self.sh("input swipe %d %d %d %d %d" % (x, y, x, y, ms) if ms else "input tap %d %d" % (x, y))
         time.sleep(0.8)
 
+    # drawn screens (games): pictures and places instead of texts
+    def screen(self):
+        file = REPORTS / "live" / "screen.png"
+        self.png(file)
+        return pillow().open(file).convert("RGB")
+
+    def save_picture(self, name, box):
+        image = self.screen()
+        piece = image.crop([round(v * image.size[i % 2] / 100) for i, v in enumerate(box)])
+        if min(piece.size) < 16 or max(high - low for low, high in piece.resize((32, 32)).getextrema()) < 40:
+            common.die("nothing to recognise in this piece (too small or one colour): choose a button or a title")
+        PICTURES.mkdir(parents=True, exist_ok=True)
+        piece.save(PICTURES / (name + ".png"))
+        (PICTURES / (name + ".json")).write_text(json.dumps({"box": box, "screen": image.size}))
+        print("saved %s, look at it: %s" % (name, (PICTURES / (name + ".png")).relative_to(ROOT)))
+
+    def differs(self, name):
+        """Percent of this piece of the screen that does not look like the saved picture, and the middle of the piece in pixels."""
+        saved = json.loads((PICTURES / (name + ".json")).read_text())
+        image, (w, h) = self.screen(), saved["screen"]
+        if abs(max(image.size) / min(image.size) - max(w, h) / min(w, h)) > 0.03:
+            raise Blocked("picture %s was saved on a phone with another screen shape: save the pictures again for this phone" % name)
+        left, top, right, bottom = [round(v * image.size[i % 2] / 100) for i, v in enumerate(saved["box"])]
+        if (image.size[0] > image.size[1]) != (w > h):
+            return 100, None  # still in the other rotation
+        size = (48, 48)
+        now, was = image.crop((left, top, right, bottom)).resize(size, 4), pillow().open(PICTURES / (name + ".png")).convert("RGB").resize(size, 4)  # 4 = average of the area
+        a, b = now.tobytes(), was.tobytes()
+        other = sum(max(abs(a[i + c] - b[i + c]) for c in range(3)) > 40 for i in range(0, len(a), 3))
+        return round(100 * other / (size[0] * size[1])), ((left + right) // 2, (top + bottom) // 2)
+
+    def picture(self, name, there=True, seconds=8):
+        end = time.time() + seconds
+        while True:
+            percent, middle = self.differs(name)
+            if (percent <= SAME) == there:
+                return middle
+            if time.time() >= end:
+                raise Fail("picture %s is not on the screen (%d%% of it differs)" % (name, percent) if there else "picture %s is still on the screen" % name)
+            time.sleep(0.5)
+
+    def spot(self, place):
+        w, h = self.screen().size
+        x, y = [float(v) for v in place.split(",")]
+        return min(w - 1, round(x * w / 100)), min(h - 1, round(y * h / 100))
+
+    def blind(self, a, b=None, ms=0):
+        """Touch without knowing what lies there: only in a build where a wrong touch cannot hit a live ad."""
+        if self.cfg.get("ads_in_build") not in ("test", "none"):
+            raise Blocked('taps on a place or picture need "ads_in_build": "test" or "none" in run.json: a live ad must never be tapped')
+        self.guard(touch=True)
+        self.sh("input swipe %d %d %d %d %d" % (*a, *(b or a), ms) if b or ms else "input tap %d %d" % a)
+        time.sleep(0.8)
+
     # settings that are changed are written down first, so that they come back even after a break
     def change(self, key, command):
         old = json.loads(SAVED.read_text()) if SAVED.exists() else {}
@@ -468,6 +551,14 @@ class Phone:
     def step(self, cmd, target=None, rest=None):
         if cmd == "restart":
             self.start()
+        elif cmd == "drag":
+            place, _, ms = rest.partition(" ")
+            self.blind(self.spot(target), self.spot(place), int(ms or 400))
+        elif cmd in ("tap", "long") and target.startswith(("at:", "pic:")):
+            spot = self.spot(target[3:]) if target.startswith("at:") else self.picture(target[4:])
+            self.blind(spot, ms=900 if cmd == "long" else 0)
+        elif cmd in ("see", "gone") and target.startswith("pic:"):
+            self.picture(target[4:], cmd == "see", int(rest or 8))
         elif cmd in ("tap", "long"):
             self.touch(self.find(target, int(rest[1:]) if rest else None), 900 if cmd == "long" else 0)
         elif cmd == "type":
@@ -575,7 +666,7 @@ class Phone:
     def fingerprint(self):
         """Texts and ids of the app on this screen. Digits become 0, so times and counters are not a change."""
         out = set()
-        for n in self.nodes():
+        for n in [] if self.cfg.get("game") else self.nodes():
             if n["package"] == self.pkg and not n["ad"]:
                 for v in (n["text"], n["desc"], "id:" + n["id"] if n["id"] else ""):
                     if v.strip() and not any(x in v for x in self.secrets):
@@ -809,6 +900,12 @@ def main():
     if args[0] == "start":
         phone.start()
         return 0
+    if args[0] == "picture":
+        box = [float(v) for v in args[2].split(",")] if len(args) == 3 and re.fullmatch(PLACE + "," + PLACE, args[2]) else []
+        if not box or not re.fullmatch(r"[\w-]+", args[1]) or box[0] >= box[2] or box[1] >= box[3]:
+            common.die("usage: device.py picture NAME left,top,right,bottom   (percent of the screen, for example 35,80,65,90)")
+        phone.save_picture(args[1], box)
+        return 0
     if args[0] == "ui":
         for n in phone.nodes():
             if n["text"] or n["desc"] or n["clickable"]:
@@ -826,7 +923,7 @@ def main():
             line = current[0]
             if len(current) > 1:
                 w = current[1]
-                quoted = line in ("tap", "long", "see", "gone", "is", "set", "scrollto", "type") and not w.startswith("env:" if line == "type" else "id:")
+                quoted = line in ("tap", "long", "see", "gone", "is", "set", "scrollto", "type") and not w.startswith("env:" if line == "type" else ("id:", "at:", "pic:"))
                 line += " " + (("~" if w.startswith("~") and line != "type" else "") + '"%s"' % (w if line == "type" else w.lstrip("~")).strip('"') if quoted else w)
             step, error = parse_step(" ".join([line] + current[2:]))
             if error or step[0] == "keep":

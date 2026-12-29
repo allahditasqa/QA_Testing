@@ -39,7 +39,7 @@ Har file in sections ke saath, isi order mein:
 | ID | Type | Title | Priority | Preconditions | Steps | Expected result |
 | --- | --- | --- | --- | --- | --- | --- |
 
-**Type** (right after ID): Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission, Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config. Same ID keeps the same type. Smoke, Regression, Negative, Retest and Exploratory are run labels, not types: Smoke = High priority, Positive, Negative, Edge = group headings.
+**Type** (right after ID): Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission, Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config; only for games Gameplay, Economy, Multiplayer, Audio. Same ID keeps the same type. Smoke, Regression, Negative, Retest and Exploratory are run labels, not types: Smoke = High priority, Positive, Negative, Edge = group headings.
 
 - **ID:** upar wala rule.
 - **Title:** ek chhota sentence. "User can ..." ya "System shows ..." jaisa.

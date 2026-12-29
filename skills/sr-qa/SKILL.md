@@ -1,9 +1,9 @@
 ---
 name: sr-qa
-description: Senior QA lead playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - requirement review, product risks, test strategy, test design techniques, entry/exit criteria, defect triage, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", "requirements review karo", "test cases design karo", or asks what more should be added to testing. Also for one specific task - a single screen, feature, module, requirement, ticket or bug retest ("sirf login test karo", "ye requirement check karo") - and then does only that. Master QA skill - knows every QA skill of the team and routes to web-qa (websites) or android-qa (Android apps).
+description: Senior QA lead playbook for web and mobile apps (give a web URL or an APK and it tests by these guidelines, then records learnings) - requirement review, product risks, test strategy, test design techniques, entry/exit criteria, defect triage, release sign-off and QA metrics. Use when the user asks to plan QA for an app or release, "test strategy banao", "mobile aur web testing plan", "QA process set karo", "release sign-off criteria", "requirements review karo", "test cases design karo", or asks what more should be added to testing. Also for one specific task - a single screen, feature, module, requirement, ticket or bug retest ("sirf login test karo", "ye requirement check karo") - and then does only that. Master QA skill - knows every QA skill of the team and routes to web-qa (websites), android-qa (Android apps) or game-qa (mobile games).
 ---
 
-# sr-qa: Senior QA playbook (web + mobile)
+# sr-qa: Senior QA playbook (web + mobile + games)
 
 Reply in the user's language style (Hinglish if they write Hinglish). Code, locators and test names in English.
 
@@ -44,6 +44,7 @@ first-time questions.
 ## Any web link or APK
 - Web URL -> follow the `web-qa` skill (crawl, plan, cases, Playwright + POM, report, sign-off).
 - APK, package name or Android project -> follow the `android-qa` skill.
+- **A game** (engine in the APK, `application-isGame`, category Games, or the user says so), Android or iOS -> follow the `game-qa` skill. It uses `android-qa` for the device work.
 - iOS -> `references/ios.md` plus the mobile checklist below. Other platforms -> the mobile checklist.
 - App or site that shows ads -> `references/ads-apps.md` is mandatory.
 - App or site that takes images or prompts -> `image-inputs/` of the route (`web-qa` or `android-qa`) is mandatory, NSFW included: **complete** depth for a new or changed feature, **short** for an existing unchanged one, decided from the app and the plan or requirements.
@@ -73,6 +74,7 @@ first-time questions.
 |---|---|
 | `web-qa` | SKILL.md, references/test-ideas.md, template/ (framework, final report); specialists: `image-inputs/`, `pentest/` |
 | `android-qa` | SKILL.md, references/ (live-testing, checklists, ads, lanes, app-hooks, policy), assets/, scripts/; specialists: `functional/`, `ui/`, `ads/`, `image-inputs/`, `pentest/` |
+| `game-qa` | SKILL.md, references/ (genres, checklists, economy, multiplayer, performance, automation, bugs), assets/ (game brief, playtest, economy tables), scripts/ (`game-info`, `game-perf`, `economy-check`, `init-game`) |
 
 Read the matching skill's files before testing. Every new QA skill is merged here: add a row, move rules that
 apply to all platforms into this file, and record its learnings in `LEARNINGS.md`. One learnings file for all skills.
@@ -97,7 +99,7 @@ Follow `references/workflow.md` (7 stages with saved files, source of truth, tes
 1. **Analysis:** ask only what is missing (URL or APK, platform, release scope, deadline). Fill the product brief, review the requirements.
 2. **Plan:** one page: scope, product risks with scores, types and levels, environments, data, entry/exit criteria.
 3. **Design:** technique by risk; checklists below show what can be covered; mark what stays manual. Requirement -> case link for all in scope.
-4. **Execution:** web -> `web-qa` skill (Playwright + POM); Android -> `android-qa` skill. Smoke first, then High risk, then regression.
+4. **Execution:** web -> `web-qa` skill (Playwright + POM); Android -> `android-qa` skill; game -> `game-qa` skill. Smoke first, then High risk, then regression.
 5. **Validation:** reproduce, sort, triage. Log defects (steps, expected, actual, user impact, evidence, severity).
 6. **Report:** journeys, results, untested areas, residual risk. Recommend Signed off / Conditional / Not signed off. The Product Owner approves.
 7. **Retro:** what was missed, at which stage, and the learning.

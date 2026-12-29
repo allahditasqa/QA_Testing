@@ -12,6 +12,7 @@ writing code, because versions change.
 | Usability | Main task as a new user, heuristics | Expert review | Sessions with real users, session recordings with consent | Guide (`product-quality.md`) |
 | Web UI | Critical flows, stable locators, isolated data, no fixed sleeps | Playwright + TypeScript + POM | Cypress, Selenium, WebdriverIO | In skill (`web-qa`) |
 | Android | Smoke flows, full suite, logcat, device matrix | Maestro (smoke), Appium (full) | Espresso, UI Automator, Compose test | In skill (`android-qa`) |
+| Games | Core loop, save, economy, odds, frame rate, heat; drawn screens without texts | Picture steps of `device.py`, `game-perf.js`, `economy-check.js` | AltTester, Poco with Airtest, Unity Test Framework, Unreal Automation, Android GPU Inspector | In skill (`game-qa`) |
 | iOS | Same as Android on simulator and device; needs a Mac | XCUITest or Maestro | Appium XCUITest driver | Guide (`ios.md`) |
 | API | Status, schema, auth, roles, negative, idempotency, paging, rate limit | Playwright `request` | Postman / Newman, REST Assured, Karate, pytest | In skill (`web-qa`, read-only) |
 | Contract | Consumer and provider agree before deploy | Pact | OpenAPI checks, Schemathesis | Guide |

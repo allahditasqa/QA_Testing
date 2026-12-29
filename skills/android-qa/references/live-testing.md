@@ -27,7 +27,7 @@ shot settings
   ads are, and run scripted cases on a build with test ads. `offline` needs a cable, not adb over Wi-Fi.
 - `python scripts/device.py check` shows wrong steps and the cases still done BY HAND: look and feel, sound, camera, purchases, other languages'
   keyboards, notifications. Those keep exact written steps. Aim: every High case that can be scripted is scripted.
-- Drawn screens without texts (games, some Flutter or Unity apps): the script cannot read them; use Maestro or Appium, or run by hand.
+- Drawn screens without texts (games, some Flutter or Unity apps): the script cannot read them. Use picture steps (`device.py picture`, `see pic:`, `tap pic:`; `references/automation.md` of `game-qa`), Maestro or Appium, or run by hand.
 
 ## Loop per screen
 1. **Read** the hierarchy (Maestro or Appium MCP, else `uiautomator dump`): ids, text, bounds.

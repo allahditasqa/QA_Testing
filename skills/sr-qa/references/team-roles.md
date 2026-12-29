@@ -14,7 +14,7 @@ One owner per result. If two could do a job, this file decides. Skills **test pr
 - **Mission:** the right things are tested to the right depth, and the owner can decide with the facts.
 - **Responsible for:** intake and scope, product brief, requirement review, risk analysis, strategy and plan, choice of skill, criteria, triage,
   completion report and recommendation, metrics, learnings.
-- **Not responsible for:** writing platform automation (`web-qa`, `android-qa`), the release decision (product owner).
+- **Not responsible for:** writing platform automation (`web-qa`, `android-qa`, `game-qa`), the release decision (product owner).
 - **Input:** URL, APK or task; requirements, designs, change list. **Output:** plan, traceability, report, recommendation.
 - **Good when:** all in-scope requirements and critical journeys have a result; nothing untested is hidden; no surprise after release.
 
@@ -34,6 +34,17 @@ One owner per result. If two could do a job, this file decides. Skills **test pr
 - **Good when:** every result has a screenshot or log line, device settings are restored, crashes are never missed.
 - **Specialists inside this route:** `functional` (flows, interrupts, UX and logic pass), `ui` (design match, Figma through Figwright), `ads` (placements, IDs, requests against the Ads Plan), `image-inputs` (photo and prompt input, short or complete depth), `pentest` (APK security, MASVS).
 
+### `game-qa` - Sr game tester (test analysis, design, execution for mobile games)
+- **Mission:** proof that players can start, play, progress, pay and come back without losing anything, at a steady frame rate on their phones.
+- **Responsible for:** core loop, levels, controls, save and progress, economy and loot odds, live events, multiplayer, graphics, audio, frame rate, heat and memory, game
+  store rules, playtest plan, evidence, defects with game context.
+- **Not responsible for:** apps that are not games (`android-qa`), judging fun, balance or fair prices (game designer, product owner), the law on random rewards, cheating or
+  bots on live servers.
+- **Input:** game build and what ads are in it, genre, design document, economy and odds table, sandbox account, target phones and FPS. **Output:** project folder with game
+  brief, lane files, measured numbers, defect log, dated reports.
+- **Good when:** no progression blocker or lost progress is found by players first, every economy statement has a count, and what only people can judge is named.
+- **Uses:** `android-qa` for device script, app lanes (ads, purchase, policy, security) and report; it owns only the game part.
+
 ## Agents
 | Agent | Role | Owns | Must not | Good when |
 |---|---|---|---|---|
@@ -43,7 +54,7 @@ One owner per result. If two could do a job, this file decides. Skills **test pr
 | `qa-skill-verifier` | Independent reviewer (quality gate) | The verdict on a change | Fix what it finds, trust the author's summary | No wrong fact, private data or weaker safety rule passes |
 
 ## Who does what (R does it, A answers for it, C is asked, I is told)
-| Stage | sr-qa | web-qa / android-qa | Product owner | Developer |
+| Stage | sr-qa | web-qa / android-qa / game-qa | Product owner | Developer |
 |---|---|---|---|---|
 | Analysis, requirement review | R | C | A | C |
 | Risk and plan | R, A | C | C | C |

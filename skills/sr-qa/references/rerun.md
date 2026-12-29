@@ -24,6 +24,7 @@ scripts are kept in `reports/old-scripts_<date>/`:
 ```
 node "<web-qa skill>/scripts/init-project.js" --update "<projectDir>"          # web
 node "<android-qa skill>/scripts/init-android.js" --update "<projectDir>"      # Android
+node "<game-qa skill>/scripts/init-game.js" --update "<projectDir>"            # game (does the Android scripts too)
 ```
 Never run the two without `--update` on an existing project.
 

@@ -4,6 +4,8 @@
   "build_label": "version or branch @ commit",
   "apk_path": "",
   "device_serial": "",
+  "game": false,
+  "ads_in_build": "",
   "firebase_project_id": "",
   "qa_broadcast_action": "",
   "lanes": { "functional": true, "ui": true, "remote_config": true, "ads": true },

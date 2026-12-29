@@ -1,0 +1,5 @@
+event_id,currency,change,balance,reason
+# one line per change; balance = the number on the screen after it
+level-1,coins,100,100,level won
+ad-1,coins,50,150,rewarded ad
+buy-1,coins,-120,30,booster bought

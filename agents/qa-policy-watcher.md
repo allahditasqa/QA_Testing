@@ -35,5 +35,5 @@ Read its rules at the top first.
 
 ## Return
 A table: ID | result (confirmed, changed, new, not reachable, differs) | old -> new | official link. Then: rows not checked,
-and which skill text (`android-qa` policy.md, `ios.md`, `domains.md`; for STD rows `qa-foundations.md`, `test-design.md`) now disagrees
+and which skill text (`android-qa` policy.md, `game-qa`, `ios.md`, `domains.md`; for STD rows `qa-foundations.md`, `test-design.md`) now disagrees
 with the register. For a rule with a future date: what it means for products in work, and from when to test it.

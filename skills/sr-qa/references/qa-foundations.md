@@ -36,7 +36,7 @@ Good acceptance criterion: "Given <state>, when <action>, then <result that can 
 |---|---|---|---|
 | Component (unit) | Does one function work alone? | Developer | Run and review existing tests when code is given |
 | Component integration | Do the modules work together? | Developer | Name missing cases |
-| System | Does the whole product work, functional and non-functional? | QA | **Main work** of `web-qa` and `android-qa` |
+| System | Does the whole product work, functional and non-functional? | QA | **Main work** of `web-qa`, `android-qa` and `game-qa` |
 | System integration | Do payment, login, maps, ads, analytics and API partners work with it? | QA + developer | Sandbox or read-only |
 | Acceptance (UAT, operational, regulatory, alpha, beta) | Is it right for the user and the business, and ready to run? | Product owner, real users | Prepare scenarios and evidence; **the person decides** |
 

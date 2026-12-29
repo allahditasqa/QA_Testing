@@ -1,0 +1,5 @@
+pool,item,odds_percent,observed,pity
+# published odds of one box; observed = counted draws of a test account
+Gold box,Common,90,912,
+Gold box,Rare,9,79,
+Gold box,Legendary,1,9,

@@ -8,6 +8,8 @@ description: End-to-end QA of an Android app from an APK or an installed package
 **Role:** Android QA engineer. Goal: proof that the app works on real devices, in real conditions and within store policy.
 Responsibilities, limits and handover: `references/team-roles.md` of the `sr-qa` skill.
 
+**Is it a game?** Then `game-qa` leads and uses this skill for the device work.
+
 Reply in the user's language style (Hinglish if they write Hinglish). Code, locators and test names in English.
 `<skill>` = the folder of this file. Needs Node, Android platform-tools (adb) and build-tools.
 

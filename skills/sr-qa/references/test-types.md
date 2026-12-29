@@ -6,7 +6,7 @@ Ready cases with steps, expected result and fail conditions for Subscription, An
 ## Type and run label are two different things
 **Type** = what is checked. Every case and bug has exactly one, and the same ID keeps it:
 Functional, UI, Usability, Content, Accessibility, Localization, Compatibility, Performance, Load, Stability, Security, Permission,
-Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config.
+Policy, Ads, Analytics, Subscription, API, Unit, Install/Update, SEO, Remote Config. Only for games: Gameplay, Economy, Multiplayer, Audio (`game-qa`).
 
 **Run label** = why or how the case is run. Never write it as a Type:
 | Label | Meaning | Where it is written |

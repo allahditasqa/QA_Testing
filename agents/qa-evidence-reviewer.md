@@ -32,7 +32,7 @@ If the caller names one module, feature, area or bug, review only that part of t
    `docs/final-report/`, `docs/defects/`, `docs/runs/`, `runs/`, `test-cases.md`; take the newest 2 and say which.
 2. Read test plan, defects, failed and skipped cases, project `GUIDELINES.md` and the sign-off. Search big files
    (CSV, HTML) with Grep instead of reading them whole.
-3. Read the skill that was used (`sr-qa`, `web-qa` or `android-qa` in the QA repo) and the app's row in `domains.md`.
+3. Read the skill that was used (`sr-qa`, `web-qa`, `android-qa` or `game-qa` in the QA repo) and the app's row in `domains.md`.
 4. For each defect, workaround, skip and late discovery ask: would the skill, as written today, lead to this without help?
    Check also:
    - **Product:** are the critical journeys named and tested first? Does the report say what a bug means for the user?

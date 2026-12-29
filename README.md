@@ -1,6 +1,6 @@
 # QA Testing Skills and Agents
 
-A QA team for Claude Code. Give it a website link or an Android app (APK): it plans, writes test cases, runs them, logs bugs with proof and
+A QA team for Claude Code. Give it a website link, an Android app (APK) or a mobile game: it plans, writes test cases, runs them, logs bugs with proof and
 makes the report. You choose the scope and approve; it does the work.
 
 **New here?** [Install](#1-install) -> [Your first test](#2-your-first-test) -> [What to type](#3-what-to-type).
@@ -12,7 +12,7 @@ You need:
 | For | Tools |
 |---|---|
 | Everyone | [Claude Code](https://claude.com/claude-code), Git, Node.js (current LTS) |
-| Android apps | Android SDK platform-tools (`adb`) and build-tools, Python 3 with `pillow` (`python -m pip install pillow`), a phone with USB debugging or an emulator |
+| Android apps and games | Android SDK platform-tools (`adb`) and build-tools, Python 3 with `pillow` (`python -m pip install pillow`), a phone with USB debugging or an emulator |
 
 Run once, in any folder:
 ```
@@ -20,7 +20,7 @@ git clone https://github.com/allahditasqa/QA_Testing
 cd QA_Testing
 node install.js
 ```
-Open a **new** Claude Code session and type `/`. You should see `sr-qa`, `web-qa` and `android-qa`.
+Open a **new** Claude Code session and type `/`. You should see `sr-qa`, `web-qa`, `android-qa` and `game-qa`.
 The installer keeps a copy of older versions in `~/.claude/skills-backup`.
 
 This installs the **stable** version of all skills and agents. There is also a beta:
@@ -47,7 +47,7 @@ git pull
 node install.js
 ```
 - The last line must say `Version: BETA (branch release)`. Then open a **new** Claude Code session.
-- You get the beta of the skills (`sr-qa`, `web-qa`, `android-qa`) and of the agents (`qa-skill-coach`, `qa-evidence-reviewer`, `qa-policy-watcher`,
+- You get the beta of the skills (`sr-qa`, `web-qa`, `android-qa`, `game-qa`) and of the agents (`qa-skill-coach`, `qa-evidence-reviewer`, `qa-policy-watcher`,
   `qa-skill-verifier`). It replaces the stable version: only one of them is installed at a time.
 - `sr-qa` tells you when a new beta is out.
 - Found a problem? Open an [issue](https://github.com/allahditasqa/QA_Testing/issues) with "Beta" in the title: what you typed, what happened, what
@@ -78,6 +78,9 @@ Any language works. Not sure which skill? Use `/sr-qa`, it chooses.
 |---|---|
 | Test a whole website | `/web-qa https://your-site.example poori testing` |
 | Test a whole Android app | `/android-qa app.apk poori testing` |
+| Test a mobile game | `/game-qa game.apk poori testing` |
+| One part of a game | `level 5 test karo`, `game economy check karo`, `loot box odds check karo`, `game ka FPS check karo` |
+| Playtest with real players | `playtest plan banao` |
 | Only one screen or feature | `sirf login screen test karo` |
 | Check requirements before development | `ye requirements review karo` |
 | Test cases only, no run | `is feature ke test cases design karo` |
@@ -138,6 +141,14 @@ Claude runs these for you. You can run them too, in the project folder.
 | `python scripts/device.py run --accept` | Screens changed on purpose: saves them as the new normal |
 | `node scripts/traceability.js`, `node scripts/build-final-report.js` | Requirements without a case or result; report for the team |
 
+| Game (also all Android commands) | Does |
+|---|---|
+| `node scripts/game-info.js game.apk` | Engine, processors, size, and how the game can be automated |
+| `node scripts/game-perf.js <package> 15` | While you play: FPS, slow sessions, memory, heat, crashes |
+| `node scripts/economy-check.js ledger docs/economy/ledger.csv` | Coins: wrong sums, double rewards, negative balance |
+| `node scripts/economy-check.js odds docs/economy/odds.csv` | Do the drops fit the published loot box odds? |
+| `python scripts/device.py picture play_button 35,80,65,90` | Saves a piece of the screen, then `see pic:play_button` and `tap pic:play_button` work in the steps |
+
 ## 5. Where things are in a project
 | Folder | What is inside |
 |---|---|
@@ -146,6 +157,7 @@ Claude runs these for you. You can run them too, in the project folder.
 | `docs/test-cases/` | Cases (`.md` is edited, `.csv` is generated) |
 | `docs/defects/` | Bugs with severity, status and proof |
 | `docs/design/` | Saved design frames |
+| `docs/game-brief.md`, `docs/economy/` (game) | Core loop, currencies, levels played; odds and ledger tables |
 | `docs/analysis/` (web) | Site map, notes, Lighthouse result |
 | `docs/signoff/` (web) | Sign-off per module |
 | `device/` (Android), `tests/` and `pages/` (web) | The automated steps |
@@ -160,6 +172,7 @@ Skills **test products**. Agents **improve the skills**. People **decide**.
 | `sr-qa` | QA lead | Scope, requirement review, risks, strategy, bug triage, report, recommendation; chooses the right skill | Platform automation, the release decision | `/sr-qa` |
 | `web-qa` | Web SDET | Explores the site, designs cases, Playwright tests; API, ads, accessibility, speed and health checks; bugs with proof | Mobile apps, load on shared servers | `/web-qa <URL>` |
 | `android-qa` | Android QA engineer | Tests on a real phone: functions, UI, permissions, ads, sandbox purchases, performance, Play policy | Live ad clicks, real purchases | `/android-qa <APK or package>` |
+| `game-qa` | Sr game tester | Core loop, levels, save, economy, loot odds, live events, multiplayer, FPS, heat, audio, game store rules, playtest plan; for every genre. Uses `android-qa` for the phone | Judge fun or balance, cheat or play with real people without your yes | `/game-qa <APK or package>` |
 
 Each platform skill has specialists inside it, read when their area is in scope: `android-qa` has `functional`, `ui`, `ads`, `image-inputs` and `pentest`; `web-qa` has `image-inputs` and `pentest`. Image-input checks are **short** for an existing, unchanged feature and **complete** for a new or changed one. The skill's own `SKILL.md` has the table of when each is called.
 
@@ -184,7 +197,7 @@ the product owner.
 
 - **Every High risk requirement** needs a positive, a negative and an edge case. `node scripts/traceability.js` fails if one is missing.
 - **Test types:** functional, UI, usability, content, accessibility, localization, compatibility, performance, stability, security, permission,
-  policy, install / update, ads, subscription, analytics, API; load, unit and SEO on request.
+  policy, install / update, ads, subscription, analytics, API; for games gameplay, economy, multiplayer, audio; load, unit and SEO on request.
 - **A bug marked "Fixed" stays open** until it is retested on the new build.
 - **What was not tested is always named** in the report.
 
@@ -210,7 +223,8 @@ More: [workflow](skills/sr-qa/references/workflow.md), [test techniques](skills/
 | Two phones are connected | Put the serial from `adb devices` in `run.json`, `device_serial` |
 | "the phone has build ..., run.json says ..." | A new build is installed: `python scripts/device.py build` |
 | Website answers 403 or 429 | Wait 10 minutes, crawl slower (`npm run crawl -- --delay 8000`) or ask the owner to allow your IP |
-| An older project misses a script | In PowerShell or Git Bash. Web: `node "$HOME/.claude/skills/web-qa/scripts/init-project.js" --update "<project>"`. Android: `node "$HOME/.claude/skills/android-qa/scripts/init-android.js" --update "<project>"`. Cases, bugs and settings stay. Web: then `npm install` if it asks for it |
+| Game: "taps on a place or picture need ads_in_build" | Write `"test"` or `"none"` in `run.json`, only if it is true. With live ads the game is tapped by hand |
+| An older project misses a script | In PowerShell or Git Bash. Web: `node "$HOME/.claude/skills/web-qa/scripts/init-project.js" --update "<project>"`. Android: `node "$HOME/.claude/skills/android-qa/scripts/init-android.js" --update "<project>"`. Game: `node "$HOME/.claude/skills/game-qa/scripts/init-game.js" --update "<project>"`. Cases, bugs and settings stay. Web: then `npm install` if it asks for it |
 | "an ad lies over this element" | The script does not tap there. Check the screen: an ad over a button is a finding |
 | "NOT RESTORED on the phone" | Set Wi-Fi, mobile data or rotation by hand, or connect the phone and run any `device.py` command |
 

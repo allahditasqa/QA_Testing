@@ -54,7 +54,7 @@ for (const f of list(at('docs', 'test-cases'), '.csv')) {
   for (const r of rows) {
     if (isObsolete(r[ix.Title])) { obsolete.add(r[0]); continue; }
     kinds.set(r[0], kindOf(r[ix.Group]));
-    if (/^(Functional|Subscription|Permission)$/i.test(r[ix.Type])) lanes.set(path.basename(f, '.csv'), (lanes.get(path.basename(f, '.csv')) || new Set()).add(kinds.get(r[0])));
+    if (/^(Functional|Subscription|Permission|Gameplay|Economy|Multiplayer)$/i.test(r[ix.Type])) lanes.set(path.basename(f, '.csv'), (lanes.get(path.basename(f, '.csv')) || new Set()).add(kinds.get(r[0])));
     const run = latest.get(`${r[ix.Module]}/${r[ix['Sub-module']]}`);
     cases.set(r[0], NAMES[run && run.results && run.results[r[0]]] || 'Not run');
   }

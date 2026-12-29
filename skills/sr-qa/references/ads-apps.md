@@ -36,7 +36,7 @@ Run the common list on every platform, then the platform part. IDs `TC_ADS_NN`, 
 
 ## Android
 Ad inspector, logcat, `AD_ID` permission matches Data safety, `APPLICATION_ID` in the manifest, ANR / crashes from ad
-SDKs in Play vitals or Crashlytics, app open ad with splash, process death during a full screen ad. Details: `android-qa`.
+SDKs in Play vitals or Crashlytics, app open ad with splash, process death during a full screen ad. Details: `android-qa`. Games: also GAME-03 and `references/checklists.md` section 9 of `game-qa`.
 
 ## iOS
 ATT prompt before tracking (allow and ask-not-to-track both work and show ads), usage description text,

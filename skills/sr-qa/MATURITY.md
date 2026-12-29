@@ -39,6 +39,8 @@ Rules
 | Image inputs (short and complete depth) | Field | 3 | 5 | 2026-12-24 | `image-inputs` in both routes with a fixture generator; depth chosen from the app and the plan; needs a run with an old and a new feature |
 | UX and logic pass (interaction checklist) | Field | 3 | 5 | 2026-12-24 | `android-qa/functional/references/interaction-checklist.md`; found bugs in a lab release run that flow checks missed; needs a run in this repo |
 | Android functional | Field | 4 | 5 | 2026-12-23 | Run reports exist (Maestro and Appium), all from before the current `android-qa` skill; next: a run with it |
+| Game testing (loop, save, economy, multiplayer) | Field | 2 | 5 | 2026-12-29 | `game-qa` written: genres, checklists, economy, multiplayer, bugs. `economy-check.js` tried on right and wrong sample tables. No game was tested with it yet: next a full run on a real game |
+| Game performance and picture steps | Field | 3 | 5 | 2026-12-29 | `game-perf.js`: verdicts tried on a simulated phone (good, slow, heat, crash, lost phone), its commands on a real phone (Android 10), not during a real game. Picture steps of `device.py` tried on a simulated phone only. Next: both on a real game |
 | Ads | Field | 3 | 5 | 2026-12-23 | Ads tests and guide ready; needs a full run with an Ads Plan |
 | Subscriptions | Field | 2 | 4 | 2026-12-23 | Checklist only; needs a sandbox run |
 | Firebase and analytics | Field | 2 | 4 | 2026-12-23 | Procedure written; needs a run with baseline and restore |
@@ -60,12 +62,13 @@ Rules
 | Payments / fintech / banking | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
 | SaaS / B2B / CRM / ERP / HR | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
 | AI features | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
-| Games | Domain | 2 | 4 | 2026-12-23 | Pack written, not used yet |
+| Games | Domain | 2 | 4 | 2026-12-29 | Own skill `game-qa` with 20 genre packs, not used on a real game yet |
 | Other packs in `domains.md` | Domain | 2 | 3 | 2026-12-23 | Raise only when a project in that domain comes |
 
 ## Review log (newest first)
 | Date | Trigger | Changed | Next |
 |---|---|---|---|
+| 2026-12-29 | User asked for a mobile game testing skill | New `game-qa`; picture and place steps in `device.py`; rows GAME-01 to GAME-12 in `policies.md`; `sr-qa` (routing, intake rows 17 to 22, types), `team-roles.md`, agents, `README.md` | First real game: smoke, one economy session with a ledger, 15 minutes of `game-perf.js` |
 | 2026-12-24 | Merged specialists from the lab: `functional`, `ui`, `ads`, `image-inputs`, `pentest` (Android) and `image-inputs`, `pentest` (web); `run-rules.md`; generic learnings | `android-qa`, `web-qa`, `sr-qa/references/run-rules.md`, `LEARNINGS.md`, `team-roles.md` | A real run per new specialist |
 | 2026-12-24 | User declared `release` the beta version of the skills | `install.js` (saves the version), `check-update.js` (beta users get updates from `release`), `README.md`, `sr-qa`: `SKILL.md` | - |
 | 2026-12-24 | User changed the branch flow: `qa_testing` renamed to `allahditta` (own branch of the admin), all collaborators write in `development`, only the admin in `release` and `main` | `README.md`, `sr-qa`: `SKILL.md`; `qa-skill-coach.md` | - |
